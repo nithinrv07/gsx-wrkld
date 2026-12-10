@@ -24,9 +24,12 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
   const [targetDate, setTargetDate] = useState(project.targetDate);
   const [status, setStatus] = useState<ProjectStatus>(project.status);
   const [selectedLeadIndex, setSelectedLeadIndex] = useState(() => {
-    const leadIdx = AVAILABLE_PROJECT_LEADS.findIndex(
-      (l) => l.email.toLowerCase() === project.projectLead.email.toLowerCase()
-    );
+    // Match by email, then by name (projects saved before the email domain
+    // changed still carry the old address), so an edit never swaps the lead.
+    const email = project.projectLead.email.toLowerCase();
+    const name = project.projectLead.name.toLowerCase();
+    const byEmail = AVAILABLE_PROJECT_LEADS.findIndex((l) => l.email.toLowerCase() === email);
+    const leadIdx = byEmail >= 0 ? byEmail : AVAILABLE_PROJECT_LEADS.findIndex((l) => l.name.toLowerCase() === name);
     return leadIdx >= 0 ? leadIdx : 0;
   });
 

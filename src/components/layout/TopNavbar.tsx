@@ -6,6 +6,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Bell, Menu, ChevronDown, ChevronRight, Sparkles, LogOut } from 'lucide-react';
 import { useMockSession, clearMockSession } from '@/features/auth/useMockSession';
 import { useSprints } from '@/hooks/useSprints';
+import { useProject } from '@/hooks/useProjects';
+import { usePod } from '@/hooks/usePods';
 import { useOpenBlockers } from '@/lib/dashboard/queries';
 import { useReadAlerts } from '@/lib/dashboard/local-store';
 
@@ -23,38 +25,20 @@ function initialsOf(name: string): string {
   return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '?';
 }
 
+/** The project in view, or '' when the page isn't inside a project (e.g. the Dashboard). */
 function getProjectSlugFromPath(pathname: string | null): string {
-  if (!pathname) return 'wrkld-core';
-  const match = pathname.match(/^\/projects\/([^/]+)/);
-  if (match && match[1]) {
-    return match[1];
-  }
-  return 'wrkld-core';
+  const match = pathname?.match(/^\/projects\/([^/]+)/);
+  return match?.[1] ?? '';
 }
 
+/** The pod in view (pod-fe, ...), or ''. */
+function getPodIdFromPath(pathname: string | null): string {
+  const match = pathname?.match(/^\/projects\/[^/]+\/pods\/([^/]+)/);
+  return match?.[1] ?? '';
+}
+
+/** Fallback label from a URL segment; real names replace it once loaded. */
 function formatSegmentLabel(segment: string): string {
-  const lower = segment.toLowerCase();
-  if (lower === 'wrkld-core' || lower === 'wrkld') {
-    return 'Wrkld Platform';
-  }
-  if (lower === 'kanban-sync') {
-    return 'Kanban Sync';
-  }
-  if (lower === 'telemetry-engine') {
-    return 'Telemetry Engine';
-  }
-  if (lower === 'pod-fe') {
-    return 'Frontend Pod';
-  }
-  if (lower === 'pod-be') {
-    return 'Backend Pod';
-  }
-  if (lower === 'pod-int') {
-    return 'Integration Pod';
-  }
-  if (lower === 'pod-qa') {
-    return 'QA Pod';
-  }
   return segment
     .split(/[-_]+/)
     .map((w) => (w.length > 0 ? w[0].toUpperCase() + w.slice(1) : ''))
@@ -66,7 +50,7 @@ interface BreadcrumbItem {
   href?: string;
 }
 
-function getBreadcrumbs(pathname: string | null): BreadcrumbItem[] {
+function getBreadcrumbs(pathname: string | null, names: { project?: string; pod?: string } = {}): BreadcrumbItem[] {
   if (!pathname || pathname === '/' || pathname === '/dashboard') {
     return [
       { label: 'Home', href: '/dashboard' },
@@ -83,8 +67,11 @@ function getBreadcrumbs(pathname: string | null): BreadcrumbItem[] {
     accPath += `/${seg}`;
     const isLast = i === segments.length - 1;
 
+    // /projects/<slug>/pods/<pod>: show the project's and pod's real names.
+    const realName =
+      segments[0] === 'projects' && i === 1 ? names.project : segments[0] === 'projects' && i === 3 ? names.pod : undefined;
     crumbs.push({
-      label: formatSegmentLabel(seg),
+      label: realName ?? formatSegmentLabel(seg),
       href: isLast ? undefined : accPath,
     });
   }
@@ -116,12 +103,18 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
   const notificationsRef = useRef<HTMLDivElement>(null);
 
   // Dynamic Sprint Data
+  // Only inside a project, and only that project's own sprint: no made-up badge.
   const projectSlug = getProjectSlugFromPath(pathname);
+  const podId = getPodIdFromPath(pathname);
   const { data: sprints } = useSprints(projectSlug);
-  const activeSprint = sprints?.find((s) => s.status === 'active' || s.status === 'in-progress') ?? sprints?.[0];
+  const { data: project } = useProject(projectSlug);
+  const { data: pod } = usePod(projectSlug, podId);
+  const activeSprint = projectSlug
+    ? sprints?.find((s) => s.status === 'active' || s.status === 'in-progress') ?? sprints?.[0]
+    : undefined;
   const sprintBadgeText = activeSprint
     ? `${activeSprint.name.split(/[—–-]/)[0].trim()} (${activeSprint.status === 'active' || activeSprint.status === 'in-progress' ? 'Current' : titleCase(activeSprint.status)})`
-    : 'Sprint 2 (Current)';
+    : null;
 
   // Dynamic Notifications Data
   const blockersQuery = useOpenBlockers();
@@ -131,7 +124,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
   const hasUnread = unreadBlockers.length > 0;
 
   // Dynamic Breadcrumbs
-  const breadcrumbs = getBreadcrumbs(pathname);
+  const breadcrumbs = getBreadcrumbs(pathname, { project: project?.name, pod: pod?.name });
 
   // Close menus on Escape or a click outside
   useEffect(() => {
@@ -202,14 +195,16 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
 
       {/* Right Actions */}
       <div className="flex items-center gap-2 sm:gap-3.5 ml-4">
-        {/* Sprint Quick Badge (Shown on desktop) */}
-        <div
-          title={activeSprint?.name || 'Active Sprint'}
-          className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs font-medium text-[#5851d8]"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#5851d8]" />
-          <span>{sprintBadgeText}</span>
-        </div>
+        {/* Sprint badge: the current project's sprint, only inside a project (desktop) */}
+        {sprintBadgeText && (
+          <div
+            title={activeSprint?.name}
+            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs font-medium text-[#5851d8]"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#5851d8]" />
+            <span>{sprintBadgeText}</span>
+          </div>
+        )}
 
         {/* Notification Bell Button */}
         <div className="relative" ref={notificationsRef}>

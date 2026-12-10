@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TopNavbar } from '../TopNavbar';
 import { saveMockSession } from '@/features/auth/useMockSession';
@@ -30,11 +30,17 @@ describe('TopNavbar Dynamic Functionality', () => {
     saveMockSession(MOCK_USERS[0]);
   });
 
-  it('renders dynamic sprint badge and initial layout', async () => {
+  it('shows no sprint badge on the Dashboard (no project in view)', async () => {
     renderWithClient(<TopNavbar onMenuToggle={() => {}} />);
+    // Give any queries a moment; nothing should appear.
+    await new Promise((r) => setTimeout(r, 400));
+    expect(screen.queryByText(/\(Current\)/i)).not.toBeInTheDocument();
+  });
 
-    // Check sprint badge exists
-    expect(screen.getByText(/Sprint 2 \(Current\)/i)).toBeInTheDocument();
+  it('shows the project\'s own current sprint inside a project', async () => {
+    mockPathname = '/projects/wrkld-core';
+    renderWithClient(<TopNavbar onMenuToggle={() => {}} />);
+    expect(await screen.findByText('Sprint 2 (Current)', {}, { timeout: 3000 })).toBeInTheDocument();
   });
 
   it('renders dynamic breadcrumbs for /dashboard', () => {
@@ -47,15 +53,14 @@ describe('TopNavbar Dynamic Functionality', () => {
     expect(nav).toHaveTextContent('Dashboard');
   });
 
-  it('renders dynamic breadcrumbs for nested pod route', () => {
+  it('renders the real project and pod names in breadcrumbs', async () => {
     mockPathname = '/projects/wrkld-core/pods/pod-fe';
     renderWithClient(<TopNavbar onMenuToggle={() => {}} />);
 
     const nav = screen.getByRole('navigation', { name: /breadcrumbs/i });
-    expect(nav).toBeInTheDocument();
     expect(nav).toHaveTextContent('Home');
     expect(nav).toHaveTextContent('Projects');
-    expect(nav).toHaveTextContent('Wrkld Platform');
+    await waitFor(() => expect(nav).toHaveTextContent('Wrkld Core Platform'), { timeout: 3000 });
     expect(nav).toHaveTextContent('Frontend Pod');
   });
 

@@ -94,8 +94,35 @@ function writeCreated(pods: Pod[]): void {
   }
 }
 
+/** Member lists edited on a pod page, keyed by "<project-slug>/<pod-id>". */
+export const POD_MEMBERS_STORAGE_KEY = 'wrkld_mock_pod_members';
+const memberKey = (projectSlug: string, podId: string) => `${projectSlug.toLowerCase()}/${podId.toLowerCase()}`;
+
+function readMemberOverrides(): Record<string, PodMember[]> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(POD_MEMBERS_STORAGE_KEY) ?? '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, PodMember[]>) : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Apply saved member edits; the lead is whoever holds the Pod Lead role. */
+function withSavedMembers(pod: Pod, overrides: Record<string, PodMember[]>): Pod {
+  const members = overrides[memberKey(pod.projectSlug, pod.id)];
+  if (!members) return pod;
+  const lead = members.find((m) => m.roleInPod === 'Pod Lead');
+  return { ...pod, members, memberCount: members.length, leadId: lead?.userId ?? null, leadName: lead?.name };
+}
+
+function allPods(): Pod[] {
+  const overrides = readMemberOverrides();
+  return [...BUILT_IN_PODS, ...readCreated()].map((p) => withSavedMembers(p, overrides));
+}
+
 function podsForProject(projectSlug: string): Pod[] {
-  return [...BUILT_IN_PODS, ...readCreated()].filter((p) => matchProjectSlug(p.projectSlug, projectSlug));
+  return allPods().filter((p) => matchProjectSlug(p.projectSlug, projectSlug));
 }
 
 function matchesPodId(pod: Pod, podId: string): boolean {
@@ -106,7 +133,7 @@ function matchesPodId(pod: Pod, podId: string): boolean {
 export const podsApi = {
   /** Every pod in every project (for the /pods directory). */
   async listAllPods(): Promise<Pod[]> {
-    return [...BUILT_IN_PODS, ...readCreated()];
+    return allPods();
   },
 
   async listPods(projectSlug: string): Promise<Pod[]> {
@@ -116,6 +143,25 @@ export const podsApi = {
   /** A pod within one project. Scoped by project, so pod-fe in two projects never collide. */
   async getPod(projectSlug: string, podId: string): Promise<Pod | null> {
     return podsForProject(projectSlug).find((p) => matchesPodId(p, podId)) ?? null;
+  },
+
+  /** Save a pod's member list (add, remove, role change) so it survives a reload. */
+  async saveMembers(projectSlug: string, podId: string, members: PodMember[]): Promise<Pod> {
+    const pod = podsForProject(projectSlug).find((p) => matchesPodId(p, podId));
+    if (!pod) throw new Error('Pod not found.');
+    if (members.filter((m) => m.roleInPod === 'Pod Lead').length > 1) {
+      throw new Error('A pod can have only one Pod Lead.');
+    }
+    const overrides = readMemberOverrides();
+    overrides[memberKey(pod.projectSlug, pod.id)] = members;
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(POD_MEMBERS_STORAGE_KEY, JSON.stringify(overrides));
+      } catch (err) {
+        console.warn('Failed to persist pod members to localStorage', err);
+      }
+    }
+    return withSavedMembers(pod, overrides);
   },
 
   async createPod(projectSlug: string, input: CreatePodInput): Promise<Pod> {

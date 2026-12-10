@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useState, use, Suspense } from 'react';
+import React, { useEffect, useRef, useState, use, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { usePod } from '@/hooks/usePods';
+import { usePod, useSavePodMembers } from '@/hooks/usePods';
 import { PodHeader } from '@/features/pods/PodHeader';
 import { MemberList } from '@/features/pods/MemberList';
 import { AddMemberDialog } from '@/features/pods/AddMemberDialog';
@@ -32,9 +32,37 @@ function PodDetailContent({
   const session = useMockSession();
   const user = session.user;
   const [members, setMembers] = useState<PodMember[]>(podData?.members ?? []);
+  // Save member edits so they survive a reload (skip the initial render).
+  // Depends only on the member list (not on the reloaded pod data), so a save
+  // that refreshes the pod doesn't trigger another save.
+  const { mutate: saveMembers } = useSavePodMembers(projectSlug ?? podData?.projectSlug ?? '', podData?.id ?? podId);
+  const podExists = Boolean(podData);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (podExists) saveMembers(members);
+  }, [members, podExists, saveMembers]);
   // A ?ticket= link (from the dashboard, alerts or the project ticket table) opens the board on that ticket.
-  const ticketKey = useSearchParams().get('ticket') ?? undefined;
-  const [activeTab, setActiveTab] = useState<'board' | 'members'>(ticketKey ? 'board' : 'members');
+  const searchParams = useSearchParams();
+  const ticketKey = searchParams.get('ticket') ?? undefined;
+  // The tab lives in the URL (?tab=board) so a reload, a shared link or Back keeps it.
+  const [activeTab, setActiveTabState] = useState<'board' | 'members'>(
+    ticketKey || searchParams.get('tab') === 'board' ? 'board' : 'members'
+  );
+  const setActiveTab = (tab: 'board' | 'members') => {
+    setActiveTabState(tab);
+    const params = new URLSearchParams(searchParams.toString());
+    if (tab === 'board') params.set('tab', 'board');
+    else {
+      params.delete('tab');
+      params.delete('ticket');
+    }
+    const query = params.toString();
+    router.replace(`${window.location.pathname}${query ? `?${query}` : ''}`, { scroll: false });
+  };
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
 
   const myPodRole = user ? members.find((member) => member.userId === user.id)?.roleInPod : undefined;

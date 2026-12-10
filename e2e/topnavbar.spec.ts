@@ -14,7 +14,8 @@ test.describe('TopNavbar Single Layout Architecture', () => {
     // Verify exactly one instance of each TopNavbar item
     // The decorative global search box was removed (it did nothing); project search lives on /projects.
     await expect(page.locator('input[placeholder*="Search anything"]')).toHaveCount(0);
-    await expect(page.getByText('Sprint 2 (Current)')).toHaveCount(1);
+    // No sprint badge on the Dashboard: it isn't about one project (B5).
+    await expect(page.getByText('Sprint 2 (Current)')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'View notifications' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: /User menu/i })).toHaveCount(1);
   });

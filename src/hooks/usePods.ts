@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { podsApi, type CreatePodInput } from '@/services/api/podsApi';
+import type { PodMember } from '@/types/auth-pod';
 
 export const podKeys = {
   all: ['pods'] as const,
@@ -27,6 +28,19 @@ export function usePod(projectSlug: string, podId: string) {
     queryKey: podKeys.detail(projectSlug, podId),
     queryFn: () => podsApi.getPod(projectSlug, podId),
     enabled: projectSlug.trim().length > 0 && podId.trim().length > 0,
+  });
+}
+
+/** Save a pod's member list (B7: member edits used to reset on reload). */
+export function useSavePodMembers(projectSlug: string, podId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (members: PodMember[]) => podsApi.saveMembers(projectSlug, podId, members),
+    onSuccess: () => {
+      // Pod lists, project progress (pod leads) and the dashboard read pods.
+      queryClient.invalidateQueries({ queryKey: podKeys.all });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+    },
   });
 }
 

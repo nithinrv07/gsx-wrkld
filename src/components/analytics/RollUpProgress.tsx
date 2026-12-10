@@ -55,7 +55,7 @@ export const RollUpProgress: React.FC<RollUpProgressProps> = ({
                 <span className="font-semibold text-slate-800">{phases.done}</span> completed ·{' '}
                 <span className="font-semibold text-slate-800">{pending}</span> pending
               </span>
-              <span>{phases.total} tickets</span>
+              <span>{phases.total} {phases.total === 1 ? 'ticket' : 'tickets'}</span>
             </div>
             {phases.total > 0 ? (
               <div
@@ -65,7 +65,7 @@ export const RollUpProgress: React.FC<RollUpProgressProps> = ({
               >
                 {PHASES.map(({ key, bar }) =>
                   phases[key] > 0 ? (
-                    <div key={key} className={bar} style={{ flexGrow: phases[key] }} title={`${phases[key]} tickets`} />
+                    <div key={key} className={bar} style={{ flexGrow: phases[key] }} title={`${phases[key]} ${phases[key] === 1 ? 'ticket' : 'tickets'}`} />
                   ) : null
                 )}
               </div>

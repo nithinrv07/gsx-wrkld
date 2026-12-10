@@ -9,6 +9,7 @@ import { ProjectStatus } from '@/types';
 import { Button } from '@/components/ui';
 import { useCreateProject } from '@/hooks/useProjects';
 import { projectsApi } from '@/services/api';
+import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
 
 export interface CreateProjectModalProps {
   isOpen: boolean;
@@ -16,14 +17,24 @@ export interface CreateProjectModalProps {
   onCreated?: (slug: string) => void;
 }
 
-// Available project leads from team pods
+// Who can lead a project: the same people as the rest of the app. The people you
+// can sign in as (MOCK_USERS, with their real roles and emails) come first, then the
+// other leads who appear in the sample projects. Roles use the Blueprint names.
+const initialsOf = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
 export const AVAILABLE_PROJECT_LEADS = [
-  { name: 'Shwetha V', email: 'shwetha@wrkld.io', initials: 'SV', role: 'Frontend Lead' },
-  { name: 'Arun K', email: 'arun@wrkld.io', initials: 'AK', role: 'Pod Lead - Gamma' },
-  { name: 'Divya R', email: 'divya@wrkld.io', initials: 'DR', role: 'Pod Lead - Beta' },
-  { name: 'Keerthana S', email: 'keerthana@wrkld.io', initials: 'KS', role: 'Product Designer' },
-  { name: 'Edwin A', email: 'edwin@wrkld.io', initials: 'EA', role: 'Mobile Engineer' },
-  { name: 'Naveen M', email: 'naveen@wrkld.io', initials: 'NM', role: 'Security Engineer' },
+  ...MOCK_USERS.map((u) => ({ name: u.name, email: u.email, initials: initialsOf(u.name), role: u.globalRole })),
+  { name: 'Arun K', email: 'arun@gsx.org', initials: 'AK', role: 'Pod Lead' },
+  { name: 'Divya R', email: 'divya@gsx.org', initials: 'DR', role: 'Pod Lead' },
+  { name: 'Keerthana S', email: 'keerthana@gsx.org', initials: 'KS', role: 'Contributor' },
+  { name: 'Edwin A', email: 'edwin@gsx.org', initials: 'EA', role: 'Contributor' },
+  { name: 'Naveen M', email: 'naveen@gsx.org', initials: 'NM', role: 'Contributor' },
 ];
 
 export function slugify(text: string): string {

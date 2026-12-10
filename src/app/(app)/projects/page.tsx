@@ -38,7 +38,9 @@ export default function ProjectsPage() {
     status: status !== 'all' ? status : undefined,
   });
 
-  const totalCount = projects?.length ?? 0;
+  // "Showing X of Y": Y is every project, not just the ones matching the filters.
+  const { data: allProjects } = useProjects();
+  const totalCount = allProjects?.length ?? projects?.length ?? 0;
 
   // Filtered count based on current client filters
   const filteredProjects = useMemo(() => {

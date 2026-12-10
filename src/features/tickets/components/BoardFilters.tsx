@@ -21,7 +21,8 @@ interface BoardFiltersProps {
   countText: string;
 }
 
-const selectClass = 'h-[34px] rounded-[10px] border border-slate-200 bg-white px-2.5 text-[13px] text-slate-900';
+// min-w-0 + max-w-full: long sprint names shrink to fit on phones instead of overflowing the card.
+const selectClass = 'h-[34px] min-w-0 max-w-full truncate rounded-[10px] border border-slate-200 bg-white px-2.5 text-[13px] text-slate-900';
 
 export function BoardFilters({
   view,
@@ -59,7 +60,7 @@ export function BoardFilters({
         ))}
       </div>
 
-      <label className="flex items-center gap-2 text-[13px] text-slate-600">
+      <label className="flex min-w-0 max-w-full items-center gap-2 text-[13px] text-slate-600">
         Assignee
         <select className={selectClass} value={filters.assignee} onChange={(e) => set({ assignee: e.target.value })}>
           <option value="all">Everyone</option>
@@ -70,7 +71,7 @@ export function BoardFilters({
         </select>
       </label>
 
-      <label className="flex items-center gap-2 text-[13px] text-slate-600">
+      <label className="flex min-w-0 max-w-full items-center gap-2 text-[13px] text-slate-600">
         Type
         <select className={selectClass} value={filters.type} onChange={(e) => set({ type: e.target.value as TicketType | 'all' })}>
           <option value="all">All types</option>
@@ -80,7 +81,7 @@ export function BoardFilters({
         </select>
       </label>
 
-      <label className="flex items-center gap-2 text-[13px] text-slate-600">
+      <label className="flex min-w-0 max-w-full items-center gap-2 text-[13px] text-slate-600">
         Sprint
         <select className={selectClass} value={filters.sprint} onChange={(e) => set({ sprint: e.target.value })}>
           <option value="all">All sprints</option>
