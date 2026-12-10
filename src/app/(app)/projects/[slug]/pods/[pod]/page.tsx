@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, use, Suspense } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { usePod } from '@/hooks/usePods';
 import { PodHeader } from '@/features/pods/PodHeader';
 import { MemberList } from '@/features/pods/MemberList';
@@ -32,7 +32,9 @@ function PodDetailContent({
   const session = useMockSession();
   const user = session.user;
   const [members, setMembers] = useState<PodMember[]>(podData?.members ?? []);
-  const [activeTab, setActiveTab] = useState<'board' | 'members'>('members');
+  // A ?ticket= link (from the dashboard, alerts or the project ticket table) opens the board on that ticket.
+  const ticketKey = useSearchParams().get('ticket') ?? undefined;
+  const [activeTab, setActiveTab] = useState<'board' | 'members'>(ticketKey ? 'board' : 'members');
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
 
   const myPodRole = user ? members.find((member) => member.userId === user.id)?.roleInPod : undefined;
@@ -199,6 +201,7 @@ function PodDetailContent({
             podLeadName={lead?.name ?? null}
             members={members}
             currentUser={currentUser}
+            initialTicketKey={ticketKey}
           />
         </div>
       )}

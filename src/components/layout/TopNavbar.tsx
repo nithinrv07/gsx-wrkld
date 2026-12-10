@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { Search, Bell, Menu, ChevronDown, ChevronRight, Sparkles, LogOut } from 'lucide-react';
+import { Bell, Menu, ChevronDown, ChevronRight, Sparkles, LogOut } from 'lucide-react';
 import { useMockSession, clearMockSession } from '@/features/auth/useMockSession';
 import { useSprints } from '@/hooks/useSprints';
 import { useOpenBlockers } from '@/lib/dashboard/queries';
@@ -167,7 +167,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between h-18 px-4 sm:px-6 lg:px-8 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-      {/* Left: Mobile Toggle, Dynamic Breadcrumbs & Global Search */}
+      {/* Left: Mobile Toggle & Dynamic Breadcrumbs */}
       <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0 max-w-2xl">
         <button
           onClick={onMenuToggle}
@@ -198,22 +198,6 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
           })}
         </nav>
 
-        {/* Search Input Container */}
-        <div className="relative w-full max-w-sm">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-            <Search className="w-4 h-4" />
-          </div>
-          <input
-            type="text"
-            placeholder="Search anything... (tasks, pods, projects)"
-            className="w-full pl-10 pr-12 py-2 text-sm bg-slate-100/70 hover:bg-slate-100 focus:bg-white text-slate-900 placeholder-slate-400 rounded-xl border border-transparent focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 transition-all outline-none"
-          />
-          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-white border border-slate-200 rounded shadow-2xs">
-              ⌘K
-            </kbd>
-          </div>
-        </div>
       </div>
 
       {/* Right Actions */}

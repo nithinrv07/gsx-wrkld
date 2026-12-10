@@ -12,7 +12,8 @@ test.describe('TopNavbar Single Layout Architecture', () => {
     await expect(headers).toHaveCount(1);
 
     // Verify exactly one instance of each TopNavbar item
-    await expect(page.locator('input[placeholder*="Search anything"]')).toHaveCount(1);
+    // The decorative global search box was removed (it did nothing); project search lives on /projects.
+    await expect(page.locator('input[placeholder*="Search anything"]')).toHaveCount(0);
     await expect(page.getByText('Sprint 2 (Current)')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'View notifications' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: /User menu/i })).toHaveCount(1);

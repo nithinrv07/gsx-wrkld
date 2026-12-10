@@ -29,6 +29,11 @@ export const PodProgressBars: React.FC<PodProgressBarsProps> = ({
       subtitle="Completion reported for each pod"
       actions={<InfoTooltip text="Each pod's percentage comes from the backend. Counts show tickets completed vs still pending in that pod." />}
     />
+    {pods.length === 0 && (
+      <p className="px-5 pb-5 text-sm text-slate-500">
+        This project has no pods yet. Progress appears here once a pod is created.
+      </p>
+    )}
     <ul className="divide-y divide-slate-100 px-5 pb-3">
       {pods.map((p) => {
         const phases = countByPhase(p.statusCounts);

@@ -43,13 +43,15 @@ export interface PodBoardProps {
   currentUser: UserContext;
   /** Optional pod types by pod id (FE, BE, INT, QA), shown next to upstream tickets (S1). Pass real pod data only. */
   podTypes?: Record<string, string>;
+  /** Ticket to open in the detail panel on arrival (from a ?ticket= link). */
+  initialTicketKey?: string;
 }
 
 export function PodBoard(props: PodBoardProps) {
   return <PodBoardInner {...props} />;
 }
 
-function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, currentUser, podTypes = {} }: PodBoardProps) {
+function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, currentUser, podTypes = {}, initialTicketKey }: PodBoardProps) {
   const ticketsQuery = useProjectTickets(projectSlug);
   const depsQuery = useTicketDependencies(projectSlug);
   const sprintsQuery = useTicketSprints(projectSlug);
@@ -61,7 +63,7 @@ function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, curr
 
   const [view, setView] = useState<BoardView>('kanban');
   const [filters, setFilters] = useState<TicketFilters>(EMPTY_TICKET_FILTERS);
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(initialTicketKey ?? null);
   const [creating, setCreating] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const dismissNotice = useCallback(() => setNotice(null), []);

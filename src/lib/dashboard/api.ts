@@ -14,6 +14,26 @@ import { OVERALL_PROGRESS, PROJECT_RECORDS, projectStatusCounts } from '@/mocks/
 import { can } from './permissions';
 import { mockStorageAdapter } from '@/services/api/mockAdapter';
 import { getUnifiedDashboardTickets, matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
+import { podsApi } from '@/services/api/podsApi';
+
+const emptyCounts = (): StatusCounts => ({
+  backlog: 0,
+  todo: 0,
+  'in-progress': 0,
+  'pr-review': 0,
+  'pod-lead-approved': 0,
+  'ready-for-integration': 0,
+  'integration-verified': 0,
+  done: 0,
+});
+
+const initialsOf = (name: string) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
 export { matchProjectSlug };
 
@@ -130,12 +150,14 @@ export async function fetchProjectAnalytics(slug: string, viewer: Viewer): Promi
           progress: 0,
           lead: { id: 'lead', name: proj.projectLead.name, initials: proj.projectLead.initials },
           memberIds: [viewer.id],
-          pods: [
-            { pod: 'FE', progress: 0, statusCounts: { backlog: 0, todo: 0, 'in-progress': 0, 'pr-review': 0, 'pod-lead-approved': 0, 'ready-for-integration': 0, 'integration-verified': 0, done: 0 } },
-            { pod: 'BE', progress: 0, statusCounts: { backlog: 0, todo: 0, 'in-progress': 0, 'pr-review': 0, 'pod-lead-approved': 0, 'ready-for-integration': 0, 'integration-verified': 0, done: 0 } },
-            { pod: 'INT', progress: 0, statusCounts: { backlog: 0, todo: 0, 'in-progress': 0, 'pr-review': 0, 'pod-lead-approved': 0, 'ready-for-integration': 0, 'integration-verified': 0, done: 0 } },
-            { pod: 'QA', progress: 0, statusCounts: { backlog: 0, todo: 0, 'in-progress': 0, 'pr-review': 0, 'pod-lead-approved': 0, 'ready-for-integration': 0, 'integration-verified': 0, done: 0 } },
-          ],
+          // Only the pods this project really has (none yet for a new project),
+          // so the progress section never links to a pod that doesn't exist.
+          pods: (await podsApi.listPods(proj.slug)).map((pod) => ({
+            pod: pod.type,
+            progress: 0,
+            lead: pod.leadId && pod.leadName ? { id: pod.leadId, name: pod.leadName, initials: initialsOf(pod.leadName) } : undefined,
+            statusCounts: emptyCounts(),
+          })),
         };
       }
     } catch {
