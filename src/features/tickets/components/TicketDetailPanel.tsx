@@ -133,6 +133,10 @@ export function TicketDetailPanel(props: TicketDetailPanelProps) {
               {permissions.canAssign ? (
                 <select id={`${ids}-a`} value={assigneeId} onChange={(e) => setAssigneeId(e.target.value)} className={`h-[38px] ${fieldClass}`}>
                   <option value="">Unassigned</option>
+                  {/* Keep the current assignee visible and selectable even if they aren't in this pod. */}
+                  {ticket.assigneeId && !members.some((m) => m.userId === ticket.assigneeId) && (
+                    <option value={ticket.assigneeId}>{assigneeName} (not in this pod)</option>
+                  )}
                   {members.map((m) => (
                     <option key={m.userId} value={m.userId}>{m.name}</option>
                   ))}

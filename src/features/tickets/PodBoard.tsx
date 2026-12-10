@@ -30,6 +30,7 @@ import { BoardFilters, type BoardView } from './components/BoardFilters';
 import { BacklogTable } from './components/BacklogTable';
 import { TicketForm } from './components/TicketForm';
 import { TicketDetailPanel } from './components/TicketDetailPanel';
+import { findPersonById } from './lib/ticketAdapter';
 import { BoardNotice, type Notice } from './components/BoardNotice';
 
 export interface PodBoardProps {
@@ -89,7 +90,12 @@ function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, curr
 
   const memberOptions = useMemo(() => members.map((m) => ({ userId: m.userId, name: m.name })), [members]);
   const assigneeName = useCallback(
-    (assigneeId: string | null) => (assigneeId ? members.find((m) => m.userId === assigneeId)?.name ?? 'Former member' : 'Unassigned'),
+    // Pod members first; then anyone else the app knows (an assignee need not be
+    // in this pod, e.g. dashboard sample tickets); only then "Former member".
+    (assigneeId: string | null) =>
+      assigneeId
+        ? members.find((m) => m.userId === assigneeId)?.name ?? findPersonById(assigneeId)?.name ?? 'Former member'
+        : 'Unassigned',
     [members]
   );
   const podTypeOf = (id: string) => podTypes[id] ?? '';

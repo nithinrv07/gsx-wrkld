@@ -24,6 +24,13 @@ test.describe('Links lead somewhere real', () => {
     await expect(panel.getByLabel('Title')).toHaveValue('Implement login authentication');
   });
 
+  test('the detail panel shows an assignee who is not in the pod', async ({ page }) => {
+    await signInAs(page, 'Nithin R V');
+    await page.goto('/projects/wrkld/pods/pod-be?ticket=WRK-131');
+    const assignee = page.getByRole('dialog').getByLabel('Assignee');
+    await expect(assignee.locator('option:checked')).toHaveText('Nithin R V (not in this pod)');
+  });
+
   test('a pod link without ?ticket= still opens on Members', async ({ page }) => {
     await signInAs(page, 'Nithin R V');
     await page.goto('/projects/wrkld-core/pods/pod-fe');

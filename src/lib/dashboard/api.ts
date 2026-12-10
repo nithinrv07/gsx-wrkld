@@ -217,7 +217,18 @@ export async function fetchProjectAnalytics(slug: string, viewer: Viewer): Promi
 
 export async function fetchProjectTickets(slug: string, viewer: Viewer): Promise<Ticket[]> {
   await simulate('analytics');
-  if (!visibleProjects(viewer).some((p) => matchProjectSlug(p.slug, slug))) return [];
+  // Same visibility as fetchProjectAnalytics: sample projects follow membership;
+  // any other project that exists (e.g. created on /projects) is visible, so its
+  // ticket table matches the progress summary above it.
+  const isSample = PROJECT_RECORDS.some((p) => matchProjectSlug(p.slug, slug));
+  if (isSample && !visibleProjects(viewer).some((p) => matchProjectSlug(p.slug, slug))) return [];
+  if (!isSample) {
+    try {
+      await mockStorageAdapter.getProjectBySlug(slug);
+    } catch {
+      return [];
+    }
+  }
   const allTickets = getUnifiedDashboardTickets();
   return allTickets.filter((t) => matchProjectSlug(t.projectSlug, slug));
 }
