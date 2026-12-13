@@ -9,6 +9,7 @@ import { PROJECT_STATUS_BADGE } from '@/lib/dashboard/meta';
 import { dashboardRoutes } from '@/lib/dashboard/routes';
 import { PanelEmpty, PanelHeader, InitialsAvatar } from './primitives';
 import { ProjectSummaryCard } from './ProjectSummaryCard';
+import { CLOSED_PROJECT_STATUSES } from '@/constants/projectConfig';
 
 type Filter = 'all' | 'open' | 'completed';
 type ViewMode = 'table' | 'cards';
@@ -29,7 +30,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
   const shown = useMemo(
     () =>
       projects.filter((p) =>
-        filter === 'all' ? true : filter === 'completed' ? p.status === 'completed' : p.status !== 'completed'
+        filter === 'all' ? true : filter === 'completed' ? CLOSED_PROJECT_STATUSES.includes(p.status) : !CLOSED_PROJECT_STATUSES.includes(p.status)
       ),
     [projects, filter]
   );
@@ -118,7 +119,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                 const badge = PROJECT_STATUS_BADGE[p.status];
                 const pods = PROJECT_PODS[p.slug] || ['FE', 'BE'];
                 const variant =
-                  p.status === 'completed' ? 'emerald' : p.status === 'blocked' ? 'rose' : 'brand';
+                  p.status === 'completed' ? 'emerald' : p.status === 'on-hold' ? 'amber' : 'brand';
 
                 return (
                   <tr key={p.slug} className="hover:bg-slate-50/80 transition-colors group">

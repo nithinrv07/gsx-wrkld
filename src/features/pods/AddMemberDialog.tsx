@@ -15,6 +15,8 @@ interface AddMemberDialogProps {
   existingEmails: string[];
   /** Only Project Lead and Super Admin may make someone Pod Lead. */
   canAssignLead?: boolean;
+  /** The project's team (lead + members); offered as one-click picks. */
+  projectTeam?: { name: string; email: string }[];
 }
 
 export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
@@ -23,6 +25,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
   onAddMember,
   existingEmails,
   canAssignLead = false,
+  projectTeam = [],
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -115,6 +118,45 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {(() => {
+            const picks = projectTeam.filter(
+              (p) => !existingEmails.some((e) => e.trim().toLowerCase() === p.email.toLowerCase())
+            );
+            if (picks.length === 0) return null;
+            return (
+              <div>
+                <p id="add-member-team-label" className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                  From this project&apos;s team
+                </p>
+                <ul aria-labelledby="add-member-team-label" className="flex flex-wrap gap-1.5">
+                  {picks.map((p) => {
+                    const selected = email.trim().toLowerCase() === p.email.toLowerCase();
+                    return (
+                      <li key={p.email}>
+                        <button
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => {
+                            setName(p.name);
+                            setEmail(p.email);
+                            setError('');
+                          }}
+                          className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+                            selected
+                              ? 'bg-[#5851d8] border-[#5851d8] text-white'
+                              : 'bg-white border-slate-200 text-slate-700 hover:border-[#5851d8]/50'
+                          }`}
+                        >
+                          {p.name}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-1.5 text-[11px] text-slate-400">Pick someone, or type a name and email below.</p>
+              </div>
+            );
+          })()}
           <div>
             <label
               htmlFor="add-member-name"

@@ -2,28 +2,21 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Calendar, ArrowUpRight, FolderKanban } from 'lucide-react';
+import { Calendar, ArrowUpRight, FolderKanban, Users } from 'lucide-react';
 import { Project } from '@/types';
 import { Card, CardContent, StatusBadge } from '@/components/ui';
+import { DEPARTMENT_CONFIG } from '@/constants/projectConfig';
+import { formatProjectDateRange } from '@/lib/projectFormat';
 
 export interface ProjectCardProps {
   project: Project;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
-  // Format target date
-  const formattedDate = React.useMemo(() => {
-    try {
-      const date = new Date(project.targetDate);
-      return date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      });
-    } catch {
-      return project.targetDate;
-    }
-  }, [project.targetDate]);
+  const dateRange = formatProjectDateRange(project.startDate, project.targetDate);
+  const shownTools = project.tools.slice(0, 3);
+  const moreTools = project.tools.length - shownTools.length;
+  const teamSize = project.teamMembers.length + 1; // + lead
 
   return (
     <Link href={`/projects/${project.slug}`} className="block group h-full">
@@ -48,17 +41,35 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
               </h3>
               <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#5851d8] transition-colors shrink-0" />
             </div>
-            <p className="font-mono text-xs text-slate-400 font-medium">
-              /{project.slug}
+            <p className="text-xs text-slate-400 font-medium">
+              <span className="font-mono">/{project.slug}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{DEPARTMENT_CONFIG[project.department].label}</span>
             </p>
             {project.description && (
               <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed pt-1">
                 {project.description}
               </p>
             )}
+            {shownTools.length > 0 && (
+              <ul aria-label="Tools" className="flex flex-wrap gap-1 pt-1">
+                {shownTools.map((t) => (
+                  <li key={t} className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                    {t}
+                  </li>
+                ))}
+                {moreTools > 0 && (
+                  <li className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">+{moreTools}</li>
+                )}
+              </ul>
+            )}
+            <p className="flex items-center gap-1 pt-1 text-[11px] font-medium text-slate-500" title="Start – end date">
+              <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              {dateRange}
+            </p>
           </div>
 
-          {/* Meta Footer: Lead & Target Date */}
+          {/* Meta Footer: Lead & team size */}
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 gap-2">
             {/* Project Lead */}
             <div className="flex items-center gap-2 min-w-0" title={`Lead: ${project.projectLead.name}`}>
@@ -70,11 +81,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
               </span>
             </div>
 
-            {/* Target Date */}
-            <div className="flex items-center gap-1 text-slate-400 shrink-0 font-medium text-[11px]">
-              <Calendar className="w-3.5 h-3.5 text-slate-400" />
-              <span>{formattedDate}</span>
-            </div>
+            <span className="flex items-center gap-1 text-slate-400 shrink-0 font-medium text-[11px]" title={`${teamSize} people on this project`}>
+              <Users className="w-3.5 h-3.5" />
+              {teamSize} {teamSize === 1 ? 'person' : 'people'}
+            </span>
           </div>
         </CardContent>
       </Card>

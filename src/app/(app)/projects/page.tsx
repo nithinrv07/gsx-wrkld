@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { PageHeader, EmptyState, Button } from '@/components/ui';
 import { useProjects } from '@/hooks/useProjects';
-import { ProjectStatus } from '@/types';
+import { ProjectStatus, Department } from '@/types';
 import { ProjectFilters } from '@/components/projects/ProjectFilters';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ProjectTable } from '@/components/projects/ProjectTable';
@@ -21,6 +21,7 @@ export default function ProjectsPage() {
   const router = useRouter();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<ProjectStatus | 'all'>('all');
+  const [department, setDepartment] = useState<Department | 'all'>('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
@@ -36,6 +37,7 @@ export default function ProjectsPage() {
   } = useProjects({
     search: search.trim() || undefined,
     status: status !== 'all' ? status : undefined,
+    department: department !== 'all' ? department : undefined,
   });
 
   // "Showing X of Y": Y is every project, not just the ones matching the filters.
@@ -53,7 +55,7 @@ export default function ProjectsPage() {
       {/* Page Header */}
       <PageHeader
         title="Projects"
-        description="Cross-pod software projects, repositories, delivery milestones, and sprint cadences."
+        description="Projects across every department: who's on them, when they run, and the tools they use."
         breadcrumbs={[
           { label: 'Home', href: '/dashboard' },
           { label: 'Projects' },
@@ -77,6 +79,8 @@ export default function ProjectsPage() {
         onSearchChange={setSearch}
         status={status}
         onStatusChange={setStatus}
+        department={department}
+        onDepartmentChange={setDepartment}
         viewMode={viewMode}
         onViewModeChange={setViewMode}
         totalCount={totalCount}
@@ -137,20 +141,21 @@ export default function ProjectsPage() {
         // Empty State
         <EmptyState
           icon={FolderKanban}
-          title={search || status !== 'all' ? 'No Matching Projects' : 'No Projects Found'}
+          title={search || status !== 'all' || department !== 'all' ? 'No Matching Projects' : 'No Projects Found'}
           description={
-            search || status !== 'all'
+            search || status !== 'all' || department !== 'all'
               ? 'No projects match your current search or filter criteria. Try resetting filters or using a different query.'
               : 'There are no active projects configured in Wrkld yet. Get started by creating your first project.'
           }
           action={
-            search || status !== 'all' ? (
+            search || status !== 'all' || department !== 'all' ? (
               <Button
                 variant="secondary"
                 size="sm"
                 onClick={() => {
                   setSearch('');
                   setStatus('all');
+                  setDepartment('all');
                 }}
               >
                 Clear Filters

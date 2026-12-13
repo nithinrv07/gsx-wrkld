@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { Calendar, ChevronRight } from 'lucide-react';
 import { Project } from '@/types';
 import { DataTable, Column, StatusBadge } from '@/components/ui';
+import { DEPARTMENT_CONFIG } from '@/constants/projectConfig';
+import { formatProjectDateRange } from '@/lib/projectFormat';
 
 export interface ProjectTableProps {
   projects: Project[];
@@ -39,6 +41,12 @@ export const ProjectTable: React.FC<ProjectTableProps> = ({
       render: (project) => <StatusBadge status={project.status} size="sm" />,
     },
     {
+      key: 'department',
+      header: 'Department',
+      width: '130px',
+      render: (project) => <span className="text-xs text-slate-600">{DEPARTMENT_CONFIG[project.department].label}</span>,
+    },
+    {
       key: 'projectLead',
       header: 'Project Lead',
       width: '200px',
@@ -60,26 +68,14 @@ export const ProjectTable: React.FC<ProjectTableProps> = ({
     },
     {
       key: 'targetDate',
-      header: 'Target Date',
-      width: '160px',
-      render: (project) => {
-        try {
-          const date = new Date(project.targetDate);
-          const formatted = date.toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-          });
-          return (
-            <div className="flex items-center gap-1.5 text-xs text-slate-600">
-              <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span>{formatted}</span>
-            </div>
-          );
-        } catch {
-          return <span className="text-xs text-slate-600">{project.targetDate}</span>;
-        }
-      },
+      header: 'Dates',
+      width: '200px',
+      render: (project) => (
+        <div className="flex items-center gap-1.5 text-xs text-slate-600">
+          <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <span>{formatProjectDateRange(project.startDate, project.targetDate)}</span>
+        </div>
+      ),
     },
     {
       key: 'actions',

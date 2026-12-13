@@ -92,7 +92,7 @@ export const PROJECT_RECORDS: ProjectRecord[] = [
     // Same projects as the Projects page (src/services/fixtures/projects.ts).
     slug: 'telemetry-engine',
     name: 'Agile Metrics & Telemetry',
-    status: 'in-progress',
+    status: 'active',
     progress: 42,
     lead: PEOPLE.divya,
     memberIds: ['usr-2', 'usr-3', 'usr-4', 'u-divya', 'u-arun', 'u-priya'],
@@ -134,7 +134,7 @@ export const PROJECT_RECORDS: ProjectRecord[] = [
   project({
     slug: 'auth-security',
     name: 'SSO & Enterprise RBAC',
-    status: 'blocked',
+    status: 'on-hold',
     progress: 55,
     lead: PEOPLE.naveen,
     memberIds: ['u-edwin', 'u-divya'],

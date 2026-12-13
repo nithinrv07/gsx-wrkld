@@ -89,6 +89,20 @@ const statusConfig: Record<
     border: 'border-emerald-200/70',
     dotBg: 'bg-emerald-500',
   },
+  'on-hold': {
+    label: 'On Hold',
+    bg: 'bg-amber-50',
+    text: 'text-amber-700',
+    border: 'border-amber-200/70',
+    dotBg: 'bg-amber-500',
+  },
+  cancelled: {
+    label: 'Cancelled',
+    bg: 'bg-slate-100',
+    text: 'text-slate-600',
+    border: 'border-slate-200',
+    dotBg: 'bg-slate-400',
+  },
 };
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({

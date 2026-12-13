@@ -29,7 +29,7 @@ test.describe('Site check polish', () => {
     await signInAs(page, 'Nithin R V');
     await page.goto('/projects');
     await expect(page.getByText(/Showing 6 of 6/)).toBeVisible();
-    await page.getByPlaceholder('Search projects by name, slug or lead...').fill('kanban');
+    await page.getByLabel('Search projects').fill('kanban');
     await expect(page.getByText(/Showing 1 of 6/)).toBeVisible();
   });
 

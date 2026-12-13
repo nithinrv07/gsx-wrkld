@@ -10,15 +10,15 @@ import { InitialsAvatar } from './primitives';
 const accent: Record<ProjectSummary['status'], string> = {
   planning: 'border-l-sky-400',
   active: 'border-l-[#5851d8]',
-  'in-progress': 'border-l-blue-500',
-  blocked: 'border-l-rose-500',
+  'on-hold': 'border-l-amber-500',
   completed: 'border-l-emerald-500',
+  cancelled: 'border-l-slate-300',
 };
 
 export const ProjectSummaryCard: React.FC<{ project: ProjectSummary }> = ({ project }) => {
   const badge = PROJECT_STATUS_BADGE[project.status];
   const variant =
-    project.status === 'completed' ? 'emerald' : project.status === 'blocked' ? 'rose' : 'brand';
+    project.status === 'completed' ? 'emerald' : project.status === 'on-hold' ? 'amber' : 'brand';
 
   return (
     <Card hoverable className={`flex h-full flex-col border-l-4 ${accent[project.status]}`}>

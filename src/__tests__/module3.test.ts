@@ -143,6 +143,7 @@ describe('Module 3: Project & Sprint Management Unit Tests', () => {
         name: 'Automated Test Project',
         slug: uniqueSlug,
         description: 'Created during test run',
+        startDate: '2026-12-01',
         targetDate: '2026-12-31',
         status: 'planning',
         projectLead: {
@@ -162,11 +163,11 @@ describe('Module 3: Project & Sprint Management Unit Tests', () => {
     test('updates an existing project by slug or by id', async () => {
       const updated = await mockStorageAdapter.updateProject('wrkld-core', {
         name: 'Wrkld Core Platform Updated',
-        status: 'on-track',
+        status: 'on-hold',
       });
 
       assert.equal(updated.name, 'Wrkld Core Platform Updated');
-      assert.equal(updated.status, 'on-track');
+      assert.equal(updated.status, 'on-hold');
 
       const fetched = await mockStorageAdapter.getProjectBySlug('wrkld-core');
       assert.equal(fetched.name, 'Wrkld Core Platform Updated');

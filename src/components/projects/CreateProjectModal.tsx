@@ -1,15 +1,16 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { X, FolderPlus, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { ProjectStatus } from '@/types';
 import { Button } from '@/components/ui';
 import { useCreateProject } from '@/hooks/useProjects';
 import { projectsApi } from '@/services/api';
-import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { PROJECT_PEOPLE, findProjectPerson } from '@/constants/projectPeople';
+import { PROJECT_STATUSES, PROJECT_STATUS_LABELS } from '@/constants/projectConfig';
+import { ProjectExtraFields, type ProjectExtraFieldsValue } from './ProjectExtraFields';
 
 export interface CreateProjectModalProps {
   isOpen: boolean;
@@ -17,25 +18,13 @@ export interface CreateProjectModalProps {
   onCreated?: (slug: string) => void;
 }
 
-// Who can lead a project: the same people as the rest of the app. The people you
-// can sign in as (MOCK_USERS, with their real roles and emails) come first, then the
-// other leads who appear in the sample projects. Roles use the Blueprint names.
-const initialsOf = (name: string) =>
-  name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+// Who can lead or join a project. Kept as a named export for existing imports.
+export const AVAILABLE_PROJECT_LEADS = PROJECT_PEOPLE;
 
-export const AVAILABLE_PROJECT_LEADS = [
-  ...MOCK_USERS.map((u) => ({ name: u.name, email: u.email, initials: initialsOf(u.name), role: u.globalRole })),
-  { name: 'Arun K', email: 'arun@gsx.org', initials: 'AK', role: 'Pod Lead' },
-  { name: 'Divya R', email: 'divya@gsx.org', initials: 'DR', role: 'Pod Lead' },
-  { name: 'Keerthana S', email: 'keerthana@gsx.org', initials: 'KS', role: 'Contributor' },
-  { name: 'Edwin A', email: 'edwin@gsx.org', initials: 'EA', role: 'Contributor' },
-  { name: 'Naveen M', email: 'naveen@gsx.org', initials: 'NM', role: 'Contributor' },
-];
+const todayIso = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 export function slugify(text: string): string {
   return text
@@ -63,13 +52,20 @@ export const createProjectSchema = z.object({
       SLUG_REGEX,
       'Slug can only contain lowercase letters, numbers, and hyphens (e.g. mobile-app).'
     ),
+  startDate: z
+    .string()
+    .min(1, 'Start date is required.')
+    .refine((val) => !isNaN(new Date(val).getTime()), 'Please select a valid date.'),
   targetDate: z
     .string()
-    .min(1, 'Target completion date is required.')
+    .min(1, 'End date is required.')
     .refine((val) => !isNaN(new Date(val).getTime()), 'Please select a valid date.'),
-  status: z.enum(['planning', 'active', 'in-progress', 'on-track', 'completed', 'blocked'] as const),
+  status: z.enum(PROJECT_STATUSES),
   projectLeadIndex: z.number().int().min(0),
   description: z.string().optional(),
+}).refine((d) => !d.startDate || !d.targetDate || d.targetDate >= d.startDate, {
+  message: "End date can't be before the start date.",
+  path: ['targetDate'],
 });
 
 export type CreateProjectFormData = z.infer<typeof createProjectSchema>;
@@ -85,24 +81,35 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const createMutation = useCreateProject();
+  const [extras, setExtras] = useState<ProjectExtraFieldsValue>({
+    department: 'engineering',
+    teamEmails: [],
+    tools: [],
+    extraFields: {},
+  });
 
   const {
     register,
     handleSubmit,
     setValue,
     setError,
+    control,
     formState: { errors },
   } = useForm<CreateProjectFormData>({
     resolver: zodResolver(createProjectSchema),
     defaultValues: {
       name: '',
       slug: '',
+      startDate: todayIso(),
       targetDate: '',
       status: 'planning',
       projectLeadIndex: 0,
       description: '',
     },
   });
+
+  const leadIndex = useWatch({ control, name: 'projectLeadIndex' });
+  const leadEmail = (AVAILABLE_PROJECT_LEADS[leadIndex] ?? AVAILABLE_PROJECT_LEADS[0]).email;
 
   const nameRegister = register('name');
   const slugRegister = register('slug');
@@ -151,13 +158,20 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
         name: data.name.trim(),
         slug: cleanSlug,
         description: data.description?.trim() || undefined,
-        status: data.status as ProjectStatus,
+        status: data.status,
+        department: extras.department,
         projectLead: {
           name: lead.name,
           email: lead.email,
           initials: lead.initials,
         },
+        teamMembers: extras.teamEmails
+          .map((e) => findProjectPerson(e))
+          .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.email !== lead.email),
+        startDate: data.startDate,
         targetDate: data.targetDate,
+        tools: extras.tools,
+        extraFields: extras.extraFields,
       });
 
       setSuccessMessage(`Project "${created.name}" created successfully!`);
@@ -174,7 +188,7 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
   };
 
   return (
-    <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
+    <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
       {/* Header */}
       <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -189,7 +203,7 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
               Create New Project
             </h2>
             <p className="text-xs text-slate-500">
-              Define project identity, target milestone, and lead assignment.
+              Name, dates, lead and team. Tools and extra fields adapt to the department.
             </p>
           </div>
         </div>
@@ -276,50 +290,44 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
           )}
         </div>
 
-        {/* Target Date & Initial Status */}
+        {/* Start & End Date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="target-date"
-              className="text-xs font-semibold text-slate-700"
-            >
-              Target Date *
-            </label>
-            <input
-              id="target-date"
-              type="date"
-              {...register('targetDate')}
-              className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-white transition-all outline-none ${
-                errors.targetDate
-                  ? 'border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
-                  : 'border-slate-200 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15'
-              }`}
-            />
-            {errors.targetDate && (
-              <p className="text-xs text-rose-600 font-medium">
-                {errors.targetDate.message}
-              </p>
-            )}
-          </div>
+          {(['startDate', 'targetDate'] as const).map((field) => (
+            <div key={field} className="space-y-1.5">
+              <label htmlFor={`project-${field}`} className="text-xs font-semibold text-slate-700">
+                {field === 'startDate' ? 'Start Date *' : 'End Date *'}
+              </label>
+              <input
+                id={`project-${field}`}
+                type="date"
+                {...register(field)}
+                className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-white transition-all outline-none ${
+                  errors[field]
+                    ? 'border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
+                    : 'border-slate-200 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15'
+                }`}
+              />
+              {errors[field] && <p className="text-xs text-rose-600 font-medium">{errors[field]?.message}</p>}
+            </div>
+          ))}
+        </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor="project-status"
-              className="text-xs font-semibold text-slate-700"
-            >
-              Initial Status
-            </label>
-            <select
-              id="project-status"
-              {...register('status')}
-              className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
-            >
-              <option value="planning">Planning</option>
-              <option value="active">Active</option>
-              <option value="in-progress">In Progress</option>
-              <option value="on-track">On Track</option>
-            </select>
-          </div>
+        {/* Status */}
+        <div className="space-y-1.5">
+          <label htmlFor="project-status" className="text-xs font-semibold text-slate-700">
+            Status
+          </label>
+          <select
+            id="project-status"
+            {...register('status')}
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
+          >
+            {PROJECT_STATUSES.map((st) => (
+              <option key={st} value={st}>
+                {PROJECT_STATUS_LABELS[st]}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Project Lead */}
@@ -342,6 +350,8 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
             ))}
           </select>
         </div>
+
+        <ProjectExtraFields value={extras} onChange={setExtras} leadEmail={leadEmail} idPrefix="create-project" />
 
         {/* Description */}
         <div className="space-y-1.5">

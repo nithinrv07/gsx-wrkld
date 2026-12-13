@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+
+// Projects section: core fields, statuses, tools, departments.
+
+test('create a Media project with team, tools and a media field', async ({ page }) => {
+  await page.goto('/sign-in');
+  await page.locator('label', { hasText: 'Nithin R V' }).click();
+  await page.getByRole('button', { name: /sign in with github/i }).click();
+  await page.waitForURL('**/dashboard');
+
+  await page.goto('/projects');
+  await page.getByRole('button', { name: 'New Project' }).click();
+  const dialog = page.getByRole('dialog');
+
+  await dialog.getByLabel(/Project Name/).fill('Campus Documentary');
+  await dialog.getByLabel('Start Date *').fill('2027-01-05');
+  await dialog.getByLabel('End Date *').fill('2027-02-20');
+  await dialog.getByLabel('Status').selectOption('active');
+
+  await dialog.getByLabel('Department').selectOption('media');
+  await dialog.getByLabel(/Team Members/).selectOption('megha@gsx.org');
+  await dialog.getByRole('button', { name: /DaVinci Resolve/ }).click();
+  await dialog.getByLabel('Add another tool').fill('Frame.io Pro');
+  await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+  await dialog.getByLabel(/Publishing platform/).fill('YouTube');
+
+  await dialog.getByRole('button', { name: 'Create Project' }).click();
+  await page.waitForURL('**/projects/campus-documentary');
+
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { name: 'Campus Documentary' }).first()).toBeVisible();
+  await expect(main).toContainText('Media');
+  await expect(main).toContainText('Jan 5 – Feb 20, 2027');
+  await expect(main.getByRole('heading', { name: /Team \(2\)/ })).toBeVisible();
+  await expect(main).toContainText('Megha I');
+  await expect(main).toContainText('DaVinci Resolve');
+  await expect(main).toContainText('Frame.io Pro');
+  await expect(main).toContainText('YouTube');
+});
+
+test('project list filters by department and shows the five statuses', async ({ page }) => {
+  await page.goto('/sign-in');
+  await page.locator('label', { hasText: 'Nithin R V' }).click();
+  await page.getByRole('button', { name: /sign in with github/i }).click();
+  await page.waitForURL('**/dashboard');
+  await page.goto('/projects');
+
+  for (const s of ['Planning', 'Active', 'On Hold', 'Completed', 'Cancelled']) {
+    await expect(page.getByRole('button', { name: s, exact: true })).toBeVisible();
+  }
+  await page.getByLabel('Department').selectOption('design');
+  await expect(page.getByText(/Showing 1 of 6/)).toBeVisible();
+  await expect(page.getByRole('link', { name: /Next-Gen Design System v2/ })).toBeVisible();
+});

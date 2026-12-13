@@ -15,6 +15,7 @@ import { can } from './permissions';
 import { mockStorageAdapter } from '@/services/api/mockAdapter';
 import { getUnifiedDashboardTickets, matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
 import { podsApi } from '@/services/api/podsApi';
+import { normalizeProjectStatus } from '@/constants/projectConfig';
 
 const emptyCounts = (): StatusCounts => ({
   backlog: 0,
@@ -127,13 +128,8 @@ export async function fetchOpenBlockers(viewer: Viewer): Promise<Ticket[]> {
   );
 }
 
-function toDashboardProjectStatus(status: string): import('@/types/dashboard').ProjectStatus {
-  if (status === 'on-track') return 'active';
-  if (status === 'completed' || status === 'blocked' || status === 'in-progress' || status === 'planning') {
-    return status;
-  }
-  return 'active';
-}
+// Projects and the dashboard share the same five statuses.
+const toDashboardProjectStatus = normalizeProjectStatus;
 
 export async function fetchProjectAnalytics(slug: string, viewer: Viewer): Promise<ProjectAnalytics> {
   const { empty } = await simulate('analytics');

@@ -111,9 +111,9 @@ export const SEVERITY_META: Record<Severity, { label: string; className: string 
 export const PROJECT_STATUS_BADGE: Record<ProjectStatus, { status: StatusType; label: string }> = {
   planning: { status: 'planning', label: 'Planning' },
   active: { status: 'active', label: 'Active' },
-  'in-progress': { status: 'in-progress', label: 'In Progress' },
-  blocked: { status: 'blocked', label: 'On Hold' },
+  'on-hold': { status: 'on-hold', label: 'On Hold' },
   completed: { status: 'completed', label: 'Completed' },
+  cancelled: { status: 'cancelled', label: 'Cancelled' },
 };
 
 /** Ticket counts grouped into not started / in flight / done. Counts only — no percentages. */

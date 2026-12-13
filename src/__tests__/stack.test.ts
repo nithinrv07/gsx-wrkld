@@ -12,6 +12,7 @@ describe('Task 7: Complete Frontend Stack Verification', () => {
       const valid = {
         name: 'Wrkld Mobile App',
         slug: 'wrkld-mobile-app',
+        startDate: '2026-12-01',
         targetDate: '2026-12-31',
         status: 'active' as const,
         projectLeadIndex: 0,
@@ -25,6 +26,7 @@ describe('Task 7: Complete Frontend Stack Verification', () => {
       const invalid = {
         name: 'AB',
         slug: 'ab-project',
+        startDate: '2026-12-01',
         targetDate: '2026-12-31',
         status: 'planning' as const,
         projectLeadIndex: 0,

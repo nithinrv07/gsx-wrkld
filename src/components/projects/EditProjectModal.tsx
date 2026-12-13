@@ -6,6 +6,9 @@ import { Project, ProjectStatus } from '@/types';
 import { Button } from '@/components/ui';
 import { useUpdateProject } from '@/hooks/useProjects';
 import { AVAILABLE_PROJECT_LEADS } from './CreateProjectModal';
+import { PROJECT_STATUSES, PROJECT_STATUS_LABELS } from '@/constants/projectConfig';
+import { findProjectPerson } from '@/constants/projectPeople';
+import { ProjectExtraFields, type ProjectExtraFieldsValue } from './ProjectExtraFields';
 
 export interface EditProjectModalProps {
   isOpen: boolean;
@@ -21,7 +24,14 @@ interface FormProps {
 const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
   const [name, setName] = useState(project.name);
   const [description, setDescription] = useState(project.description || '');
+  const [startDate, setStartDate] = useState(project.startDate);
   const [targetDate, setTargetDate] = useState(project.targetDate);
+  const [extras, setExtras] = useState<ProjectExtraFieldsValue>({
+    department: project.department,
+    teamEmails: project.teamMembers.map((m) => m.email),
+    tools: project.tools,
+    extraFields: project.extraFields,
+  });
   const [status, setStatus] = useState<ProjectStatus>(project.status);
   const [selectedLeadIndex, setSelectedLeadIndex] = useState(() => {
     // Match by email, then by name (projects saved before the email domain
@@ -54,8 +64,13 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
     if (!name.trim()) {
       newErrors.name = 'Project name is required.';
     }
+    if (!startDate) {
+      newErrors.startDate = 'Start date is required.';
+    }
     if (!targetDate) {
-      newErrors.targetDate = 'Target date is required.';
+      newErrors.targetDate = 'End date is required.';
+    } else if (startDate && targetDate < startDate) {
+      newErrors.targetDate = "End date can't be before the start date.";
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -74,7 +89,15 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
         name: name.trim(),
         description: description.trim(),
         status,
+        startDate,
         targetDate,
+        department: extras.department,
+        tools: extras.tools,
+        extraFields: extras.extraFields,
+        // Known people from the picker; anyone else already on the team is kept as-is.
+        teamMembers: extras.teamEmails
+          .map((e) => findProjectPerson(e) ?? project.teamMembers.find((m) => m.email === e))
+          .filter((m): m is NonNullable<typeof m> => Boolean(m) && m!.email !== lead?.email),
         projectLead: lead
           ? {
               name: lead.name,
@@ -95,7 +118,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
   };
 
   return (
-    <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
+    <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
       {/* Header */}
       <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -163,55 +186,48 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
           )}
         </div>
 
-        {/* Status & Target Date */}
+        {/* Start & End Date */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label
-              htmlFor="edit-status"
-              className="text-xs font-semibold text-slate-700"
-            >
-              Project Status
-            </label>
-            <select
-              id="edit-status"
-              value={status}
-              onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-              className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
-            >
-              <option value="planning">Planning</option>
-              <option value="active">Active</option>
-              <option value="in-progress">In Progress</option>
-              <option value="on-track">On Track</option>
-              <option value="completed">Completed</option>
-              <option value="blocked">Blocked</option>
-            </select>
-          </div>
+          {([
+            ['edit-start-date', 'Start Date *', startDate, setStartDate, 'startDate'],
+            ['edit-target-date', 'End Date *', targetDate, setTargetDate, 'targetDate'],
+          ] as const).map(([id, label, value, setValue, key]) => (
+            <div key={id} className="space-y-1.5">
+              <label htmlFor={id} className="text-xs font-semibold text-slate-700">
+                {label}
+              </label>
+              <input
+                id={id}
+                type="date"
+                value={value}
+                onChange={(e) => {
+                  setValue(e.target.value);
+                  if (errors[key]) setErrors((prev) => ({ ...prev, [key]: '' }));
+                }}
+                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all"
+              />
+              {errors[key] && <p className="text-xs text-rose-600 font-medium">{errors[key]}</p>}
+            </div>
+          ))}
+        </div>
 
-          <div className="space-y-1.5">
-            <label
-              htmlFor="edit-target-date"
-              className="text-xs font-semibold text-slate-700"
-            >
-              Target Date *
-            </label>
-            <input
-              id="edit-target-date"
-              type="date"
-              value={targetDate}
-              onChange={(e) => {
-                setTargetDate(e.target.value);
-                if (errors.targetDate) {
-                  setErrors((prev) => ({ ...prev, targetDate: '' }));
-                }
-              }}
-              className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all"
-            />
-            {errors.targetDate && (
-              <p className="text-xs text-rose-600 font-medium">
-                {errors.targetDate}
-              </p>
-            )}
-          </div>
+        {/* Status */}
+        <div className="space-y-1.5">
+          <label htmlFor="edit-status" className="text-xs font-semibold text-slate-700">
+            Status
+          </label>
+          <select
+            id="edit-status"
+            value={status}
+            onChange={(e) => setStatus(e.target.value as ProjectStatus)}
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
+          >
+            {PROJECT_STATUSES.map((st) => (
+              <option key={st} value={st}>
+                {PROJECT_STATUS_LABELS[st]}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Lead */}
@@ -235,6 +251,13 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
             ))}
           </select>
         </div>
+
+        <ProjectExtraFields
+          value={extras}
+          onChange={setExtras}
+          leadEmail={AVAILABLE_PROJECT_LEADS[selectedLeadIndex]?.email ?? ''}
+          idPrefix="edit-project"
+        />
 
         {/* Description */}
         <div className="space-y-1.5">

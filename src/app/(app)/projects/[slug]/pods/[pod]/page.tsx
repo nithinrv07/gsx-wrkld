@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, use, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { usePod, useSavePodMembers } from '@/hooks/usePods';
+import { useProject } from '@/hooks/useProjects';
 import { PodHeader } from '@/features/pods/PodHeader';
 import { MemberList } from '@/features/pods/MemberList';
 import { AddMemberDialog } from '@/features/pods/AddMemberDialog';
@@ -63,6 +64,9 @@ function PodDetailContent({
     const query = params.toString();
     router.replace(`${window.location.pathname}${query ? `?${query}` : ''}`, { scroll: false });
   };
+  // The project's team is offered first when adding someone to this pod.
+  const { data: project } = useProject(projectSlug ?? podData?.projectSlug ?? '');
+  const projectTeam = project ? [project.projectLead, ...project.teamMembers] : [];
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
 
   const myPodRole = user ? members.find((member) => member.userId === user.id)?.roleInPod : undefined;
@@ -239,6 +243,7 @@ function PodDetailContent({
         onClose={() => setIsAddDialogOpen(false)}
         onAddMember={handleAddMember}
         existingEmails={members.map((member) => member.email)}
+        projectTeam={projectTeam}
         canAssignLead={canAssignLead}
       />
     </div>

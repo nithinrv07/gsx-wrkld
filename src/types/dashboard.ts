@@ -28,7 +28,9 @@ export type TicketType = 'epic' | 'story' | 'integration' | 'bug' | 'blocker';
 
 export type Severity = 'low' | 'medium' | 'high' | 'critical';
 
-export type ProjectStatus = 'planning' | 'active' | 'in-progress' | 'blocked' | 'completed';
+// Same five statuses as the Projects module (src/constants/projectConfig.ts).
+export type { ProjectStatus } from '@/constants/projectConfig';
+import type { ProjectStatus } from '@/constants/projectConfig';
 
 export type StatusCounts = Record<TicketStatus, number>;
 

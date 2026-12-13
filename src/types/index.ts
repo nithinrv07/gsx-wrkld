@@ -19,7 +19,9 @@ export type StatusType =
   | 'review'
   | 'planning'
   | 'blocked'
-  | 'on-track';
+  | 'on-track'
+  | 'on-hold'
+  | 'cancelled';
 
 export interface UserProfile {
   name: string;
