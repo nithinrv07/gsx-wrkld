@@ -12,6 +12,8 @@ import type { TicketPermissions } from '../lib/ticketPermissions';
 import { TICKET_TITLE_MAX_LENGTH, validateTicketInput } from '../lib/ticketHelpers';
 import { BlockerHatch, TicketTypeBadge } from './ticketVisuals';
 import { BlockedByLinks } from './BlockedByLinks';
+import { PullRequestLinks } from './PullRequestLinks';
+import { isLive } from '@/services/api/http';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
 interface TicketDetailPanelProps {
@@ -169,6 +171,15 @@ export function TicketDetailPanel(props: TicketDetailPanelProps) {
             onLink={props.onLink}
             onRemove={props.onUnlink}
           />
+
+          {/* GitHub can only reach the server in live mode. */}
+          {isLive() && (
+            <PullRequestLinks
+              ticketKey={ticket.key}
+              pullRequests={ticket.pullRequests ?? []}
+              awaitingApproval={['backlog', 'todo', 'in_progress', 'pr_open_review'].includes(ticket.status)}
+            />
+          )}
 
           <section aria-labelledby={`${ids}-st`} className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">

@@ -38,6 +38,19 @@ export interface Ticket {
   sprintId: string | null;
   createdAt: string;
   updatedAt: string;
+  /** GitHub pull requests that name this ticket (live mode only). */
+  pullRequests?: TicketPullRequest[];
+}
+
+/** A GitHub pull request linked to a ticket by its key in the PR title or branch. */
+export interface TicketPullRequest {
+  repo: string;
+  number: number;
+  title: string;
+  url: string;
+  author: string;
+  state: 'draft' | 'open' | 'merged' | 'closed';
+  updatedAt: string;
 }
 
 /** A "Blocked by" link to an upstream ticket from another pod (Stretch S1). */

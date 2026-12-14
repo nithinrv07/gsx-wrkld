@@ -33,6 +33,7 @@ import type {
   UpdateTicketInput,
 } from '@/types/ticket';
 import type { Pod, PodMember, PodType } from '@/types/auth-pod';
+import { pullRequestsFor } from './github';
 
 // ── helpers ────────────────────────────────────────────────────────────────
 
@@ -278,7 +279,9 @@ const STATUS_IDS = TICKET_STATUSES.map((s) => s.id);
 const TYPE_IDS = TICKET_TYPES.map((t) => t.id);
 
 export async function listTickets(slug: string): Promise<Ticket[]> {
-  return (check(await db().from('tickets').select('*').eq('project_slug', canonicalSlug(slug)).order('created_at')) as TicketRow[]).map(toTicket);
+  const tickets = (check(await db().from('tickets').select('*').eq('project_slug', canonicalSlug(slug)).order('created_at')) as TicketRow[]).map(toTicket);
+  const prs = await pullRequestsFor(tickets.map((t) => t.key));
+  return tickets.map((t) => (prs.has(t.key) ? { ...t, pullRequests: prs.get(t.key) } : t));
 }
 
 /** All tickets (for dashboard roll-ups), with severity for blocker flags. */

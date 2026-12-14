@@ -6,11 +6,10 @@ import { requireUser } from './auth';
 import type { User } from '@/types/auth-pod';
 
 /**
- * The API only answers when live mode is on. It has no sign-in or permission
- * checks yet (Stages 2-3), so it must stay off wherever live mode is off,
- * including production today.
+ * The API only answers when live mode is on. In mock mode the app keeps its
+ * data in the browser, so the server has nothing to serve.
  */
-const apiEnabled = () => process.env.NEXT_PUBLIC_WRKLD_DATA_SOURCE === 'live';
+export const apiEnabled = () => process.env.NEXT_PUBLIC_WRKLD_DATA_SOURCE === 'live';
 
 /** What every API handler gets: the signed-in person. */
 export interface RequestContext {
