@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 import { handle, readJson } from '@/server/http';
 import { createProject, listProjects } from '@/server/repo';
 import type { CreateProjectInput, Department, ProjectStatus } from '@/types';
+import { assertCanCreateProject } from '@/server/policy';
 
 export async function GET(request: NextRequest) {
   return handle(() => {
@@ -15,5 +16,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  return handle(async () => createProject(await readJson<CreateProjectInput>(request)), 201);
+  return handle(async ({ user }) => {
+    assertCanCreateProject(user);
+    return createProject(await readJson<CreateProjectInput>(request));
+  }, 201);
 }

@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { Bell, Menu, ChevronDown, ChevronRight, Sparkles, LogOut } from 'lucide-react';
+import { Bell, Menu, ChevronDown, ChevronRight, Sparkles, LogOut, Users } from 'lucide-react';
+import { isLive } from '@/services/api/http';
 import { useMockSession, clearMockSession } from '@/features/auth/useMockSession';
 import { useSprints } from '@/hooks/useSprints';
 import { useProject } from '@/hooks/useProjects';
@@ -322,6 +323,17 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
                     </p>
                   </div>
                   <div className="py-1 text-sm text-slate-700">
+                    {/* Roles are real only in live mode; mock personas have fixed roles. */}
+                    {isLive() && user.globalRole === 'Super Admin' && (
+                      <Link
+                        href="/people"
+                        onClick={() => setShowUserMenu(false)}
+                        className="flex w-full items-center gap-2 px-4 py-2 hover:bg-slate-50 transition-colors"
+                      >
+                        <Users className="w-4 h-4" aria-hidden="true" />
+                        People and roles
+                      </Link>
+                    )}
                     <button
                       type="button"
                       onClick={signOut}

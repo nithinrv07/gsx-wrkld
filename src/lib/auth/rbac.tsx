@@ -36,45 +36,8 @@ function initialsOf(name: string): string {
   return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '?';
 }
 
-export function isSuperAdmin(role?: string): boolean {
-  if (!role) return false;
-  return role.trim().toLowerCase() === 'super admin';
-}
-
-export function checkCanCreateProject(user?: { role?: string } | null): boolean {
-  if (!user || !user.role) return false;
-  return isSuperAdmin(user.role);
-}
-
-export function checkCanEditProject(
-  user?: { role?: string; email?: string } | null,
-  projectLeadEmail?: string
-): boolean {
-  if (!user || !user.role) return false;
-  if (isSuperAdmin(user.role)) return true;
-  // If user is project lead
-  if (projectLeadEmail && user.email && projectLeadEmail.toLowerCase() === user.email.toLowerCase()) {
-    return true;
-  }
-  // Frontend Lead / Project Lead / Pod Lead can edit projects in their domain
-  const normalized = user.role.trim().toLowerCase();
-  return (
-    normalized === 'frontend lead' ||
-    normalized === 'project lead' ||
-    normalized === 'pod lead'
-  );
-}
-
-export function checkCanCreateSprint(user?: { role?: string } | null): boolean {
-  if (!user || !user.role) return false;
-  if (isSuperAdmin(user.role)) return true;
-  const normalized = user.role.trim().toLowerCase();
-  return (
-    normalized === 'frontend lead' ||
-    normalized === 'project lead' ||
-    normalized === 'pod lead'
-  );
-}
+import { checkCanCreateProject, checkCanCreateSprint, checkCanEditProject } from './rbac-rules';
+export { isSuperAdmin, checkCanCreateProject, checkCanEditProject, checkCanCreateSprint } from './rbac-rules';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 

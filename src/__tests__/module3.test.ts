@@ -40,14 +40,14 @@ describe('Module 3: Project & Sprint Management Unit Tests', () => {
         checkCanEditProject({ role: 'Frontend Lead', email: 'shwetha@wrkld.io' }, 'shwetha@wrkld.io'),
         true
       );
-      // Frontend Lead / Pod Lead can edit projects in their domain
+      // Leads can't edit projects they don't lead (the server refuses it too)
       assert.equal(
-        checkCanEditProject({ role: 'Frontend Lead', email: 'shwetha@wrkld.io' }, 'other@wrkld.io'),
-        true
+        checkCanEditProject({ role: 'Project Lead', email: 'shwetha@wrkld.io' }, 'other@wrkld.io'),
+        false
       );
       assert.equal(
         checkCanEditProject({ role: 'Pod Lead', email: 'arun@wrkld.io' }, 'other@wrkld.io'),
-        true
+        false
       );
       // Engineer / Viewer cannot edit
       assert.equal(

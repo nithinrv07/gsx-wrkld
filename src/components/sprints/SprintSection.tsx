@@ -7,6 +7,8 @@ import { useSprints } from '@/hooks/useSprints';
 import { SprintItem } from './SprintItem';
 import { CreateSprintModal } from './CreateSprintModal';
 import { useAuth } from '@/lib/auth/rbac';
+import { usePods } from '@/hooks/usePods';
+import { useMockSession } from '@/features/auth/useMockSession';
 
 export interface SprintSectionProps {
   projectSlug: string;
@@ -19,7 +21,13 @@ export const SprintSection: React.FC<SprintSectionProps> = ({
 }) => {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const { data: sprints, isLoading, isError, error, refetch } = useSprints(projectSlug);
-  const { canCreateSprint } = useAuth();
+  const { canCreateSprint: leadRole } = useAuth();
+  const session = useMockSession();
+  const { data: pods } = usePods(projectSlug);
+  // Same rule as the server: a lead role, or leading one of this project's pods.
+  const userId = session.status === 'signed-in' ? session.user.id : null;
+  const leadsAPod = !!userId && (pods ?? []).some((p) => p.members.some((m) => m.userId === userId && m.roleInPod === 'Pod Lead'));
+  const canCreateSprint = leadRole || leadsAPod;
 
   return (
     <Card className="border-slate-200/90 shadow-xs">

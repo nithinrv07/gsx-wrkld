@@ -119,3 +119,22 @@ export async function listPeople(): Promise<User[]> {
   const rows = (await db().from('people').select('*').order('name').then(check)) as PersonRow[];
   return rows.map(toUser);
 }
+
+/**
+ * Change someone's global role (Super Admins only: the route checks that).
+ * The workspace always keeps at least one Super Admin.
+ */
+export async function setGlobalRole(personId: string, role: unknown): Promise<User> {
+  if (typeof role !== 'string' || !(ROLES as readonly string[]).includes(role)) {
+    throw new HttpError(422, `Unknown role. Choose one of: ${ROLES.join(', ')}.`);
+  }
+  const { data, error } = await db().from('people').select('*').eq('id', personId).maybeSingle();
+  check({ data, error });
+  if (!data) throw new HttpError(404, 'Person not found.');
+  const person = data as PersonRow;
+  if (person.global_role === 'Super Admin' && role !== 'Super Admin') {
+    const admins = (await db().from('people').select('id').eq('global_role', 'Super Admin').then(check)) as { id: string }[];
+    if (admins.length <= 1) throw new HttpError(422, 'The workspace needs at least one Super Admin.');
+  }
+  return toUser(check(await db().from('people').update({ global_role: role }).eq('id', personId).select('*').single()) as PersonRow);
+}
