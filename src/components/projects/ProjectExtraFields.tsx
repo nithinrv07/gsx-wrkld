@@ -1,22 +1,17 @@
 'use client';
 
-// Department, team, tools and department-specific fields: shared by the
-// New Project and Edit Project dialogs so both look and behave the same.
+// Team, tools and optional fields: shared by the New Project and Edit
+// Project dialogs so both look and behave the same.
 
 import React, { useState } from 'react';
-import { Check, Plus, X } from 'lucide-react';
-import {
-  DEPARTMENTS,
-  DEPARTMENT_CONFIG,
-  type Department,
-} from '@/constants/projectConfig';
+import { Check, ChevronDown, Plus, X } from 'lucide-react';
+import { COMMON_TOOLS, PROJECT_EXTRA_FIELDS, TOOL_PRESETS } from '@/constants/projectConfig';
 import { useProjectPeople, type ProjectPersonOption } from '@/constants/projectPeople';
 
 const fieldClass =
   'w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all';
 
 export interface ProjectExtraFieldsValue {
-  department: Department;
   teamEmails: string[];
   tools: string[];
   extraFields: Record<string, string>;
@@ -32,7 +27,7 @@ interface Props {
 
 export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Props) {
   const [customTool, setCustomTool] = useState('');
-  const config = DEPARTMENT_CONFIG[value.department];
+  const [showAllTools, setShowAllTools] = useState(false);
   const set = (patch: Partial<ProjectExtraFieldsValue>) => onChange({ ...value, ...patch });
 
   // ── Team ──
@@ -54,30 +49,15 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
     if (t && !hasTool(t)) set({ tools: [...value.tools, t] });
     setCustomTool('');
   };
-  const otherTools = value.tools.filter((t) => !config.toolPresets.some((p) => p.toLowerCase() === t.toLowerCase()));
+  const isPreset = (t: string) => TOOL_PRESETS.some((p) => p.toLowerCase() === t.toLowerCase());
+  const otherTools = value.tools.filter((t) => !isPreset(t));
+  // The common tools, plus any other preset already picked; "Show all tools" reveals the rest.
+  const shownTools = showAllTools ? TOOL_PRESETS : TOOL_PRESETS.filter((t) => COMMON_TOOLS.includes(t) || hasTool(t));
+  const hiddenToolCount = TOOL_PRESETS.length - shownTools.length;
+  const filledExtras = PROJECT_EXTRA_FIELDS.filter((f) => value.extraFields[f.key]?.trim()).length;
 
   return (
     <>
-      {/* Department */}
-      <div className="space-y-1.5">
-        <label htmlFor={`${idPrefix}-department`} className="text-xs font-semibold text-slate-700">
-          Department
-        </label>
-        <select
-          id={`${idPrefix}-department`}
-          value={value.department}
-          onChange={(e) => set({ department: e.target.value as Department })}
-          className={`${fieldClass} cursor-pointer`}
-        >
-          {DEPARTMENTS.map((d) => (
-            <option key={d} value={d}>
-              {DEPARTMENT_CONFIG[d].label}
-            </option>
-          ))}
-        </select>
-        <p className="text-[11px] text-slate-400">Tool suggestions and optional fields below change with the department.</p>
-      </div>
-
       {/* Team members */}
       <div className="space-y-1.5">
         <label htmlFor={`${idPrefix}-team`} className="text-xs font-semibold text-slate-700">
@@ -122,7 +102,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
           Tools <span className="font-normal text-slate-400">(Optional)</span>
         </legend>
         <div className="flex flex-wrap gap-1.5">
-          {config.toolPresets.map((t) => {
+          {shownTools.map((t) => {
             const on = hasTool(t);
             return (
               <button
@@ -148,6 +128,16 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
             </span>
           ))}
         </div>
+        {(hiddenToolCount > 0 || showAllTools) && (
+          <button
+            type="button"
+            onClick={() => setShowAllTools((v) => !v)}
+            aria-expanded={showAllTools}
+            className="text-xs font-medium text-[#5851d8] hover:underline"
+          >
+            {showAllTools ? 'Show fewer tools' : `Show all tools (${hiddenToolCount} more)`}
+          </button>
+        )}
         <div className="flex gap-2">
           <label htmlFor={`${idPrefix}-custom-tool`} className="sr-only">
             Add another tool
@@ -177,13 +167,19 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
         </div>
       </fieldset>
 
-      {/* Department-specific optional fields */}
-      {config.extraFields.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {config.extraFields.map((f) => (
+      {/* Optional fields: links, budget, audience... collapsed so the form stays short */}
+      <details open={filledExtras > 0} className="group rounded-xl border border-slate-200 bg-white">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">
+          <span>
+            More details <span className="font-normal text-slate-400">(Optional{filledExtras ? ` · ${filledExtras} filled` : ''})</span>
+          </span>
+          <ChevronDown className="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-100 p-3.5">
+          {PROJECT_EXTRA_FIELDS.map((f) => (
             <div key={f.key} className="space-y-1.5">
               <label htmlFor={`${idPrefix}-x-${f.key}`} className="text-xs font-semibold text-slate-700">
-                {f.label} <span className="font-normal text-slate-400">(Optional)</span>
+                {f.label}
               </label>
               <input
                 id={`${idPrefix}-x-${f.key}`}
@@ -197,7 +193,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
             </div>
           ))}
         </div>
-      )}
+      </details>
     </>
   );
 }

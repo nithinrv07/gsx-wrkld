@@ -1,8 +1,8 @@
 import { test, expect } from './fixtures';
 
-// Projects section: core fields, statuses, tools, departments.
+// Projects section: core fields, statuses, tools and optional fields.
 
-test('create a Media project with team, tools and a media field', async ({ page }) => {
+test('create a project with team, tools and an optional field', async ({ page }) => {
   await page.goto('/sign-in');
   await page.locator('label', { hasText: 'Nithin R V' }).click();
   await page.getByRole('button', { name: /sign in with github/i }).click();
@@ -17,19 +17,20 @@ test('create a Media project with team, tools and a media field', async ({ page 
   await dialog.getByLabel('End Date *').fill('2027-02-20');
   await dialog.getByLabel('Status').selectOption('active');
 
-  await dialog.getByLabel('Department').selectOption('media');
+  await expect(dialog.getByLabel('Department')).toHaveCount(0);
   await dialog.getByLabel(/Team Members/).selectOption('megha@gsx.org');
+  await dialog.getByRole('button', { name: /Show all tools/ }).click();
   await dialog.getByRole('button', { name: /DaVinci Resolve/ }).click();
   await dialog.getByLabel('Add another tool').fill('Frame.io Pro');
   await dialog.getByRole('button', { name: 'Add', exact: true }).click();
-  await dialog.getByLabel(/Publishing platform/).fill('YouTube');
+  await dialog.locator('summary', { hasText: 'More details' }).click();
+  await dialog.getByLabel('Publishing platform').fill('YouTube');
 
   await dialog.getByRole('button', { name: 'Create Project' }).click();
   await page.waitForURL('**/projects/campus-documentary');
 
   const main = page.locator('main');
   await expect(main.getByRole('heading', { name: 'Campus Documentary' }).first()).toBeVisible();
-  await expect(main).toContainText('Media');
   await expect(main).toContainText('Jan 5 – Feb 20, 2027');
   await expect(main.getByRole('heading', { name: /Team \(2\)/ })).toBeVisible();
   await expect(main).toContainText('Megha I');
@@ -38,7 +39,7 @@ test('create a Media project with team, tools and a media field', async ({ page 
   await expect(main).toContainText('YouTube');
 });
 
-test('project list filters by department and shows the five statuses', async ({ page }) => {
+test('project list has the five status filters and no department filter', async ({ page }) => {
   await page.goto('/sign-in');
   await page.locator('label', { hasText: 'Nithin R V' }).click();
   await page.getByRole('button', { name: /sign in with github/i }).click();
@@ -48,9 +49,9 @@ test('project list filters by department and shows the five statuses', async ({ 
   for (const s of ['Planning', 'Active', 'On Hold', 'Completed', 'Cancelled']) {
     await expect(page.getByRole('button', { name: s, exact: true })).toBeVisible();
   }
-  await page.getByLabel('Department').selectOption('design');
-  await expect(page.getByText(/Showing 1 of 6/)).toBeVisible();
-  await expect(page.getByRole('link', { name: /Next-Gen Design System v2/ })).toBeVisible();
+  await expect(page.getByLabel('Department')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Active', exact: true }).click();
+  await expect(page.getByText(/Showing \d+ of 6/)).toBeVisible();
 });
 
 test.describe('a brand-new workspace', () => {

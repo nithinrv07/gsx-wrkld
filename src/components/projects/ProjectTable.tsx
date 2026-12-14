@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { Calendar, ChevronRight } from 'lucide-react';
 import { Project } from '@/types';
 import { DataTable, Column, StatusBadge } from '@/components/ui';
-import { DEPARTMENT_CONFIG } from '@/constants/projectConfig';
 import { formatProjectDateRange } from '@/lib/projectFormat';
 
 export interface ProjectTableProps {
@@ -39,12 +38,6 @@ export const ProjectTable: React.FC<ProjectTableProps> = ({
       header: 'Status',
       width: '140px',
       render: (project) => <StatusBadge status={project.status} size="sm" />,
-    },
-    {
-      key: 'department',
-      header: 'Department',
-      width: '130px',
-      render: (project) => <span className="text-xs text-slate-600">{DEPARTMENT_CONFIG[project.department].label}</span>,
     },
     {
       key: 'projectLead',

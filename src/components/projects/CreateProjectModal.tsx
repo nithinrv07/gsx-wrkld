@@ -84,7 +84,6 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
 
   const createMutation = useCreateProject();
   const [extras, setExtras] = useState<ProjectExtraFieldsValue>({
-    department: 'engineering',
     teamEmails: [],
     tools: [],
     extraFields: {},
@@ -166,7 +165,6 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
         slug: cleanSlug,
         description: data.description?.trim() || undefined,
         status: data.status,
-        department: extras.department,
         projectLead: {
           name: lead.name,
           email: lead.email,
@@ -210,7 +208,7 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
               Create New Project
             </h2>
             <p className="text-xs text-slate-500">
-              Name, dates, lead and team. Tools and extra fields adapt to the department.
+              Name, dates, lead and team. Tools and more details are optional.
             </p>
           </div>
         </div>

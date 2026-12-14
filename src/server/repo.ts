@@ -6,7 +6,6 @@ import 'server-only';
 
 import { check, db, HttpError } from './db';
 import {
-  DEPARTMENT_CONFIG,
   cleanExtraFields,
   cleanTools,
   normalizeDepartment,
@@ -108,12 +107,10 @@ export async function listProjects(filters: ProjectFilters = {}): Promise<Projec
         p.slug.includes(q) ||
         p.projectLead.name.toLowerCase().includes(q) ||
         p.teamMembers.some((m) => m.name.toLowerCase().includes(q)) ||
-        p.tools.some((t) => t.toLowerCase().includes(q)) ||
-        DEPARTMENT_CONFIG[p.department].label.toLowerCase().includes(q)
+        p.tools.some((t) => t.toLowerCase().includes(q))
     );
   }
   if (filters.status && filters.status !== 'all') result = result.filter((p) => p.status === filters.status);
-  if (filters.department && filters.department !== 'all') result = result.filter((p) => p.department === filters.department);
   return result;
 }
 
@@ -151,7 +148,7 @@ export async function createProject(input: Partial<CreateProjectInput>): Promise
     start_date: input.startDate,
     end_date: input.targetDate,
     tools: cleanTools(input.tools),
-    extra_fields: cleanExtraFields(department, input.extraFields),
+    extra_fields: cleanExtraFields(input.extraFields),
     ticket_prefix: prefix,
   };
   return toProject(check(await db().from('projects').insert(row).select('*').single()) as ProjectRow);
@@ -177,7 +174,7 @@ export async function updateProject(slugOrId: string, input: Partial<UpdateProje
     start_date: startDate,
     end_date: endDate,
     tools: input.tools ? cleanTools(input.tools) : existing.tools,
-    extra_fields: cleanExtraFields(department, input.extraFields ?? existing.extraFields),
+    extra_fields: cleanExtraFields(input.extraFields ?? existing.extraFields),
     updated_at: new Date().toISOString(),
   };
   return toProject(check(await db().from('projects').update(patch).eq('id', existing.id).select('*').single()) as ProjectRow);

@@ -2,8 +2,8 @@
 
 import React from 'react';
 import { Search, X, LayoutGrid, Table, RotateCcw } from 'lucide-react';
-import { ProjectStatus, Department } from '@/types';
-import { PROJECT_STATUSES, PROJECT_STATUS_LABELS, DEPARTMENTS, DEPARTMENT_CONFIG } from '@/constants/projectConfig';
+import { ProjectStatus } from '@/types';
+import { PROJECT_STATUSES, PROJECT_STATUS_LABELS } from '@/constants/projectConfig';
 import { Button } from '@/components/ui';
 
 export interface ProjectFiltersProps {
@@ -11,8 +11,6 @@ export interface ProjectFiltersProps {
   onSearchChange: (search: string) => void;
   status: ProjectStatus | 'all';
   onStatusChange: (status: ProjectStatus | 'all') => void;
-  department: Department | 'all';
-  onDepartmentChange: (department: Department | 'all') => void;
   viewMode: 'cards' | 'table';
   onViewModeChange: (mode: 'cards' | 'table') => void;
   totalCount: number;
@@ -31,20 +29,17 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
   onSearchChange,
   status,
   onStatusChange,
-  department,
-  onDepartmentChange,
   viewMode,
   onViewModeChange,
   totalCount,
   filteredCount,
   loading = false,
 }) => {
-  const isFiltered = search.trim().length > 0 || status !== 'all' || department !== 'all';
+  const isFiltered = search.trim().length > 0 || status !== 'all';
 
   const handleReset = () => {
     onSearchChange('');
     onStatusChange('all');
-    onDepartmentChange('all');
   };
 
   return (
@@ -77,22 +72,6 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
 
         {/* View Toggle & Reset Controls */}
         <div className="flex items-center gap-2 justify-end shrink-0">
-          <label htmlFor="project-department-filter" className="sr-only">
-            Department
-          </label>
-          <select
-            id="project-department-filter"
-            value={department}
-            onChange={(e) => onDepartmentChange(e.target.value as Department | 'all')}
-            className="h-9 rounded-xl border border-slate-200/90 bg-slate-50 px-2.5 text-xs text-slate-700 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none cursor-pointer"
-          >
-            <option value="all">All departments</option>
-            {DEPARTMENTS.map((d) => (
-              <option key={d} value={d}>
-                {DEPARTMENT_CONFIG[d].label}
-              </option>
-            ))}
-          </select>
           {isFiltered && (
             <Button
               variant="ghost"

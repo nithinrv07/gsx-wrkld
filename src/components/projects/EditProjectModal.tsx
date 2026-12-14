@@ -26,7 +26,6 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
   const [startDate, setStartDate] = useState(project.startDate);
   const [targetDate, setTargetDate] = useState(project.targetDate);
   const [extras, setExtras] = useState<ProjectExtraFieldsValue>({
-    department: project.department,
     teamEmails: project.teamMembers.map((m) => m.email),
     tools: project.tools,
     extraFields: project.extraFields,
@@ -96,7 +95,6 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
         status,
         startDate,
         targetDate,
-        department: extras.department,
         tools: extras.tools,
         extraFields: extras.extraFields,
         // Known people from the picker; anyone else already on the team is kept as-is.

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { PageHeader, EmptyState, Button } from '@/components/ui';
 import { useProjects } from '@/hooks/useProjects';
-import { ProjectStatus, Department } from '@/types';
+import { ProjectStatus } from '@/types';
 import { ProjectFilters } from '@/components/projects/ProjectFilters';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ProjectTable } from '@/components/projects/ProjectTable';
@@ -24,7 +24,6 @@ export default function ProjectsPage() {
   const router = useRouter();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState<ProjectStatus | 'all'>('all');
-  const [department, setDepartment] = useState<Department | 'all'>('all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
@@ -52,7 +51,6 @@ export default function ProjectsPage() {
   } = useProjects({
     search: search.trim() || undefined,
     status: status !== 'all' ? status : undefined,
-    department: department !== 'all' ? department : undefined,
   });
 
   // "Showing X of Y": Y is every project, not just the ones matching the filters.
@@ -70,7 +68,7 @@ export default function ProjectsPage() {
       {/* Page Header */}
       <PageHeader
         title="Projects"
-        description="Projects across every department: who's on them, when they run, and the tools they use."
+        description="Every project: who's on it, when it runs, and the tools it uses."
         breadcrumbs={[
           { label: 'Home', href: '/dashboard' },
           { label: 'Projects' },
@@ -94,8 +92,6 @@ export default function ProjectsPage() {
         onSearchChange={setSearch}
         status={status}
         onStatusChange={setStatus}
-        department={department}
-        onDepartmentChange={setDepartment}
         viewMode={viewMode}
         onViewModeChange={setViewMode}
         totalCount={totalCount}
@@ -157,21 +153,20 @@ export default function ProjectsPage() {
         // Empty State
         <EmptyState
           icon={FolderKanban}
-          title={search || status !== 'all' || department !== 'all' ? 'No Matching Projects' : 'No projects yet'}
+          title={search || status !== 'all' ? 'No Matching Projects' : 'No projects yet'}
           description={
-            search || status !== 'all' || department !== 'all'
+            search || status !== 'all'
               ? 'No projects match your current search or filter criteria. Try resetting filters or using a different query.'
               : 'Create your first project to start planning its pods, sprints and tickets.'
           }
           action={
-            search || status !== 'all' || department !== 'all' ? (
+            search || status !== 'all' ? (
               <Button
                 variant="secondary"
                 size="sm"
                 onClick={() => {
                   setSearch('');
                   setStatus('all');
-                  setDepartment('all');
                 }}
               >
                 Clear Filters

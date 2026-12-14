@@ -1,7 +1,6 @@
-// One place for everything that shapes a project: its statuses, departments,
-// tool presets and the optional fields each department can fill in.
-// To support a new kind of team, add it to DEPARTMENTS; the forms, cards and
-// details page all read from here.
+// One place for everything that shapes a project: its statuses, tool presets
+// and the optional fields it can fill in. The forms, cards and details page
+// all read from here.
 
 // ── Statuses ────────────────────────────────────────────────────────────────
 
@@ -50,7 +49,9 @@ export function validateProjectDates(startDate: string, endDate: string): string
   return endDate < startDate ? "End date can't be before the start date." : null;
 }
 
-// ── Departments ─────────────────────────────────────────────────────────────
+// ── Departments (legacy) ──
+// Projects no longer have a department in the app. The field stays in stored
+// data so older projects still load; nothing shows it or asks for it.
 
 export const DEPARTMENTS = ['engineering', 'design', 'media', 'operations', 'marketing', 'other'] as const;
 export type Department = (typeof DEPARTMENTS)[number];
@@ -119,13 +120,40 @@ export const DEPARTMENT_CONFIG: Record<Department, DepartmentConfig> = {
 };
 
 export function normalizeDepartment(value: string | undefined | null): Department {
-  return (DEPARTMENTS as readonly string[]).includes(value ?? '') ? (value as Department) : 'engineering';
+  return (DEPARTMENTS as readonly string[]).includes(value ?? '') ? (value as Department) : 'other';
 }
 
-/** Keep only extra fields this department defines, trimmed and non-empty. */
-export function cleanExtraFields(department: Department, values: Record<string, string> | undefined): Record<string, string> {
+// ── Tools and optional fields (one list for every project) ──
+
+const uniqueBy = <T,>(items: T[], key: (t: T) => string) => {
+  const seen = new Set<string>();
+  return items.filter((t) => {
+    const k = key(t).toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+};
+
+/** The tools shown first; the rest appear under "Show all tools". */
+export const COMMON_TOOLS = ['GitHub', 'Figma', 'Google Workspace', 'Notion', 'Slack', 'Canva', 'Vercel', 'Supabase'];
+
+/** Every tool offered as a one-tap tag, common ones first. Users can still add any other tool. */
+export const TOOL_PRESETS: string[] = uniqueBy(
+  [...COMMON_TOOLS, ...Object.values(DEPARTMENT_CONFIG).flatMap((d) => d.toolPresets)],
+  (t) => t
+);
+
+/** Every optional project field (repository link, budget, campaign channel...). */
+export const PROJECT_EXTRA_FIELDS: ExtraFieldDef[] = uniqueBy(
+  Object.values(DEPARTMENT_CONFIG).flatMap((d) => d.extraFields),
+  (f) => f.key
+);
+
+/** Keep only known optional fields, trimmed and non-empty. */
+export function cleanExtraFields(values: Record<string, string> | undefined): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const field of DEPARTMENT_CONFIG[department].extraFields) {
+  for (const field of PROJECT_EXTRA_FIELDS) {
     const v = values?.[field.key]?.trim();
     if (v) out[field.key] = v;
   }

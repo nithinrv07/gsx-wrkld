@@ -1,12 +1,13 @@
-// Projects section: core fields, five statuses, tools, departments.
+// Projects section: core fields, five statuses, tools and optional fields.
 
 import React, { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import {
-  DEPARTMENTS,
-  DEPARTMENT_CONFIG,
+  COMMON_TOOLS,
+  PROJECT_EXTRA_FIELDS,
   PROJECT_STATUSES,
+  TOOL_PRESETS,
   normalizeProjectStatus,
 } from '../constants/projectConfig';
 import { mockStorageAdapter, normalizeProject, validateProjectDates } from '../services/api/mockAdapter';
@@ -46,7 +47,6 @@ describe('older saved projects', () => {
     const p = normalizeProject(old);
     expect(p).toMatchObject({
       status: 'on-hold',
-      department: 'engineering',
       startDate: '2026-08-01',
       teamMembers: [],
       tools: [],
@@ -55,13 +55,17 @@ describe('older saved projects', () => {
   });
 });
 
-describe('departments', () => {
-  it('each has a label and tool presets; non-tech teams are included', () => {
-    for (const d of DEPARTMENTS) {
-      expect(DEPARTMENT_CONFIG[d].label).toBeTruthy();
-      expect(DEPARTMENT_CONFIG[d].toolPresets.length).toBeGreaterThan(0);
-    }
-    expect(DEPARTMENTS).toEqual(expect.arrayContaining(['design', 'media', 'operations']));
+describe('tools and optional fields (one list for every project)', () => {
+  it('offers tools for tech and non-tech teams, common ones first, no duplicates', () => {
+    expect(TOOL_PRESETS.slice(0, COMMON_TOOLS.length)).toEqual(COMMON_TOOLS);
+    expect(TOOL_PRESETS).toEqual(expect.arrayContaining(['DaVinci Resolve', 'HubSpot', 'Docker']));
+    expect(new Set(TOOL_PRESETS.map((t) => t.toLowerCase())).size).toBe(TOOL_PRESETS.length);
+  });
+
+  it('has every optional field once', () => {
+    const keys = PROJECT_EXTRA_FIELDS.map((f) => f.key);
+    expect(keys).toEqual(expect.arrayContaining(['repositoryUrl', 'publishingPlatform', 'budget']));
+    expect(new Set(keys).size).toBe(keys.length);
   });
 });
 
@@ -73,7 +77,6 @@ describe('creating and editing projects', () => {
     const p = await mockStorageAdapter.createProject({
       name: 'Brand Refresh',
       slug,
-      department: 'design',
       projectLead: lead,
       teamMembers: [
         { name: 'Megha I', email: 'megha@gsx.org' },
@@ -83,14 +86,13 @@ describe('creating and editing projects', () => {
       startDate: '2026-12-01',
       targetDate: '2027-01-15',
       tools: ['Figma', ' figma ', 'Canva', ''],
-      extraFields: { designFileUrl: 'https://figma.com/file/x', repositoryUrl: 'https://github.com/x' },
+      extraFields: { designFileUrl: 'https://figma.com/file/x', repositoryUrl: ' https://github.com/x ', unknownField: 'x', budget: '' },
       status: 'active',
     });
-    expect(p.department).toBe('design');
     expect(p.teamMembers.map((m) => m.email)).toEqual(['megha@gsx.org']);
     expect(p.tools).toEqual(['Figma', 'Canva']);
-    // repositoryUrl isn't a Design field, so it's dropped.
-    expect(p.extraFields).toEqual({ designFileUrl: 'https://figma.com/file/x' });
+    // Known fields are kept and trimmed; unknown and empty ones are dropped.
+    expect(p.extraFields).toEqual({ designFileUrl: 'https://figma.com/file/x', repositoryUrl: 'https://github.com/x' });
     expect(p.startDate).toBe('2026-12-01');
   });
 
@@ -102,22 +104,8 @@ describe('creating and editing projects', () => {
     ).rejects.toThrow(/before the start/);
   });
 
-  it('drops fields the new department does not have when the department changes', async () => {
-    const slug = uniq('switch-dept');
-    await mockStorageAdapter.createProject({
-      name: 'Switcher', slug, department: 'engineering', projectLead: lead,
-      startDate: '2026-12-01', targetDate: '2026-12-31', extraFields: { repositoryUrl: 'https://github.com/x' },
-    });
-    const updated = await mockStorageAdapter.updateProject(slug, { department: 'media', extraFields: { publishingPlatform: 'YouTube' } });
-    expect(updated.extraFields).toEqual({ publishingPlatform: 'YouTube' });
-  });
-
-  it('filters by department and finds projects by tool or team member', async () => {
+  it('finds projects by tool or team member', async () => {
     loadSampleData();
-    const design = await mockStorageAdapter.getProjects({ department: 'design' });
-    expect(design.length).toBeGreaterThan(0);
-    expect(design.every((p) => p.department === 'design')).toBe(true);
-
     expect((await mockStorageAdapter.getProjects({ search: 'cloudflare' })).map((p) => p.slug)).toContain('kanban-sync');
     expect((await mockStorageAdapter.getProjects({ search: 'Keerthana' })).map((p) => p.slug)).toContain('design-system-v2');
   });
@@ -152,19 +140,30 @@ function Harness({ initial }: { initial: ProjectExtraFieldsValue }) {
   );
 }
 
-describe('Department, team and tools inputs', () => {
-  const start: ProjectExtraFieldsValue = { department: 'engineering', teamEmails: [], tools: [], extraFields: {} };
+describe('Team, tools and more details inputs', () => {
+  const start: ProjectExtraFieldsValue = { teamEmails: [], tools: [], extraFields: {} };
   const state = () => JSON.parse(screen.getByTestId('state').textContent || '{}') as ProjectExtraFieldsValue;
 
-  it('shows the presets and optional fields of the chosen department', () => {
+  it('has no department picker; shows common tools first and the rest on request', () => {
     render(<Harness initial={start} />);
+    expect(screen.queryByLabelText('Department')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Vercel/ })).toBeInTheDocument();
-    expect(screen.getByLabelText(/Repository link/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /DaVinci Resolve/ })).not.toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText('Department'), { target: { value: 'media' } });
-    expect(screen.queryByRole('button', { name: /Vercel/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Show all tools/ }));
     expect(screen.getByRole('button', { name: /DaVinci Resolve/ })).toBeInTheDocument();
-    expect(screen.getByLabelText(/Publishing platform/)).toBeInTheDocument();
+    // Every optional field is in "More details".
+    expect(screen.getByLabelText('Repository link')).toBeInTheDocument();
+    expect(screen.getByLabelText('Publishing platform')).toBeInTheDocument();
+  });
+
+  it('keeps a picked tool visible after "Show fewer tools"', () => {
+    render(<Harness initial={start} />);
+    fireEvent.click(screen.getByRole('button', { name: /Show all tools/ }));
+    fireEvent.click(screen.getByRole('button', { name: /DaVinci Resolve/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show fewer tools' }));
+    expect(screen.getByRole('button', { name: /DaVinci Resolve/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(state().tools).toEqual(['DaVinci Resolve']);
   });
 
   it('toggles a preset tool and adds a custom one', () => {

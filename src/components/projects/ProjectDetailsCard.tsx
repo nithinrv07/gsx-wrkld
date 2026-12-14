@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { Calendar, Building2, FileText, Users, Wrench, ExternalLink, ListChecks } from 'lucide-react';
+import { Calendar, FileText, Users, Wrench, ExternalLink, ListChecks } from 'lucide-react';
 import { Project } from '@/types';
 import { Card, CardHeader, CardTitle, CardContent, StatusBadge } from '@/components/ui';
-import { DEPARTMENT_CONFIG } from '@/constants/projectConfig';
+import { PROJECT_EXTRA_FIELDS } from '@/constants/projectConfig';
 import { formatProjectDateRange } from '@/lib/projectFormat';
 
 export interface ProjectDetailsCardProps {
@@ -13,8 +13,7 @@ export interface ProjectDetailsCardProps {
 
 export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project }) => {
   const dateRange = formatProjectDateRange(project.startDate, project.targetDate);
-  const department = DEPARTMENT_CONFIG[project.department];
-  const extraFieldRows = department.extraFields.filter((f) => project.extraFields[f.key]);
+  const extraFieldRows = PROJECT_EXTRA_FIELDS.filter((f) => project.extraFields[f.key]);
 
   const timelineNote = React.useMemo(() => {
     if (project.status === 'completed') return 'Finished';
@@ -54,7 +53,7 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
         )}
 
         {/* Metadata Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Project Lead */}
           <div className="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#5851d8] to-purple-400 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
@@ -85,17 +84,6 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
             </div>
           </div>
 
-          {/* Department */}
-          <div className="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#5851d8] flex items-center justify-center shrink-0">
-              <Building2 className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider block">Department</span>
-              <p className="text-sm font-semibold text-slate-900 truncate">{department.label}</p>
-              <p className="text-xs text-slate-400 truncate font-mono">/{project.slug}</p>
-            </div>
-          </div>
         </div>
 
         {/* Team */}
@@ -134,11 +122,11 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
           )}
         </section>
 
-        {/* Department-specific details */}
+        {/* Optional details (links, budget, audience...) */}
         {extraFieldRows.length > 0 && (
           <section aria-labelledby="project-details-title" className="space-y-2">
             <h3 id="project-details-title" className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <ListChecks className="w-3.5 h-3.5" /> {department.label} details
+              <ListChecks className="w-3.5 h-3.5" /> More details
             </h3>
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {extraFieldRows.map((f) => {

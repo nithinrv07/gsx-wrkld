@@ -7,7 +7,6 @@ import {
   CreateSprintInput,
 } from '@/types';
 import {
-  DEPARTMENT_CONFIG,
   cleanExtraFields,
   cleanTools,
   normalizeDepartment,
@@ -65,7 +64,7 @@ export function normalizeProject(raw: Project): Project {
     startDate: raw.startDate || (raw.createdAt ?? '').slice(0, 10) || raw.targetDate,
     teamMembers: Array.isArray(raw.teamMembers) ? raw.teamMembers : [],
     tools: cleanTools(raw.tools),
-    extraFields: cleanExtraFields(department, raw.extraFields),
+    extraFields: cleanExtraFields(raw.extraFields),
   };
 }
 
@@ -134,17 +133,12 @@ class MockStorageAdapter {
           p.slug.toLowerCase().includes(q) ||
           p.projectLead.name.toLowerCase().includes(q) ||
           p.teamMembers.some((m) => m.name.toLowerCase().includes(q)) ||
-          p.tools.some((t) => t.toLowerCase().includes(q)) ||
-          DEPARTMENT_CONFIG[p.department].label.toLowerCase().includes(q)
+          p.tools.some((t) => t.toLowerCase().includes(q))
       );
     }
 
     if (filters?.status && filters.status !== 'all') {
       result = result.filter((p) => p.status === filters.status);
-    }
-
-    if (filters?.department && filters.department !== 'all') {
-      result = result.filter((p) => p.department === filters.department);
     }
 
     // Sort by creation date descending
@@ -234,7 +228,7 @@ class MockStorageAdapter {
       startDate: input.startDate,
       targetDate: input.targetDate,
       tools: cleanTools(input.tools),
-      extraFields: cleanExtraFields(department, input.extraFields),
+      extraFields: cleanExtraFields(input.extraFields),
       createdAt: now,
       updatedAt: now,
     };
@@ -278,8 +272,7 @@ class MockStorageAdapter {
       startDate,
       targetDate,
       tools: input.tools ? cleanTools(input.tools) : existing.tools,
-      // Changing department drops fields the new department doesn't define.
-      extraFields: cleanExtraFields(department, input.extraFields ?? existing.extraFields),
+      extraFields: cleanExtraFields(input.extraFields ?? existing.extraFields),
       updatedAt: new Date().toISOString(),
     };
 

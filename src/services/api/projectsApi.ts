@@ -17,7 +17,6 @@ export const projectsApi = {
     const q = new URLSearchParams();
     if (filters?.search?.trim()) q.set('search', filters.search.trim());
     if (filters?.status && filters.status !== 'all') q.set('status', filters.status);
-    if (filters?.department && filters.department !== 'all') q.set('department', filters.department);
     const qs = q.toString();
     return apiFetch<Project[]>(`/api/projects${qs ? `?${qs}` : ''}`);
   },

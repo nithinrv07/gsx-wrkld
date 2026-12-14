@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Calendar, ArrowUpRight, FolderKanban, Users } from 'lucide-react';
 import { Project } from '@/types';
 import { Card, CardContent, StatusBadge } from '@/components/ui';
-import { DEPARTMENT_CONFIG } from '@/constants/projectConfig';
 import { formatProjectDateRange } from '@/lib/projectFormat';
 
 export interface ProjectCardProps {
@@ -43,8 +42,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             </div>
             <p className="text-xs text-slate-400 font-medium">
               <span className="font-mono">/{project.slug}</span>
-              <span aria-hidden="true"> · </span>
-              <span>{DEPARTMENT_CONFIG[project.department].label}</span>
             </p>
             {project.description && (
               <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed pt-1">

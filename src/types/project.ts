@@ -37,7 +37,6 @@ export interface Project {
 export interface ProjectFilters {
   search?: string;
   status?: ProjectStatus | 'all';
-  department?: Department | 'all';
 }
 
 interface PersonInput {
