@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TopNavbar } from '../TopNavbar';
 import { saveMockSession } from '@/features/auth/useMockSession';
 import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { loadSampleData } from '@/test/sampleData';
 
 let mockPathname = '/dashboard';
 vi.mock('next/navigation', () => ({
@@ -27,6 +28,7 @@ describe('TopNavbar Dynamic Functionality', () => {
   beforeEach(() => {
     mockPathname = '/dashboard';
     window.localStorage.clear();
+    loadSampleData();
     saveMockSession(MOCK_USERS[0]);
   });
 

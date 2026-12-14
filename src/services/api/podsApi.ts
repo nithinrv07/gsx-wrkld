@@ -1,12 +1,9 @@
 // Pods data layer (Module 5, M9).
-// Mock mode: built-in sample pods plus pods created in this browser (localStorage).
-// When the backend lands, replace these function bodies with calls to
-//   GET  /api/projects/{slug}/pods
-//   POST /api/projects/{slug}/pods
-// (see the Backend Requirements report). Components only depend on the return types.
+// Mock mode: pods created in this browser (localStorage). There are no built-in pods.
+// Live mode: /api/projects/{slug}/pods. Components only depend on the return types.
 
-import { MOCK_PODS, MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
-import { PROJECT_RECORDS } from '@/mocks/dashboard-data';
+import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { purgeSampleData } from './samplePurge';
 import { matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
 import type { Pod, PodMember, PodType } from '@/types/auth-pod';
 import type { Person } from '@/types/dashboard';
@@ -35,7 +32,7 @@ export const podIdFor = (type: PodType) => `pod-${type.toLowerCase()}`;
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-/** A pod member for a person from the dashboard mock (real users come from MOCK_USERS). */
+/** The Pod Lead's member record when a pod is created with a lead. */
 function memberFrom(person: Person, projectSlug: string, type: PodType, joinedDate: string): PodMember {
   const user = MOCK_USERS.find((u) => u.id === person.id);
   const [first, last = ''] = person.name.toLowerCase().split(' ');
@@ -51,32 +48,9 @@ function memberFrom(person: Person, projectSlug: string, type: PodType, joinedDa
   };
 }
 
-/**
- * Built-in pods. The main project uses the Pod module's MOCK_PODS; every other
- * sample project gets one pod per type from the same records the dashboard and
- * project analytics use, so names, leads and boards agree everywhere.
- */
-const BUILT_IN_PODS: Pod[] = [
-  ...MOCK_PODS,
-  ...PROJECT_RECORDS.filter((r) => !MOCK_PODS.some((p) => matchProjectSlug(p.projectSlug, r.slug))).flatMap((r) =>
-    r.pods.map((p): Pod => {
-      const members = p.lead ? [memberFrom(p.lead, r.slug, p.pod, '2026-09-01')] : [];
-      return {
-        id: podIdFor(p.pod),
-        projectSlug: r.slug,
-        name: `${POD_TYPE_LABELS[p.pod]} Pod`,
-        type: p.pod,
-        leadId: p.lead?.id ?? null,
-        leadName: p.lead?.name,
-        memberCount: members.length,
-        members,
-      };
-    })
-  ),
-];
-
 function readCreated(): Pod[] {
   if (typeof window === 'undefined') return [];
+  purgeSampleData();
   try {
     const raw = window.localStorage.getItem(POD_STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
@@ -101,6 +75,7 @@ const memberKey = (projectSlug: string, podId: string) => `${projectSlug.toLower
 
 function readMemberOverrides(): Record<string, PodMember[]> {
   if (typeof window === 'undefined') return {};
+  purgeSampleData();
   try {
     const parsed: unknown = JSON.parse(window.localStorage.getItem(POD_MEMBERS_STORAGE_KEY) ?? '{}');
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, PodMember[]>) : {};
@@ -119,7 +94,7 @@ function withSavedMembers(pod: Pod, overrides: Record<string, PodMember[]>): Pod
 
 function allPods(): Pod[] {
   const overrides = readMemberOverrides();
-  return [...BUILT_IN_PODS, ...readCreated()].map((p) => withSavedMembers(p, overrides));
+  return readCreated().map((p) => withSavedMembers(p, overrides));
 }
 
 function podsForProject(projectSlug: string): Pod[] {

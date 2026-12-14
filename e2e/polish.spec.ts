@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures';
 
 // Remaining fixes from the December site check (B5, B7, P1, P2, P5).
 

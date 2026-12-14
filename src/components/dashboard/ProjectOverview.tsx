@@ -14,15 +14,6 @@ import { CLOSED_PROJECT_STATUSES } from '@/constants/projectConfig';
 type Filter = 'all' | 'open' | 'completed';
 type ViewMode = 'table' | 'cards';
 
-// Mock pod associations for preview table display
-const PROJECT_PODS: Record<string, string[]> = {
-  wrkld: ['FE', 'BE', 'INT'],
-  'wrkld-core': ['FE', 'BE', 'INT'],
-  'kanban-sync': ['FE', 'INT'],
-  'analytics-engine': ['BE', 'QA'],
-  'auth-service': ['BE'],
-};
-
 export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ projects }) => {
   const [filter, setFilter] = useState<Filter>('open');
   const [viewMode, setViewMode] = useState<ViewMode>('table');
@@ -117,7 +108,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
             <tbody className="divide-y divide-slate-100 text-xs">
               {shown.map((p) => {
                 const badge = PROJECT_STATUS_BADGE[p.status];
-                const pods = PROJECT_PODS[p.slug] || ['FE', 'BE'];
+                const pods = p.podCodes ?? [];
                 const variant =
                   p.status === 'completed' ? 'emerald' : p.status === 'on-hold' ? 'amber' : 'brand';
 
@@ -138,6 +129,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                     {/* Pods */}
                     <td className="py-3.5">
                       <div className="flex items-center gap-1">
+                        {pods.length === 0 && <span className="text-[11px] text-slate-400">No pods</span>}
                         {pods.map((pod) => (
                           <span
                             key={pod}

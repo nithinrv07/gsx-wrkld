@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { QueryProvider } from '@/providers/QueryProvider';
 import { DashboardView } from '../DashboardView';
 import { MOCK_SESSION_KEY } from '@/features/auth/useMockSession';
+import { loadSampleData } from '@/test/sampleData';
 
 const replace = vi.fn();
 vi.mock('next/navigation', () => ({ useRouter: () => ({ replace, push: vi.fn() }) }));
@@ -24,7 +25,10 @@ const renderAt = (search: string, userId: string | null = 'usr-4') => {
 const opts = { timeout: 4000 };
 
 describe('DashboardView', () => {
-  beforeEach(() => replace.mockClear());
+  beforeEach(() => {
+    replace.mockClear();
+    loadSampleData();
+  });
 
   it("loads the signed-in contributor's overview", async () => {
     renderAt('', 'usr-4'); // Megha I, Contributor
@@ -61,6 +65,12 @@ describe('DashboardView', () => {
     expect(await screen.findByText("We couldn't load your dashboard", {}, { timeout: 6000 })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
   }, 10000);
+
+  it('shows the empty workspace state when nothing has been created yet', async () => {
+    window.localStorage.clear(); // no sample data: a brand-new workspace
+    renderAt('', 'usr-1');
+    expect(await screen.findByText('Your workspace is empty', {}, opts)).toBeInTheDocument();
+  });
 
   it('shows the empty workspace state', async () => {
     renderAt('?mock=empty');

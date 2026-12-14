@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test.describe('Wrkld End-to-End Smoke Test', () => {
   test('Complete user journey: sign-in -> dashboard -> projects -> project detail -> pod -> pod board', async ({

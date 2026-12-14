@@ -1,17 +1,16 @@
 // Project progress must only show pods the project really has (site check B1):
-// projects outside the dashboard sample data used to get four made-up pods at 0%,
-// each linking to a "Pod not found" page.
+// a project must never get made-up pods at 0% that link to a "Pod not found" page.
 
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fetchProjectAnalytics } from '../api';
-import { podsApi, POD_STORAGE_KEY } from '@/services/api/podsApi';
+import { podsApi } from '@/services/api/podsApi';
+import { loadSampleData } from '@/test/sampleData';
 import type { Viewer } from '@/types/dashboard';
 
 const superAdmin: Viewer = { id: 'usr-1', role: 'Super Admin' };
 
-beforeEach(() => {
-  window.localStorage.removeItem(POD_STORAGE_KEY);
-});
+// Sample workspace: Kanban Sync is the one project with no pods.
+beforeEach(() => loadSampleData());
 
 describe('fetchProjectAnalytics: pods', () => {
   it('lists no pods for a project that has none (Kanban Sync)', async () => {
@@ -35,5 +34,5 @@ describe('fetchProjectAnalytics: pods', () => {
         expect(await podsApi.getPod(slug, `pod-${p.pod.toLowerCase()}`), `${slug}/${p.pod}`).not.toBeNull();
       }
     }
-  });
+  }, 15000); // six projects, each with the mock's simulated network delay
 });

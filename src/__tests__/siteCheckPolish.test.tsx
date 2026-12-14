@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { podsApi, POD_MEMBERS_STORAGE_KEY } from '../services/api/podsApi';
 import { AVAILABLE_PROJECT_LEADS } from '../components/projects/CreateProjectModal';
-import { INITIAL_PROJECTS } from '../services/fixtures/projects';
+import { loadSampleData } from '../test/sampleData';
 import { MOCK_USERS } from '../lib/mocks/pod-auth.mock';
 import { RollUpProgress } from '../components/analytics/RollUpProgress';
 import type { PodMember } from '../types/auth-pod';
@@ -22,7 +22,10 @@ const member = (userId: string, name: string, roleInPod: string): PodMember => (
 });
 
 describe('B7: pod member edits are saved', () => {
-  beforeEach(() => window.localStorage.removeItem(POD_MEMBERS_STORAGE_KEY));
+  beforeEach(() => {
+    loadSampleData();
+    window.localStorage.removeItem(POD_MEMBERS_STORAGE_KEY);
+  });
 
   it('keeps a removed member removed after a "reload"', async () => {
     const before = await podsApi.getPod('wrkld-core', 'pod-fe');
@@ -71,12 +74,6 @@ describe('B6: one list of people for project leads', () => {
     for (const lead of AVAILABLE_PROJECT_LEADS) {
       expect(roles.has(lead.role), lead.role).toBe(true);
       expect(lead.email).not.toMatch(/@wrkld\.io$/);
-    }
-  });
-
-  it('finds every sample project\'s lead in the list by email', () => {
-    for (const p of INITIAL_PROJECTS) {
-      expect(AVAILABLE_PROJECT_LEADS.some((l) => l.email === p.projectLead.email), p.slug).toBe(true);
     }
   });
 });

@@ -84,6 +84,8 @@ export interface ProjectSummary {
   progress: number; // 0-100, from backend
   lead?: Person;
   myTicketCount: number;
+  /** The pods this project has, in FE, BE, INT, QA order. Optional for older callers. */
+  podCodes?: PodCode[];
 }
 
 export interface ProjectAnalytics extends ProjectSummary {

@@ -1,0 +1,1032 @@
+{
+  "wrkld_mock_projects": [
+    {
+      "id": "prj-101",
+      "name": "Wrkld Core Platform",
+      "slug": "wrkld-core",
+      "description": "Foundation UI shell, design system tokens, and state management orchestration.",
+      "status": "active",
+      "department": "engineering",
+      "projectLead": {
+        "name": "Shwetha V",
+        "email": "shwetha@gsx.org",
+        "initials": "SV",
+        "role": "Project Lead"
+      },
+      "teamMembers": [
+        {
+          "name": "Nithyasri R",
+          "email": "nithyasri@gsx.org",
+          "initials": "NR",
+          "role": "Pod Lead"
+        },
+        {
+          "name": "Megha I",
+          "email": "megha@gsx.org",
+          "initials": "MI",
+          "role": "Contributor"
+        },
+        {
+          "name": "Manya",
+          "email": "manya@gsx.org",
+          "initials": "M",
+          "role": "Contributor"
+        },
+        {
+          "name": "Arun K",
+          "email": "arun@gsx.org",
+          "initials": "AK",
+          "role": "Pod Lead"
+        },
+        {
+          "name": "Nithin R V",
+          "email": "nithin@gsx.org",
+          "initials": "NR",
+          "role": "Super Admin"
+        }
+      ],
+      "startDate": "2026-08-01",
+      "targetDate": "2026-12-15",
+      "tools": [
+        "Vercel",
+        "GitHub",
+        "Figma",
+        "Supabase"
+      ],
+      "extraFields": {
+        "repositoryUrl": "https://github.com/nithinrv07/gsx-wrkld",
+        "liveUrl": "https://gsx-wrkld-ochre.vercel.app"
+      },
+      "createdAt": "2026-08-01T09:00:00Z",
+      "updatedAt": "2026-09-01T14:30:00Z"
+    },
+    {
+      "id": "prj-102",
+      "name": "Real-time Kanban Sync",
+      "slug": "kanban-sync",
+      "description": "Ultra-low latency drag-and-drop task boards with optimistic UI updates.",
+      "status": "active",
+      "department": "engineering",
+      "projectLead": {
+        "name": "Arun K",
+        "email": "arun@gsx.org",
+        "initials": "AK",
+        "role": "Pod Lead"
+      },
+      "teamMembers": [
+        {
+          "name": "Megha I",
+          "email": "megha@gsx.org",
+          "initials": "MI",
+          "role": "Contributor"
+        }
+      ],
+      "startDate": "2026-08-10",
+      "targetDate": "2026-11-30",
+      "tools": [
+        "Cloudflare",
+        "Supabase",
+        "GitHub"
+      ],
+      "extraFields": {},
+      "createdAt": "2026-08-10T11:00:00Z",
+      "updatedAt": "2026-09-12T16:20:00Z"
+    },
+    {
+      "id": "prj-103",
+      "name": "Agile Metrics & Telemetry",
+      "slug": "telemetry-engine",
+      "description": "Sprint burndown, velocity modeling, and cross-pod delivery analytics engine.",
+      "status": "active",
+      "department": "engineering",
+      "projectLead": {
+        "name": "Divya R",
+        "email": "divya@gsx.org",
+        "initials": "DR",
+        "role": "Pod Lead"
+      },
+      "teamMembers": [
+        {
+          "name": "Nithyasri R",
+          "email": "nithyasri@gsx.org",
+          "initials": "NR",
+          "role": "Pod Lead"
+        },
+        {
+          "name": "Megha I",
+          "email": "megha@gsx.org",
+          "initials": "MI",
+          "role": "Contributor"
+        },
+        {
+          "name": "Arun K",
+          "email": "arun@gsx.org",
+          "initials": "AK",
+          "role": "Pod Lead"
+        }
+      ],
+      "startDate": "2026-08-15",
+      "targetDate": "2027-01-20",
+      "tools": [
+        "Vercel",
+        "AWS",
+        "GitHub"
+      ],
+      "extraFields": {},
+      "createdAt": "2026-08-15T08:30:00Z",
+      "updatedAt": "2026-09-10T09:15:00Z"
+    },
+    {
+      "id": "prj-104",
+      "name": "Next-Gen Design System v2",
+      "slug": "design-system-v2",
+      "description": "Accessible component primitives, dark navy palette tokens, and motion guidelines.",
+      "status": "completed",
+      "department": "design",
+      "projectLead": {
+        "name": "Keerthana S",
+        "email": "keerthana@gsx.org",
+        "initials": "KS",
+        "role": "Contributor"
+      },
+      "teamMembers": [
+        {
+          "name": "Nithyasri R",
+          "email": "nithyasri@gsx.org",
+          "initials": "NR",
+          "role": "Pod Lead"
+        },
+        {
+          "name": "Megha I",
+          "email": "megha@gsx.org",
+          "initials": "MI",
+          "role": "Contributor"
+        },
+        {
+          "name": "Manya",
+          "email": "manya@gsx.org",
+          "initials": "M",
+          "role": "Contributor"
+        }
+      ],
+      "startDate": "2026-07-01",
+      "targetDate": "2026-10-15",
+      "tools": [
+        "Figma",
+        "Miro",
+        "Canva"
+      ],
+      "extraFields": {
+        "designFileUrl": "https://figma.com/file/design-system-v2"
+      },
+      "createdAt": "2026-07-01T10:00:00Z",
+      "updatedAt": "2026-10-15T17:00:00Z"
+    },
+    {
+      "id": "prj-105",
+      "name": "Wrkld Mobile Companion PWA",
+      "slug": "mobile-pwa",
+      "description": "Offline-first progressive web app for quick sprint standup check-ins and task approvals.",
+      "status": "planning",
+      "department": "engineering",
+      "projectLead": {
+        "name": "Edwin A",
+        "email": "edwin@gsx.org",
+        "initials": "EA",
+        "role": "Contributor"
+      },
+      "teamMembers": [
+        {
+          "name": "Shwetha V",
+          "email": "shwetha@gsx.org",
+          "initials": "SV",
+          "role": "Project Lead"
+        },
+        {
+          "name": "Megha I",
+          "email": "megha@gsx.org",
+          "initials": "MI",
+          "role": "Contributor"
+        },
+        {
+          "name": "Manya",
+          "email": "manya@gsx.org",
+          "initials": "M",
+          "role": "Contributor"
+        },
+        {
+          "name": "Nithin R V",
+          "email": "nithin@gsx.org",
+          "initials": "NR",
+          "role": "Super Admin"
+        }
+      ],
+      "startDate": "2026-12-01",
+      "targetDate": "2027-03-31",
+      "tools": [
+        "Vercel",
+        "Firebase",
+        "Figma"
+      ],
+      "extraFields": {},
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-01T12:00:00Z"
+    },
+    {
+      "id": "prj-106",
+      "name": "SSO & Enterprise RBAC",
+      "slug": "auth-security",
+      "description": "Multi-tenant SAML, OAuth2 providers, and fine-grained role-based permissions.",
+      "status": "on-hold",
+      "department": "engineering",
+      "projectLead": {
+        "name": "Naveen M",
+        "email": "naveen@gsx.org",
+        "initials": "NM",
+        "role": "Contributor"
+      },
+      "teamMembers": [
+        {
+          "name": "Divya R",
+          "email": "divya@gsx.org",
+          "initials": "DR",
+          "role": "Pod Lead"
+        },
+        {
+          "name": "Edwin A",
+          "email": "edwin@gsx.org",
+          "initials": "EA",
+          "role": "Contributor"
+        },
+        {
+          "name": "Arun K",
+          "email": "arun@gsx.org",
+          "initials": "AK",
+          "role": "Pod Lead"
+        }
+      ],
+      "startDate": "2026-08-20",
+      "targetDate": "2026-11-15",
+      "tools": [
+        "Cloudflare",
+        "AWS",
+        "GitHub"
+      ],
+      "extraFields": {},
+      "createdAt": "2026-08-20T14:00:00Z",
+      "updatedAt": "2026-09-05T10:00:00Z"
+    }
+  ],
+  "wrkld_mock_sprints": [
+    {
+      "id": "sp-101",
+      "projectId": "wrkld-core",
+      "name": "Sprint 1 — Core Architecture",
+      "startDate": "2026-08-15",
+      "endDate": "2026-08-29",
+      "status": "completed",
+      "goal": "Establish Next.js App Router, Tailwind tokens, and shared UI primitives.",
+      "createdAt": "2026-08-10T10:00:00Z"
+    },
+    {
+      "id": "sp-102",
+      "projectId": "wrkld-core",
+      "name": "Sprint 2 — Project & Sprint Management",
+      "startDate": "2026-08-30",
+      "endDate": "2026-09-13",
+      "status": "active",
+      "goal": "Deliver Module 3 project listing, search/filter, project creation, and sprint workflows.",
+      "createdAt": "2026-08-25T11:00:00Z"
+    },
+    {
+      "id": "sp-103",
+      "projectId": "wrkld-core",
+      "name": "Sprint 3 — Velocity & Burndown Integration",
+      "startDate": "2026-09-14",
+      "endDate": "2026-09-28",
+      "status": "planning",
+      "goal": "Connect sprint progress telemetry with Pod-first analytics dashboards.",
+      "createdAt": "2026-08-28T09:30:00Z"
+    },
+    {
+      "id": "sp-201",
+      "projectId": "kanban-sync",
+      "name": "Sprint 1 — Real-time Socket Pipeline",
+      "startDate": "2026-08-10",
+      "endDate": "2026-08-24",
+      "status": "completed",
+      "goal": "Setup pub/sub channels and room multiplexing for active boards.",
+      "createdAt": "2026-08-05T08:00:00Z"
+    },
+    {
+      "id": "sp-202",
+      "projectId": "kanban-sync",
+      "name": "Sprint 2 — Optimistic Drag-and-Drop",
+      "startDate": "2026-08-25",
+      "endDate": "2026-09-08",
+      "status": "in-progress",
+      "goal": "Implement conflict resolution and optimistic task positioning.",
+      "createdAt": "2026-08-20T14:15:00Z"
+    },
+    {
+      "id": "sp-301",
+      "projectId": "telemetry-engine",
+      "name": "Sprint 1 — Telemetry Data Ingestion",
+      "startDate": "2026-08-18",
+      "endDate": "2026-09-01",
+      "status": "completed",
+      "goal": "Ingest story point estimations and task completion events.",
+      "createdAt": "2026-08-12T13:00:00Z"
+    },
+    {
+      "id": "sp-302",
+      "projectId": "telemetry-engine",
+      "name": "Sprint 2 — Burndown Visualizations",
+      "startDate": "2026-09-02",
+      "endDate": "2026-09-16",
+      "status": "active",
+      "goal": "Render interactive SVG burndown curves and velocity trends.",
+      "createdAt": "2026-08-28T16:00:00Z"
+    }
+  ],
+  "wrkld_mock_pods": [
+    {
+      "id": "pod-fe",
+      "projectSlug": "wrkld",
+      "name": "Frontend Pod",
+      "type": "FE",
+      "leadId": "usr-3",
+      "leadName": "Nithyasri R",
+      "memberCount": 3,
+      "members": [
+        {
+          "id": "mem-1",
+          "userId": "usr-3",
+          "name": "Nithyasri R",
+          "email": "nithyasri@gsx.org",
+          "githubHandle": "nithyasri_r",
+          "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-01-15"
+        },
+        {
+          "id": "mem-2",
+          "userId": "usr-4",
+          "name": "Megha I",
+          "email": "megha@gsx.org",
+          "githubHandle": "megha_i",
+          "avatarUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "roleInPod": "Contributor",
+          "joinedDate": "2026-01-16"
+        },
+        {
+          "id": "mem-3",
+          "userId": "usr-5",
+          "name": "Manya",
+          "email": "manya@gsx.org",
+          "githubHandle": "manya_dev",
+          "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "roleInPod": "Contributor",
+          "joinedDate": "2026-01-18"
+        }
+      ]
+    },
+    {
+      "id": "pod-be",
+      "projectSlug": "wrkld",
+      "name": "Backend Pod",
+      "type": "BE",
+      "leadId": null,
+      "memberCount": 0,
+      "members": []
+    },
+    {
+      "id": "pod-int",
+      "projectSlug": "wrkld",
+      "name": "Integration Pod",
+      "type": "INT",
+      "leadId": null,
+      "memberCount": 0,
+      "members": []
+    },
+    {
+      "id": "pod-qa",
+      "projectSlug": "wrkld",
+      "name": "QA & UI Pod",
+      "type": "QA",
+      "leadId": null,
+      "memberCount": 0,
+      "members": []
+    },
+    {
+      "id": "pod-fe",
+      "projectSlug": "telemetry-engine",
+      "name": "Frontend Pod",
+      "type": "FE",
+      "leadId": "usr-3",
+      "leadName": "Nithyasri R",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-telemetry-engine-fe-usr-3",
+          "userId": "usr-3",
+          "name": "Nithyasri R",
+          "email": "nithyasri@gsx.org",
+          "githubHandle": "nithyasri_r",
+          "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-be",
+      "projectSlug": "telemetry-engine",
+      "name": "Backend Pod",
+      "type": "BE",
+      "leadId": "u-divya",
+      "leadName": "Divya R",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-telemetry-engine-be-u-divya",
+          "userId": "u-divya",
+          "name": "Divya R",
+          "email": "divya@gsx.org",
+          "githubHandle": "divya_r",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-int",
+      "projectSlug": "telemetry-engine",
+      "name": "Integration Pod",
+      "type": "INT",
+      "leadId": "u-arun",
+      "leadName": "Arun K",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-telemetry-engine-int-u-arun",
+          "userId": "u-arun",
+          "name": "Arun K",
+          "email": "arun@gsx.org",
+          "githubHandle": "arun_k",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-qa",
+      "projectSlug": "telemetry-engine",
+      "name": "Quality Assurance Pod",
+      "type": "QA",
+      "leadId": "u-priya",
+      "leadName": "Priya M",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-telemetry-engine-qa-u-priya",
+          "userId": "u-priya",
+          "name": "Priya M",
+          "email": "priya@gsx.org",
+          "githubHandle": "priya_m",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-fe",
+      "projectSlug": "mobile-pwa",
+      "name": "Frontend Pod",
+      "type": "FE",
+      "leadId": "usr-5",
+      "leadName": "Manya",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-mobile-pwa-fe-usr-5",
+          "userId": "usr-5",
+          "name": "Manya",
+          "email": "manya@gsx.org",
+          "githubHandle": "manya_dev",
+          "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-be",
+      "projectSlug": "mobile-pwa",
+      "name": "Backend Pod",
+      "type": "BE",
+      "leadId": "usr-1",
+      "leadName": "Nithin R V",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-mobile-pwa-be-usr-1",
+          "userId": "usr-1",
+          "name": "Nithin R V",
+          "email": "nithin@gsx.org",
+          "githubHandle": "nithinrv07",
+          "avatarUrl": "https://github.com/nithinrv07.png",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-int",
+      "projectSlug": "mobile-pwa",
+      "name": "Integration Pod",
+      "type": "INT",
+      "leadId": null,
+      "memberCount": 0,
+      "members": []
+    },
+    {
+      "id": "pod-qa",
+      "projectSlug": "mobile-pwa",
+      "name": "Quality Assurance Pod",
+      "type": "QA",
+      "leadId": null,
+      "memberCount": 0,
+      "members": []
+    },
+    {
+      "id": "pod-fe",
+      "projectSlug": "design-system-v2",
+      "name": "Frontend Pod",
+      "type": "FE",
+      "leadId": "usr-3",
+      "leadName": "Nithyasri R",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-design-system-v2-fe-usr-3",
+          "userId": "usr-3",
+          "name": "Nithyasri R",
+          "email": "nithyasri@gsx.org",
+          "githubHandle": "nithyasri_r",
+          "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-be",
+      "projectSlug": "design-system-v2",
+      "name": "Backend Pod",
+      "type": "BE",
+      "leadId": "u-edwin",
+      "leadName": "Edwin A",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-design-system-v2-be-u-edwin",
+          "userId": "u-edwin",
+          "name": "Edwin A",
+          "email": "edwin@gsx.org",
+          "githubHandle": "edwin_a",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-int",
+      "projectSlug": "design-system-v2",
+      "name": "Integration Pod",
+      "type": "INT",
+      "leadId": "u-edwin",
+      "leadName": "Edwin A",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-design-system-v2-int-u-edwin",
+          "userId": "u-edwin",
+          "name": "Edwin A",
+          "email": "edwin@gsx.org",
+          "githubHandle": "edwin_a",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-qa",
+      "projectSlug": "design-system-v2",
+      "name": "Quality Assurance Pod",
+      "type": "QA",
+      "leadId": "u-priya",
+      "leadName": "Priya M",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-design-system-v2-qa-u-priya",
+          "userId": "u-priya",
+          "name": "Priya M",
+          "email": "priya@gsx.org",
+          "githubHandle": "priya_m",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-fe",
+      "projectSlug": "auth-security",
+      "name": "Frontend Pod",
+      "type": "FE",
+      "leadId": "u-divya",
+      "leadName": "Divya R",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-auth-security-fe-u-divya",
+          "userId": "u-divya",
+          "name": "Divya R",
+          "email": "divya@gsx.org",
+          "githubHandle": "divya_r",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-be",
+      "projectSlug": "auth-security",
+      "name": "Backend Pod",
+      "type": "BE",
+      "leadId": "u-edwin",
+      "leadName": "Edwin A",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-auth-security-be-u-edwin",
+          "userId": "u-edwin",
+          "name": "Edwin A",
+          "email": "edwin@gsx.org",
+          "githubHandle": "edwin_a",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-int",
+      "projectSlug": "auth-security",
+      "name": "Integration Pod",
+      "type": "INT",
+      "leadId": "u-edwin",
+      "leadName": "Edwin A",
+      "memberCount": 1,
+      "members": [
+        {
+          "id": "mem-auth-security-int-u-edwin",
+          "userId": "u-edwin",
+          "name": "Edwin A",
+          "email": "edwin@gsx.org",
+          "githubHandle": "edwin_a",
+          "avatarUrl": "",
+          "roleInPod": "Pod Lead",
+          "joinedDate": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "id": "pod-qa",
+      "projectSlug": "auth-security",
+      "name": "Quality Assurance Pod",
+      "type": "QA",
+      "leadId": null,
+      "memberCount": 0,
+      "members": []
+    }
+  ],
+  "wrkld_local_tickets": [
+    {
+      "projectSlug": "wrkld",
+      "ticketKeyPrefix": "WRK",
+      "tickets": [
+        {
+          "key": "WRK-104",
+          "projectSlug": "wrkld",
+          "podId": "pod-fe",
+          "title": "Implement login authentication",
+          "description": "Email + SSO sign-in screens wired to the auth service, with session refresh.",
+          "type": "story_domain_task",
+          "status": "in_progress",
+          "assigneeId": "usr-4",
+          "sprintId": null,
+          "createdAt": "2026-11-07T05:40:00Z",
+          "updatedAt": "2026-11-07T05:40:00Z"
+        },
+        {
+          "key": "WRK-108",
+          "projectSlug": "wrkld",
+          "podId": "pod-be",
+          "title": "Create API integration",
+          "description": "Typed client for the projects and tickets endpoints with error mapping.",
+          "type": "integration_ticket",
+          "status": "pr_open_review",
+          "assigneeId": "usr-4",
+          "sprintId": null,
+          "createdAt": "2026-11-06T13:10:00Z",
+          "updatedAt": "2026-11-06T13:10:00Z"
+        },
+        {
+          "key": "WRK-112",
+          "projectSlug": "wrkld",
+          "podId": "pod-fe",
+          "title": "Fix dashboard responsiveness",
+          "description": "Cards overflow at tablet widths; stats row should wrap to two columns.",
+          "type": "bug_regression",
+          "status": "todo",
+          "assigneeId": "usr-4",
+          "sprintId": null,
+          "createdAt": "2026-11-06T09:00:00Z",
+          "updatedAt": "2026-11-06T09:00:00Z"
+        },
+        {
+          "key": "WRK-115",
+          "projectSlug": "wrkld",
+          "podId": "pod-be",
+          "title": "Sprint board API",
+          "description": "CRUD endpoints for sprint boards.",
+          "type": "story_domain_task",
+          "status": "ready_for_integration",
+          "assigneeId": "usr-1",
+          "sprintId": null,
+          "createdAt": "2026-11-06T07:00:00Z",
+          "updatedAt": "2026-11-06T07:00:00Z"
+        },
+        {
+          "key": "WRK-121",
+          "projectSlug": "wrkld",
+          "podId": "pod-fe",
+          "title": "Pod switcher dropdown",
+          "description": "Switch active pod from the top navbar.",
+          "type": "story_domain_task",
+          "status": "pr_open_review",
+          "assigneeId": "usr-5",
+          "sprintId": null,
+          "createdAt": "2026-11-06T16:20:00Z",
+          "updatedAt": "2026-11-06T16:20:00Z"
+        },
+        {
+          "key": "WRK-118",
+          "projectSlug": "wrkld",
+          "podId": "pod-qa",
+          "title": "E2E smoke suite",
+          "description": "Playwright smoke tests for core flows.",
+          "type": "story_domain_task",
+          "status": "in_progress",
+          "assigneeId": "u-priya",
+          "sprintId": null,
+          "createdAt": "2026-11-06T10:00:00Z",
+          "updatedAt": "2026-11-06T10:00:00Z"
+        },
+        {
+          "key": "WRK-127",
+          "projectSlug": "wrkld",
+          "podId": "pod-fe",
+          "title": "Pod board column layout",
+          "description": "Responsive column layout for the pod board.",
+          "type": "story_domain_task",
+          "status": "pod_lead_approved",
+          "assigneeId": "usr-3",
+          "sprintId": null,
+          "createdAt": "2026-11-06T12:40:00Z",
+          "updatedAt": "2026-11-06T12:40:00Z"
+        },
+        {
+          "key": "WRK-133",
+          "projectSlug": "wrkld",
+          "podId": "pod-qa",
+          "title": "Beta release readiness",
+          "description": "Track go-live checklist across all pods.",
+          "type": "epic",
+          "status": "in_progress",
+          "assigneeId": "usr-2",
+          "sprintId": null,
+          "createdAt": "2026-11-07T06:10:00Z",
+          "updatedAt": "2026-11-07T06:10:00Z"
+        },
+        {
+          "key": "WRK-124",
+          "projectSlug": "wrkld",
+          "podId": "pod-int",
+          "title": "Wire FE login to auth service",
+          "description": "Connect WRK-104 screens to the staging auth API.",
+          "type": "integration_ticket",
+          "status": "ready_for_integration",
+          "assigneeId": "u-arun",
+          "sprintId": null,
+          "createdAt": "2026-11-06T14:00:00Z",
+          "updatedAt": "2026-11-06T14:00:00Z"
+        },
+        {
+          "key": "WRK-126",
+          "projectSlug": "wrkld",
+          "podId": "pod-int",
+          "title": "Contract tests for projects API",
+          "description": "Consumer-driven contract tests between FE and BE.",
+          "type": "integration_ticket",
+          "status": "in_progress",
+          "assigneeId": "u-arun",
+          "sprintId": null,
+          "createdAt": "2026-11-05T10:30:00Z",
+          "updatedAt": "2026-11-05T10:30:00Z"
+        },
+        {
+          "key": "WRK-102",
+          "projectSlug": "wrkld",
+          "podId": "pod-int",
+          "title": "Shared API error format",
+          "description": "Agree and integrate a common error envelope.",
+          "type": "integration_ticket",
+          "status": "done",
+          "assigneeId": "u-arun",
+          "sprintId": null,
+          "createdAt": "2026-10-30T10:30:00Z",
+          "updatedAt": "2026-10-30T10:30:00Z"
+        },
+        {
+          "key": "WRK-131",
+          "projectSlug": "wrkld",
+          "podId": "pod-be",
+          "title": "Auth service token endpoint returns 500",
+          "description": "Login flow (WRK-104) cannot be completed until the token endpoint is fixed in staging.",
+          "type": "blocker_flag",
+          "status": "in_progress",
+          "assigneeId": "usr-1",
+          "sprintId": null,
+          "createdAt": "2026-11-07T04:15:00Z",
+          "updatedAt": "2026-11-07T04:15:00Z"
+        },
+        {
+          "key": "WRK-090",
+          "projectSlug": "wrkld",
+          "podId": "pod-qa",
+          "title": "CI runners out of disk",
+          "description": "Resolved by expanding runner volumes.",
+          "type": "blocker_flag",
+          "status": "done",
+          "assigneeId": "u-priya",
+          "sprintId": null,
+          "createdAt": "2026-10-28T09:45:00Z",
+          "updatedAt": "2026-10-28T09:45:00Z"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "projectSlug": "telemetry-engine",
+      "ticketKeyPrefix": "TEL",
+      "tickets": [
+        {
+          "key": "TEL-21",
+          "projectSlug": "telemetry-engine",
+          "podId": "pod-fe",
+          "title": "Insights panel UI",
+          "description": "Render model insights with confidence labels and empty states.",
+          "type": "story_domain_task",
+          "status": "pod_lead_approved",
+          "assigneeId": "usr-4",
+          "sprintId": null,
+          "createdAt": "2026-11-05T11:25:00Z",
+          "updatedAt": "2026-11-05T11:25:00Z"
+        },
+        {
+          "key": "TEL-24",
+          "projectSlug": "telemetry-engine",
+          "podId": "pod-fe",
+          "title": "Chart empty states",
+          "description": "Empty and error states for insight charts.",
+          "type": "story_domain_task",
+          "status": "pr_open_review",
+          "assigneeId": "usr-5",
+          "sprintId": null,
+          "createdAt": "2026-11-06T11:05:00Z",
+          "updatedAt": "2026-11-06T11:05:00Z"
+        },
+        {
+          "key": "TEL-30",
+          "projectSlug": "telemetry-engine",
+          "podId": "pod-int",
+          "title": "Inference gateway",
+          "description": "Gateway service in front of the model API.",
+          "type": "integration_ticket",
+          "status": "in_progress",
+          "assigneeId": "u-arun",
+          "sprintId": null,
+          "createdAt": "2026-11-06T12:00:00Z",
+          "updatedAt": "2026-11-06T12:00:00Z"
+        },
+        {
+          "key": "TEL-33",
+          "projectSlug": "telemetry-engine",
+          "podId": "pod-int",
+          "title": "Model inference API contract undecided",
+          "description": "Integration pod is waiting on the response schema before wiring the insights panel.",
+          "type": "blocker_flag",
+          "status": "todo",
+          "assigneeId": "u-arun",
+          "sprintId": null,
+          "createdAt": "2026-11-06T15:30:00Z",
+          "updatedAt": "2026-11-06T15:30:00Z"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "projectSlug": "mobile-pwa",
+      "ticketKeyPrefix": "MOB",
+      "tickets": [
+        {
+          "key": "MOB-3",
+          "projectSlug": "mobile-pwa",
+          "podId": "pod-fe",
+          "title": "Mobile navigation epic",
+          "description": "Tab bar, deep links and offline shell for the companion app.",
+          "type": "epic",
+          "status": "backlog",
+          "assigneeId": "usr-5",
+          "sprintId": null,
+          "createdAt": "2026-11-02T08:00:00Z",
+          "updatedAt": "2026-11-02T08:00:00Z"
+        },
+        {
+          "key": "MOB-7",
+          "projectSlug": "mobile-pwa",
+          "podId": "pod-fe",
+          "title": "Companion app scope",
+          "description": "Agree MVP scope and pod split for the mobile app.",
+          "type": "epic",
+          "status": "todo",
+          "assigneeId": "usr-2",
+          "sprintId": null,
+          "createdAt": "2026-11-04T06:10:00Z",
+          "updatedAt": "2026-11-04T06:10:00Z"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "projectSlug": "design-system-v2",
+      "ticketKeyPrefix": "DSV",
+      "tickets": [
+        {
+          "key": "DSV-77",
+          "projectSlug": "design-system-v2",
+          "podId": "pod-fe",
+          "title": "Invoice download",
+          "description": "PDF invoice download from the billing page.",
+          "type": "story_domain_task",
+          "status": "done",
+          "assigneeId": "usr-4",
+          "sprintId": null,
+          "createdAt": "2026-10-12T08:00:00Z",
+          "updatedAt": "2026-10-12T08:00:00Z"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "projectSlug": "auth-security",
+      "ticketKeyPrefix": "SSO",
+      "tickets": [
+        {
+          "key": "SSO-9",
+          "projectSlug": "auth-security",
+          "podId": "pod-int",
+          "title": "Identity provider sandbox credentials expired",
+          "description": "All SSO integration tests failing; needs new sandbox keys from the identity provider.",
+          "type": "blocker_flag",
+          "status": "todo",
+          "assigneeId": "u-edwin",
+          "sprintId": null,
+          "createdAt": "2026-11-05T09:45:00Z",
+          "updatedAt": "2026-11-05T09:45:00Z"
+        }
+      ],
+      "dependencies": []
+    }
+  ]
+}

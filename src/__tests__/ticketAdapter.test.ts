@@ -8,13 +8,17 @@ import {
   toKanbanPodId,
   toDashboardTicket,
   toKanbanTicket,
-  seedKanbanProjectsFromDashboard,
   getUnifiedDashboardTickets,
   getSafeLocalStorageItem,
   matchProjectSlug,
 } from '@/features/tickets/lib/ticketAdapter';
-import { TICKETS } from '@/mocks/dashboard-data';
 import type { Ticket as KanbanTicket } from '@/types/ticket';
+import type { ProjectTickets } from '@/features/tickets/lib/ticketAdapter';
+import { SAMPLE_DATA, loadSampleData } from '@/test/sampleData';
+import { SAMPLE_PURGED_KEY } from '@/services/api/samplePurge';
+
+/** A fresh copy of the sample tickets, in the shape mock mode saves. */
+const sampleProjects = () => structuredClone(SAMPLE_DATA.wrkld_local_tickets) as ProjectTickets[];
 
 describe('ticketAdapter status mappings', () => {
   it('converts Kanban snake_case statuses to Dashboard kebab-case statuses', () => {
@@ -80,7 +84,8 @@ describe('ticketAdapter pod mappings', () => {
 
 describe('ticket conversion and preservation', () => {
   it('preserves existing ticket IDs when converting between Kanban and Dashboard', () => {
-    const dashboardTicket = TICKETS.find((t) => t.key === 'WRK-104')!;
+    const saved = sampleProjects().find((p) => p.projectSlug === 'wrkld')!.tickets.find((t) => t.key === 'WRK-104')!;
+    const dashboardTicket = toDashboardTicket(saved);
     const kanbanTicket = toKanbanTicket(dashboardTicket);
 
     expect(kanbanTicket.key).toBe('WRK-104');
@@ -98,33 +103,26 @@ describe('ticket conversion and preservation', () => {
   });
 });
 
-describe('seedKanbanProjectsFromDashboard', () => {
-  it('seeds initial projects and tickets from Dashboard mock records', () => {
-    const seeded = seedKanbanProjectsFromDashboard();
-    const wrkld = seeded.find((p) => p.projectSlug === 'wrkld');
-    expect(wrkld).toBeDefined();
-    expect(wrkld!.tickets.length).toBeGreaterThan(0);
-
-    const wrk104 = wrkld!.tickets.find((t) => t.key === 'WRK-104');
-    expect(wrk104).toBeDefined();
-    expect(wrk104!.title).toBe('Implement login authentication');
-    expect(wrk104!.status).toBe('in_progress');
-  });
-});
-
 describe('getUnifiedDashboardTickets', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    // These tests save sample tickets themselves; keep the one-time cleanup away from them.
+    window.localStorage.setItem(SAMPLE_PURGED_KEY, '1');
   });
 
-  it('returns baseline TICKETS when localStorage is empty', () => {
+  it('returns no tickets when nothing is saved: there are no built-in ones', () => {
+    expect(getUnifiedDashboardTickets()).toEqual([]);
+  });
+
+  it('returns every saved ticket', () => {
+    loadSampleData();
     const unified = getUnifiedDashboardTickets();
-    expect(unified.length).toBe(TICKETS.length);
+    expect(unified).toHaveLength(21);
     expect(unified.find((t) => t.key === 'WRK-104')?.status).toBe('in-progress');
   });
 
-  it('overrides mock records in place when modified in Kanban (no duplicates)', () => {
-    const seeded = seedKanbanProjectsFromDashboard();
+  it('reflects edits made on the board (no duplicates)', () => {
+    const seeded = sampleProjects();
     const wrkld = seeded.find((p) => p.projectSlug === 'wrkld')!;
     const wrk104 = wrkld.tickets.find((t) => t.key === 'WRK-104')!;
     wrk104.status = 'done';
@@ -141,7 +139,7 @@ describe('getUnifiedDashboardTickets', () => {
   });
 
   it('adds newly created Kanban tickets into Dashboard tickets', () => {
-    const seeded = seedKanbanProjectsFromDashboard();
+    const seeded = sampleProjects();
     const wrkld = seeded.find((p) => p.projectSlug === 'wrkld')!;
     const newBlocker: KanbanTicket = {
       key: 'WRK-999',

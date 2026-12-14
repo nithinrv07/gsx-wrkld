@@ -14,10 +14,9 @@ import { nextTicketKey } from '@/features/tickets/lib/ticketHelpers';
 import { isTicketStatus } from '@/constants/ticket-lifecycle';
 import { ApiError, type TicketsDataSource } from './ticketsSource';
 import { sprintsApi } from './sprintsApi';
+import { purgeSampleData } from './samplePurge';
 import {
   isProjectTickets,
-  seedKanbanProjectsFromDashboard,
-  KNOWN_PREFIXES,
   matchProjectSlug,
   type ProjectTickets,
 } from '@/features/tickets/lib/ticketAdapter';
@@ -25,8 +24,6 @@ import {
 export interface TicketsLocalStoreOptions {
   /** localStorage key. Omit to keep data in memory only (tests). */
   storageKey?: string;
-  /** Whether to seed initial data from Dashboard mock tickets if empty. Defaults to true when storageKey is 'wrkld_local_tickets'. */
-  seedFromDashboard?: boolean;
 }
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
@@ -144,7 +141,7 @@ export class TicketsLocalStore implements TicketsDataSource {
     if (!project) {
       project = {
         projectSlug,
-        ticketKeyPrefix: KNOWN_PREFIXES[projectSlug] ?? keyPrefixFor(projectSlug),
+        ticketKeyPrefix: keyPrefixFor(projectSlug),
         tickets: [],
         dependencies: [],
       };
@@ -180,13 +177,8 @@ export class TicketsLocalStore implements TicketsDataSource {
     const key = this.options.storageKey;
     if (!key || typeof window === 'undefined') return;
     try {
+      if (key === 'wrkld_local_tickets') purgeSampleData();
       const stored = window.localStorage.getItem(key);
-      const shouldSeed = this.options.seedFromDashboard ?? (key === 'wrkld_local_tickets');
-      if (stored === null && shouldSeed) {
-        this.projects = seedKanbanProjectsFromDashboard();
-        this.persist();
-        return;
-      }
       if (!stored) return;
       const parsed: unknown = JSON.parse(stored);
       this.projects = Array.isArray(parsed) ? parsed.filter(isProjectTickets) : [];

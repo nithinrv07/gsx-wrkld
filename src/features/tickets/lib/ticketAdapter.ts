@@ -11,8 +11,8 @@ import type {
   PodCode,
   Person,
 } from '@/types/dashboard';
-import { PEOPLE, PROJECT_RECORDS, TICKETS } from '@/mocks/dashboard-data';
 import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { purgeSampleData } from '@/services/api/samplePurge';
 
 export interface ProjectTickets {
   projectSlug: string;
@@ -127,8 +127,6 @@ export function toKanbanPodId(pod: PodCode): string {
 
 export function findPersonById(id: string | null | undefined): Person | undefined {
   if (!id) return undefined;
-  const personMatch = Object.values(PEOPLE).find((p) => p.id === id);
-  if (personMatch) return personMatch;
   const mockUser = MOCK_USERS.find((u) => u.id === id);
   if (mockUser) {
     return {
@@ -149,9 +147,20 @@ export function findPersonById(id: string | null | undefined): Person | undefine
   };
 }
 
+/** The project's name from this browser's saved projects, or a title made from the slug. */
 export function findProjectName(slug: string): string {
-  const match = PROJECT_RECORDS.find((p) => matchProjectSlug(p.slug, slug));
-  if (match) return match.name;
+  try {
+    const saved: unknown = JSON.parse(getSafeLocalStorageItem('wrkld_mock_projects') ?? '[]');
+    if (Array.isArray(saved)) {
+      const match = saved.find(
+        (p): p is { slug: string; name: string } =>
+          !!p && typeof p.slug === 'string' && typeof p.name === 'string' && matchProjectSlug(p.slug, slug)
+      );
+      if (match) return match.name;
+    }
+  } catch {
+    // unreadable storage: fall back to the slug
+  }
   return slug
     .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -215,48 +224,6 @@ export function isProjectTickets(value: unknown): value is ProjectTickets {
   );
 }
 
-export const KNOWN_PREFIXES: Record<string, string> = {
-  wrkld: 'WRK',
-  'wrkld-core': 'WRK',
-  'telemetry-engine': 'TEL',
-  'mobile-pwa': 'MOB',
-  'design-system-v2': 'DSV',
-  'auth-security': 'SSO',
-};
-
-export function seedKanbanProjectsFromDashboard(): ProjectTickets[] {
-  const projectMap = new Map<string, ProjectTickets>();
-
-  for (const pr of PROJECT_RECORDS) {
-    const slug = pr.slug;
-    projectMap.set(slug, {
-      projectSlug: slug,
-      ticketKeyPrefix: KNOWN_PREFIXES[slug] ?? (slug.replace(/[^a-z]/gi, '').slice(0, 3).toUpperCase() || 'TKT'),
-      tickets: [],
-      dependencies: [],
-    });
-  }
-
-  for (const dt of TICKETS) {
-    const kt = toKanbanTicket(dt);
-    let proj = projectMap.get(dt.projectSlug);
-    if (!proj) {
-      proj = {
-        projectSlug: dt.projectSlug,
-        ticketKeyPrefix:
-          KNOWN_PREFIXES[dt.projectSlug] ??
-          (dt.projectSlug.replace(/[^a-z]/gi, '').slice(0, 3).toUpperCase() || 'TKT'),
-        tickets: [],
-        dependencies: [],
-      };
-      projectMap.set(dt.projectSlug, proj);
-    }
-    proj.tickets.push(kt);
-  }
-
-  return Array.from(projectMap.values());
-}
-
 /** Safely reads from localStorage without crashing on SSR or disabled storage. */
 export function getSafeLocalStorageItem(key: string): string | null {
   if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
@@ -282,6 +249,7 @@ export function setSafeLocalStorageItem(key: string, value: string): void {
 }
 
 export function getStoredProjectTickets(): ProjectTickets[] | null {
+  purgeSampleData();
   const raw = getSafeLocalStorageItem('wrkld_local_tickets');
   if (!raw) return null;
   try {
@@ -293,31 +261,11 @@ export function getStoredProjectTickets(): ProjectTickets[] | null {
   }
 }
 
-/**
- * Returns unified Dashboard tickets:
- * - Starts with the base mock tickets from TICKETS.
- * - If localStorage has stored Kanban tickets, overrides matching records and appends new ones.
- * - Protects against SSR and produces no duplicate keys.
- */
+/** Every ticket saved in this browser, in the dashboard's shape. */
 export function getUnifiedDashboardTickets(): DashboardTicket[] {
-  const storedProjects = getStoredProjectTickets();
-
-  if (!storedProjects || storedProjects.length === 0) {
-    return TICKETS;
+  const byKey = new Map<string, DashboardTicket>();
+  for (const proj of getStoredProjectTickets() ?? []) {
+    for (const kt of proj.tickets) byKey.set(kt.key, toDashboardTicket(kt));
   }
-
-  const ticketMap = new Map<string, DashboardTicket>();
-  for (const dt of TICKETS) {
-    ticketMap.set(dt.key, { ...dt });
-  }
-
-  for (const proj of storedProjects) {
-    for (const kt of proj.tickets) {
-      const existing = ticketMap.get(kt.key);
-      const unified = toDashboardTicket(kt, existing);
-      ticketMap.set(kt.key, unified);
-    }
-  }
-
-  return Array.from(ticketMap.values());
+  return Array.from(byKey.values());
 }

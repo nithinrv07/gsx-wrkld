@@ -142,11 +142,11 @@ export default function ProjectsPage() {
         // Empty State
         <EmptyState
           icon={FolderKanban}
-          title={search || status !== 'all' || department !== 'all' ? 'No Matching Projects' : 'No Projects Found'}
+          title={search || status !== 'all' || department !== 'all' ? 'No Matching Projects' : 'No projects yet'}
           description={
             search || status !== 'all' || department !== 'all'
               ? 'No projects match your current search or filter criteria. Try resetting filters or using a different query.'
-              : 'There are no active projects configured in Wrkld yet. Get started by creating your first project.'
+              : 'Create your first project to start planning its pods, sprints and tickets.'
           }
           action={
             search || status !== 'all' || department !== 'all' ? (

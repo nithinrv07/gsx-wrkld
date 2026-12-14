@@ -13,6 +13,7 @@ import { mockStorageAdapter, normalizeProject, validateProjectDates } from '../s
 import { createProjectSchema } from '../components/projects/CreateProjectModal';
 import { ProjectExtraFields, type ProjectExtraFieldsValue } from '../components/projects/ProjectExtraFields';
 import type { Project } from '../types';
+import { loadSampleData } from '../test/sampleData';
 
 const uniq = (p: string) => `${p}-${Date.now()}-${Math.round(Math.random() * 1e6)}`;
 
@@ -112,6 +113,7 @@ describe('creating and editing projects', () => {
   });
 
   it('filters by department and finds projects by tool or team member', async () => {
+    loadSampleData();
     const design = await mockStorageAdapter.getProjects({ department: 'design' });
     expect(design.length).toBeGreaterThan(0);
     expect(design.every((p) => p.department === 'design')).toBe(true);

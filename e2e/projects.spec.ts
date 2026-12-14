@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // Projects section: core fields, statuses, tools, departments.
 
@@ -51,4 +51,19 @@ test('project list filters by department and shows the five statuses', async ({ 
   await page.getByLabel('Department').selectOption('design');
   await expect(page.getByText(/Showing 1 of 6/)).toBeVisible();
   await expect(page.getByRole('link', { name: /Next-Gen Design System v2/ })).toBeVisible();
+});
+
+test.describe('a brand-new workspace', () => {
+  test.use({ sampleData: false });
+
+  test('starts with no sample data', async ({ page }) => {
+    await page.goto('/sign-in');
+    await page.locator('label', { hasText: 'Nithin R V' }).click();
+    await page.getByRole('button', { name: /sign in with github/i }).click();
+    await page.waitForURL('**/dashboard');
+    await expect(page.getByText('Your workspace is empty')).toBeVisible();
+
+    await page.goto('/projects');
+    await expect(page.getByText('No projects yet')).toBeVisible();
+  });
 });

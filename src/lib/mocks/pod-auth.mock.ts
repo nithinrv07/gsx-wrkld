@@ -1,4 +1,4 @@
-import { User, Pod, PodMember } from '@/types/auth-pod';
+import { User } from '@/types/auth-pod';
 
 export const MOCK_USERS: User[] = [
   {
@@ -40,78 +40,5 @@ export const MOCK_USERS: User[] = [
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
     githubHandle: 'manya_dev',
     globalRole: 'Contributor',
-  },
-];
-
-export const MOCK_POD_MEMBERS: PodMember[] = [
-  {
-    id: 'mem-1',
-    userId: 'usr-3',
-    name: 'Nithyasri R',
-    email: 'nithyasri@gsx.org',
-    githubHandle: 'nithyasri_r',
-    avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
-    roleInPod: 'Pod Lead',
-    joinedDate: '2026-01-15',
-  },
-  {
-    id: 'mem-2',
-    userId: 'usr-4',
-    name: 'Megha I',
-    email: 'megha@gsx.org',
-    githubHandle: 'megha_i',
-    avatarUrl: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150',
-    roleInPod: 'Contributor',
-    joinedDate: '2026-01-16',
-  },
-  {
-    id: 'mem-3',
-    userId: 'usr-5',
-    name: 'Manya',
-    email: 'manya@gsx.org',
-    githubHandle: 'manya_dev',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
-    roleInPod: 'Contributor',
-    joinedDate: '2026-01-18',
-  },
-];
-
-export const MOCK_PODS: Pod[] = [
-  {
-    id: 'pod-fe',
-    projectSlug: 'wrkld',
-    name: 'Frontend Pod',
-    type: 'FE',
-    leadId: 'usr-3',
-    leadName: 'Nithyasri R',
-    memberCount: MOCK_POD_MEMBERS.length,
-    members: MOCK_POD_MEMBERS,
-  },
-  {
-    id: 'pod-be',
-    projectSlug: 'wrkld',
-    name: 'Backend Pod',
-    type: 'BE',
-    leadId: null,
-    memberCount: 0,
-    members: [],
-  },
-  {
-    id: 'pod-int',
-    projectSlug: 'wrkld',
-    name: 'Integration Pod',
-    type: 'INT',
-    leadId: null,
-    memberCount: 0,
-    members: [],
-  },
-  {
-    id: 'pod-qa',
-    projectSlug: 'wrkld',
-    name: 'QA & UI Pod',
-    type: 'QA',
-    leadId: null,
-    memberCount: 0,
-    members: [],
   },
 ];

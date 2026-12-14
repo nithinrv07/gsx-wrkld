@@ -11,6 +11,7 @@ import { localTicketsSource } from '../services/api/ticketsApi';
 import { fetchProjectTickets } from '../lib/dashboard/api';
 import type { Ticket } from '../types/ticket';
 import type { Viewer } from '../types/dashboard';
+import { loadSampleData } from '../test/sampleData';
 
 const ticket: Ticket = {
   key: 'WRK-131',
@@ -76,9 +77,12 @@ describe('TicketDetailPanel: assignee outside the pod', () => {
 describe('fetchProjectTickets: every existing project (B4)', () => {
   const superAdmin: Viewer = { id: 'usr-1', role: 'Super Admin' };
 
-  beforeEach(() => window.localStorage.removeItem('wrkld_local_tickets'));
+  beforeEach(() => {
+    loadSampleData();
+    window.localStorage.removeItem('wrkld_local_tickets');
+  });
 
-  it('lists a ticket created on a project outside the sample data', async () => {
+  it('lists a ticket created on a project that had no tickets', async () => {
     const created = await localTicketsSource.createTicket('kanban-sync', {
       podId: 'pod-fe',
       title: 'Sync handshake',

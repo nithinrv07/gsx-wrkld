@@ -1,4 +1,5 @@
-import { test, describe, it } from 'vitest';
+import { test, describe, it, beforeEach } from 'vitest';
+import { loadSampleData } from '../test/sampleData';
 import assert from 'node:assert/strict';
 import { SLUG_REGEX, slugify } from '../components/projects/CreateProjectModal';
 import {
@@ -90,6 +91,15 @@ describe('Module 3: Project & Sprint Management Unit Tests', () => {
   });
 
   describe('Mock Adapter Data Layer: Projects & Sprints CRUD', () => {
+    beforeEach(() => loadSampleData());
+
+    test('starts with no projects or sprints: there is no built-in data', async () => {
+      window.localStorage.clear();
+      mockStorageAdapter.resetForTests();
+      assert.deepEqual(await mockStorageAdapter.getProjects(), []);
+      assert.deepEqual(await mockStorageAdapter.getSprintsByProject('wrkld-core'), []);
+    });
+
     test('fetches all initial projects', async () => {
       const projects = await mockStorageAdapter.getProjects();
       assert.ok(projects.length >= 6);

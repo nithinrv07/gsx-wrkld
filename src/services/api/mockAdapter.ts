@@ -6,7 +6,6 @@ import {
   Sprint,
   CreateSprintInput,
 } from '@/types';
-import { INITIAL_PROJECTS } from '../fixtures/projects';
 import {
   DEPARTMENT_CONFIG,
   cleanExtraFields,
@@ -16,7 +15,7 @@ import {
   validateProjectDates,
 } from '@/constants/projectConfig';
 import type { ProjectPerson } from '@/types/project';
-import { INITIAL_SPRINTS } from '../fixtures/sprints';
+import { purgeSampleData } from './samplePurge';
 
 const STORAGE_KEY_PROJECTS = 'wrkld_mock_projects';
 const STORAGE_KEY_SPRINTS = 'wrkld_mock_sprints';
@@ -71,13 +70,15 @@ export function normalizeProject(raw: Project): Project {
 }
 
 class MockStorageAdapter {
-  private projects: Project[] = INITIAL_PROJECTS.map(normalizeProject);
-  private sprints: Sprint[] = [...INITIAL_SPRINTS];
+  // Starts empty: projects and sprints are only what people create.
+  private projects: Project[] = [];
+  private sprints: Sprint[] = [];
   private initialized = false;
 
   private initFromStorage() {
     if (this.initialized) return;
     if (typeof window !== 'undefined') {
+      purgeSampleData();
       try {
         const storedProjects = localStorage.getItem(STORAGE_KEY_PROJECTS);
         if (storedProjects) {
@@ -110,10 +111,11 @@ class MockStorageAdapter {
     }
   }
 
-  public resetToFixtures() {
-    this.projects = [...INITIAL_PROJECTS];
-    this.sprints = [...INITIAL_SPRINTS];
-    this.persist();
+  /** Tests: forget everything, including what was read from storage. */
+  public resetForTests() {
+    this.projects = [];
+    this.sprints = [];
+    this.initialized = false;
   }
 
   // --- Project Operations ---

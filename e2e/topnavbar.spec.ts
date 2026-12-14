@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test.describe('TopNavbar Single Layout Architecture', () => {
   test('TopNavbar is rendered exactly once on /dashboard', async ({ page }) => {
