@@ -13,6 +13,7 @@ import {
   cleanTools,
   normalizeDepartment,
   normalizeProjectStatus,
+  validateProjectDates,
 } from '@/constants/projectConfig';
 import type { ProjectPerson } from '@/types/project';
 import { INITIAL_SPRINTS } from '../fixtures/sprints';
@@ -50,11 +51,7 @@ function cleanTeam(members: ProjectPerson[], leadEmail: string): ProjectPerson[]
   });
 }
 
-/** End date may equal the start date but not come before it. */
-export function validateProjectDates(startDate: string, endDate: string): string | null {
-  if (!startDate || !endDate) return null;
-  return endDate < startDate ? 'End date can\'t be before the start date.' : null;
-}
+export { validateProjectDates } from '@/constants/projectConfig';
 
 /**
  * Fill in fields added later (department, start date, team, tools, extra fields)

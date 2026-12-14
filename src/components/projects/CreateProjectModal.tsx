@@ -35,7 +35,8 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export { SLUG_REGEX } from '@/constants/projectConfig';
+import { SLUG_REGEX } from '@/constants/projectConfig';
 
 export const createProjectSchema = z.object({
   name: z

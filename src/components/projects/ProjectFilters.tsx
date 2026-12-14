@@ -17,6 +17,8 @@ export interface ProjectFiltersProps {
   onViewModeChange: (mode: 'cards' | 'table') => void;
   totalCount: number;
   filteredCount: number;
+  /** While the list loads, say so instead of showing "0 of 0". */
+  loading?: boolean;
 }
 
 const statusOptions: { label: string; value: ProjectStatus | 'all' }[] = [
@@ -35,6 +37,7 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
   onViewModeChange,
   totalCount,
   filteredCount,
+  loading = false,
 }) => {
   const isFiltered = search.trim().length > 0 || status !== 'all' || department !== 'all';
 
@@ -156,9 +159,15 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
           })}
         </div>
 
-        <div className="text-xs text-slate-400 shrink-0 self-end sm:self-center">
-          Showing <span className="font-semibold text-slate-700">{filteredCount}</span> of{' '}
-          <span className="font-semibold text-slate-700">{totalCount}</span>
+        <div className="text-xs text-slate-400 shrink-0 self-end sm:self-center" aria-live="polite">
+          {loading ? (
+            'Loading projects…'
+          ) : (
+            <>
+              Showing <span className="font-semibold text-slate-700">{filteredCount}</span> of{' '}
+              <span className="font-semibold text-slate-700">{totalCount}</span>
+            </>
+          )}
         </div>
       </div>
     </div>

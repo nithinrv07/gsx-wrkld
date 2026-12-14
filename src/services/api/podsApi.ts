@@ -10,6 +10,7 @@ import { PROJECT_RECORDS } from '@/mocks/dashboard-data';
 import { matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
 import type { Pod, PodMember, PodType } from '@/types/auth-pod';
 import type { Person } from '@/types/dashboard';
+import { apiFetch, enc, HttpApiError, isLive } from './http';
 
 export const POD_STORAGE_KEY = 'wrkld_mock_pods';
 
@@ -133,20 +134,33 @@ function matchesPodId(pod: Pod, podId: string): boolean {
 export const podsApi = {
   /** Every pod in every project (for the /pods directory). */
   async listAllPods(): Promise<Pod[]> {
+    if (isLive()) return apiFetch<Pod[]>('/api/pods');
     return allPods();
   },
 
   async listPods(projectSlug: string): Promise<Pod[]> {
+    if (isLive()) return apiFetch<Pod[]>(`/api/projects/${enc(projectSlug)}/pods`);
     return podsForProject(projectSlug);
   },
 
   /** A pod within one project. Scoped by project, so pod-fe in two projects never collide. */
   async getPod(projectSlug: string, podId: string): Promise<Pod | null> {
+    if (isLive()) {
+      try {
+        return await apiFetch<Pod>(`/api/projects/${enc(projectSlug)}/pods/${enc(podId)}`);
+      } catch (err) {
+        if (err instanceof HttpApiError && err.status === 404) return null;
+        throw err;
+      }
+    }
     return podsForProject(projectSlug).find((p) => matchesPodId(p, podId)) ?? null;
   },
 
   /** Save a pod's member list (add, remove, role change) so it survives a reload. */
   async saveMembers(projectSlug: string, podId: string, members: PodMember[]): Promise<Pod> {
+    if (isLive()) {
+      return apiFetch<Pod>(`/api/projects/${enc(projectSlug)}/pods/${enc(podId)}`, { method: 'PUT', body: { members } });
+    }
     const pod = podsForProject(projectSlug).find((p) => matchesPodId(p, podId));
     if (!pod) throw new Error('Pod not found.');
     if (members.filter((m) => m.roleInPod === 'Pod Lead').length > 1) {
@@ -171,7 +185,7 @@ export const podsApi = {
     if (name.length < 3) throw new Error('Pod name must be at least 3 characters.');
     if (!POD_TYPES.includes(input.type)) throw new Error(`Unknown pod type "${input.type}".`);
 
-    if (podsForProject(slug).some((p) => p.type === input.type)) {
+    if (!isLive() && podsForProject(slug).some((p) => p.type === input.type)) {
       throw new Error(`This project already has a ${POD_TYPE_LABELS[input.type]} pod.`);
     }
 
@@ -182,6 +196,13 @@ export const podsApi = {
       if (!lead) throw new Error('The selected Pod Lead was not found.');
       leadName = lead.name;
       members = [memberFrom({ id: lead.id, name: lead.name, initials: '' }, slug, input.type, today())];
+    }
+
+    if (isLive()) {
+      return apiFetch<Pod>(`/api/projects/${enc(slug)}/pods`, {
+        method: 'POST',
+        body: { name, type: input.type, lead: members[0] ?? null },
+      });
     }
 
     const pod: Pod = {

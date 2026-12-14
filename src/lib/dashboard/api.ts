@@ -1,19 +1,21 @@
 /**
- * Dashboard data access. Currently backed by mock data with simulated latency.
- * Replace each function body with a fetch to the confirmed backend endpoint;
- * components only depend on the return types.
+ * Dashboard data access. Calculations run on project records + tickets from
+ * loadDashboardData(): sample data in mock mode, Supabase via /api in live mode.
+ * Components only depend on the return types.
  *
- * Dev helpers — append to the URL to preview states:
+ * Dev helpers (mock mode only) — append to the URL to preview states:
  *   ?mock=error          every dashboard request fails
  *   ?mock=error:alerts   only the blocker alerts request fails
  *   ?mock=empty          the user has no projects, tickets or blockers
  *   ?mock=slow           3s latency to inspect loading skeletons
  */
 import { DashboardSummary, ProjectAnalytics, ProjectSummary, StatusCounts, Ticket, Viewer } from '@/types/dashboard';
-import { OVERALL_PROGRESS, PROJECT_RECORDS, projectStatusCounts } from '@/mocks/dashboard-data';
+import { PROJECT_RECORDS, projectStatusCounts } from '@/mocks/dashboard-data';
+import { loadDashboardData, type DashboardProjectRecord } from './source';
+import { isLive } from '@/services/api/http';
 import { can } from './permissions';
 import { mockStorageAdapter } from '@/services/api/mockAdapter';
-import { getUnifiedDashboardTickets, matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
+import { matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
 import { podsApi } from '@/services/api/podsApi';
 import { normalizeProjectStatus } from '@/constants/projectConfig';
 
@@ -53,6 +55,7 @@ function mockMode(): string {
 }
 
 async function simulate(resource: Resource) {
+  if (isLive()) return { empty: false };
   const mode = mockMode();
   await new Promise((r) => setTimeout(r, mode === 'slow' ? 3000 : 450 + Math.random() * 300));
   if (mode === 'error' || mode === `error:${resource}`) {
@@ -61,16 +64,19 @@ async function simulate(resource: Resource) {
   return { empty: mode === 'empty' };
 }
 
-const visibleProjects = (viewer: Viewer) =>
-  PROJECT_RECORDS.filter((p) => can(viewer.role, 'projects:view-all') || p.memberIds.includes(viewer.id));
+const visibleProjects = (viewer: Viewer, projects: DashboardProjectRecord[]) =>
+  projects.filter((p) => can(viewer.role, 'projects:view-all') || p.memberIds.includes(viewer.id));
+
+const average = (values: number[]) => (values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : 0);
 
 const isOpen = (t: Ticket) => t.status !== 'done';
 const isMine = (viewer: Viewer) => (t: Ticket) => t.assignee?.id === viewer.id;
 
 export async function fetchDashboardSummary(viewer: Viewer): Promise<DashboardSummary> {
   const { empty } = await simulate('summary');
-  const allTickets = getUnifiedDashboardTickets();
-  const projects = empty ? [] : visibleProjects(viewer);
+  const data = await loadDashboardData();
+  const allTickets = data.tickets;
+  const projects = empty ? [] : visibleProjects(viewer, data.projects);
   const slugs = new Set(projects.map((p) => p.slug));
   const mine = empty ? [] : allTickets.filter(isMine(viewer));
   const inScope = (t: Ticket) => !empty && slugs.has(t.projectSlug);
@@ -87,9 +93,11 @@ export async function fetchDashboardSummary(viewer: Viewer): Promise<DashboardSu
   return {
     overallProgress: empty
       ? 0
-      : can(viewer.role, 'projects:view-all')
-      ? OVERALL_PROGRESS.workspace
-      : OVERALL_PROGRESS.member,
+      : data.overall
+      ? can(viewer.role, 'projects:view-all')
+        ? data.overall.workspace
+        : data.overall.member
+      : average(projects.map((p) => p.progress)),
     stats: {
       projects: summaries.length,
       assignedTickets: mine.filter(isOpen).length,
@@ -111,7 +119,7 @@ export async function fetchDashboardSummary(viewer: Viewer): Promise<DashboardSu
 export async function fetchMyTickets(viewer: Viewer): Promise<Ticket[]> {
   const { empty } = await simulate('tickets');
   if (empty) return [];
-  const allTickets = getUnifiedDashboardTickets();
+  const allTickets = (await loadDashboardData()).tickets;
   return allTickets.filter(isMine(viewer)).sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt)
   );
@@ -121,8 +129,9 @@ export async function fetchMyTickets(viewer: Viewer): Promise<Ticket[]> {
 export async function fetchOpenBlockers(viewer: Viewer): Promise<Ticket[]> {
   const { empty } = await simulate('alerts');
   if (empty) return [];
-  const allTickets = getUnifiedDashboardTickets();
-  const slugs = new Set(visibleProjects(viewer).map((p) => p.slug));
+  const data = await loadDashboardData();
+  const allTickets = data.tickets;
+  const slugs = new Set(visibleProjects(viewer, data.projects).map((p) => p.slug));
   return allTickets.filter((t) => t.type === 'blocker' && isOpen(t) && slugs.has(t.projectSlug)).sort((a, b) =>
     b.updatedAt.localeCompare(a.updatedAt)
   );
@@ -133,9 +142,12 @@ const toDashboardProjectStatus = normalizeProjectStatus;
 
 export async function fetchProjectAnalytics(slug: string, viewer: Viewer): Promise<ProjectAnalytics> {
   const { empty } = await simulate('analytics');
-  const allTickets = getUnifiedDashboardTickets();
-  let record = visibleProjects(viewer).find((p) => matchProjectSlug(p.slug, slug));
-  if (!record && !empty) {
+  const data = await loadDashboardData();
+  const allTickets = data.tickets;
+  let record = visibleProjects(viewer, data.projects).find((p) => matchProjectSlug(p.slug, slug));
+  // Live mode: every project is in data.projects. Mock mode: projects created on
+  // /projects aren't in the sample records, so build a record for them.
+  if (!record && !empty && !isLive()) {
     try {
       const proj = await mockStorageAdapter.getProjectBySlug(slug);
       if (proj) {
@@ -213,11 +225,16 @@ export async function fetchProjectAnalytics(slug: string, viewer: Viewer): Promi
 
 export async function fetchProjectTickets(slug: string, viewer: Viewer): Promise<Ticket[]> {
   await simulate('analytics');
+  const data = await loadDashboardData();
+  if (isLive()) {
+    if (!visibleProjects(viewer, data.projects).some((p) => matchProjectSlug(p.slug, slug))) return [];
+    return data.tickets.filter((t) => matchProjectSlug(t.projectSlug, slug));
+  }
   // Same visibility as fetchProjectAnalytics: sample projects follow membership;
   // any other project that exists (e.g. created on /projects) is visible, so its
   // ticket table matches the progress summary above it.
   const isSample = PROJECT_RECORDS.some((p) => matchProjectSlug(p.slug, slug));
-  if (isSample && !visibleProjects(viewer).some((p) => matchProjectSlug(p.slug, slug))) return [];
+  if (isSample && !visibleProjects(viewer, data.projects).some((p) => matchProjectSlug(p.slug, slug))) return [];
   if (!isSample) {
     try {
       await mockStorageAdapter.getProjectBySlug(slug);
@@ -225,6 +242,5 @@ export async function fetchProjectTickets(slug: string, viewer: Viewer): Promise
       return [];
     }
   }
-  const allTickets = getUnifiedDashboardTickets();
-  return allTickets.filter((t) => matchProjectSlug(t.projectSlug, slug));
+  return data.tickets.filter((t) => matchProjectSlug(t.projectSlug, slug));
 }

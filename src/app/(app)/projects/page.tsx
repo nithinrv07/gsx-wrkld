@@ -85,6 +85,7 @@ export default function ProjectsPage() {
         onViewModeChange={setViewMode}
         totalCount={totalCount}
         filteredCount={filteredProjects.length}
+        loading={isLoading}
       />
 
       {/* Main Content Area: Loading, Error, Empty, or Data */}

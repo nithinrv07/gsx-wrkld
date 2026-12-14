@@ -41,6 +41,15 @@ export function normalizeProjectStatus(status: string | undefined | null): Proje
   }
 }
 
+/** Project slugs: lowercase letters, numbers and single hyphens (e.g. mobile-app). */
+export const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** End date may equal the start date but not come before it. */
+export function validateProjectDates(startDate: string, endDate: string): string | null {
+  if (!startDate || !endDate) return null;
+  return endDate < startDate ? "End date can't be before the start date." : null;
+}
+
 // ── Departments ─────────────────────────────────────────────────────────────
 
 export const DEPARTMENTS = ['engineering', 'design', 'media', 'operations', 'marketing', 'other'] as const;
