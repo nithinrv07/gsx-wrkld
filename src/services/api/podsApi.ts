@@ -2,7 +2,7 @@
 // Mock mode: pods created in this browser (localStorage). There are no built-in pods.
 // Live mode: /api/projects/{slug}/pods. Components only depend on the return types.
 
-import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { getPeople } from '@/features/auth/people';
 import { purgeSampleData } from './samplePurge';
 import { matchProjectSlug } from '@/features/tickets/lib/ticketAdapter';
 import type { Pod, PodMember, PodType } from '@/types/auth-pod';
@@ -34,7 +34,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /** The Pod Lead's member record when a pod is created with a lead. */
 function memberFrom(person: Person, projectSlug: string, type: PodType, joinedDate: string): PodMember {
-  const user = MOCK_USERS.find((u) => u.id === person.id);
+  const user = getPeople().find((u) => u.id === person.id);
   const [first, last = ''] = person.name.toLowerCase().split(' ');
   return {
     id: `mem-${projectSlug}-${type.toLowerCase()}-${person.id}`,
@@ -167,7 +167,7 @@ export const podsApi = {
     let members: PodMember[] = [];
     let leadName: string | undefined;
     if (input.leadId) {
-      const lead = MOCK_USERS.find((u) => u.id === input.leadId);
+      const lead = getPeople().find((u) => u.id === input.leadId);
       if (!lead) throw new Error('The selected Pod Lead was not found.');
       leadName = lead.name;
       members = [memberFrom({ id: lead.id, name: lead.name, initials: '' }, slug, input.type, today())];

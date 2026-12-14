@@ -10,7 +10,7 @@ import {
   DEPARTMENT_CONFIG,
   type Department,
 } from '@/constants/projectConfig';
-import { PROJECT_PEOPLE, type ProjectPersonOption } from '@/constants/projectPeople';
+import { useProjectPeople, type ProjectPersonOption } from '@/constants/projectPeople';
 
 const fieldClass =
   'w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all';
@@ -36,11 +36,12 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
   const set = (patch: Partial<ProjectExtraFieldsValue>) => onChange({ ...value, ...patch });
 
   // ── Team ──
+  const people = useProjectPeople();
   const team: ProjectPersonOption[] = value.teamEmails
     .filter((e) => e.toLowerCase() !== leadEmail.toLowerCase())
-    .map((e) => PROJECT_PEOPLE.find((p) => p.email.toLowerCase() === e.toLowerCase()))
+    .map((e) => people.find((p) => p.email.toLowerCase() === e.toLowerCase()))
     .filter((p): p is ProjectPersonOption => Boolean(p));
-  const addable = PROJECT_PEOPLE.filter(
+  const addable = people.filter(
     (p) => p.email.toLowerCase() !== leadEmail.toLowerCase() && !team.some((t) => t.email === p.email)
   );
 

@@ -68,16 +68,16 @@ describe('Sidebar Integration & Profile Consistency', () => {
     }
   });
 
-  it('displays Shwetha V as Project Lead with initials SV in default/fallback session', () => {
+  it('shows no made-up person when nobody is signed in, and only the lowest role', () => {
     render(
       <AuthProvider>
         <Sidebar isOpen />
       </AuthProvider>
     );
 
-    expect(screen.getByText('Shwetha V')).toBeInTheDocument();
-    expect(screen.getByText('Project Lead')).toBeInTheDocument();
-    expect(screen.getByText('SV')).toBeInTheDocument();
+    expect(screen.queryByText('Shwetha V')).not.toBeInTheDocument();
+    expect(screen.queryByText('Project Lead')).not.toBeInTheDocument();
+    expect(screen.getByText('Contributor')).toBeInTheDocument();
   });
 
   it('derives consistent profile role when logged in as usr-2 (Shwetha V)', () => {

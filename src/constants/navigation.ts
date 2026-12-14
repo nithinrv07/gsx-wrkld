@@ -7,9 +7,13 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Projects', href: '/projects', iconName: 'Projects' },
 ];
 
-export const CURRENT_USER: UserProfile = {
-  name: 'Shwetha V',
-  role: 'Project Lead',
-  initials: 'SV',
-  email: 'shwetha@gsx.org',
+/**
+ * Shown while nobody is signed in (or the session is still loading). It has
+ * the lowest role, so nothing is offered that a signed-out visitor can't do.
+ */
+export const SIGNED_OUT_USER: UserProfile = {
+  name: '',
+  role: 'Contributor',
+  initials: '',
+  email: '',
 };

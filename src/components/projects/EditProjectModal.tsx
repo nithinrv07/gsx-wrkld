@@ -5,9 +5,8 @@ import { X, Edit3, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Project, ProjectStatus } from '@/types';
 import { Button } from '@/components/ui';
 import { useUpdateProject } from '@/hooks/useProjects';
-import { AVAILABLE_PROJECT_LEADS } from './CreateProjectModal';
 import { PROJECT_STATUSES, PROJECT_STATUS_LABELS } from '@/constants/projectConfig';
-import { findProjectPerson } from '@/constants/projectPeople';
+import { findProjectPerson, useProjectPeople } from '@/constants/projectPeople';
 import { ProjectExtraFields, type ProjectExtraFieldsValue } from './ProjectExtraFields';
 
 export interface EditProjectModalProps {
@@ -33,15 +32,21 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
     extraFields: project.extraFields,
   });
   const [status, setStatus] = useState<ProjectStatus>(project.status);
-  const [selectedLeadIndex, setSelectedLeadIndex] = useState(() => {
-    // Match by email, then by name (projects saved before the email domain
-    // changed still carry the old address), so an edit never swaps the lead.
+  const people = useProjectPeople();
+  // The lead is tracked by email, so a list that loads later (live mode) or
+  // changes order can never swap it. Projects saved before the email domain
+  // changed still carry the old address, so fall back to matching by name.
+  const [leadEmail, setLeadEmail] = useState(() => {
     const email = project.projectLead.email.toLowerCase();
     const name = project.projectLead.name.toLowerCase();
-    const byEmail = AVAILABLE_PROJECT_LEADS.findIndex((l) => l.email.toLowerCase() === email);
-    const leadIdx = byEmail >= 0 ? byEmail : AVAILABLE_PROJECT_LEADS.findIndex((l) => l.name.toLowerCase() === name);
-    return leadIdx >= 0 ? leadIdx : 0;
+    const match =
+      people.find((l) => l.email.toLowerCase() === email) ?? people.find((l) => l.name.toLowerCase() === name);
+    return match?.email ?? project.projectLead.email;
   });
+  // The current lead stays selectable even if they aren't in the people list.
+  const leadOptions = people.some((l) => l.email.toLowerCase() === leadEmail.toLowerCase())
+    ? people
+    : [{ ...project.projectLead, role: 'Current lead' }, ...people];
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [apiError, setApiError] = useState<string | null>(null);
@@ -82,7 +87,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
 
     if (!validate()) return;
 
-    const lead = AVAILABLE_PROJECT_LEADS[selectedLeadIndex];
+    const lead = leadOptions.find((l) => l.email.toLowerCase() === leadEmail.toLowerCase());
 
     try {
       await updateMutation.mutateAsync({
@@ -96,7 +101,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
         extraFields: extras.extraFields,
         // Known people from the picker; anyone else already on the team is kept as-is.
         teamMembers: extras.teamEmails
-          .map((e) => findProjectPerson(e) ?? project.teamMembers.find((m) => m.email === e))
+          .map((e) => findProjectPerson(e, people) ?? project.teamMembers.find((m) => m.email === e))
           .filter((m): m is NonNullable<typeof m> => Boolean(m) && m!.email !== lead?.email),
         projectLead: lead
           ? {
@@ -240,12 +245,12 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
           </label>
           <select
             id="edit-lead"
-            value={selectedLeadIndex}
-            onChange={(e) => setSelectedLeadIndex(Number(e.target.value))}
+            value={leadEmail}
+            onChange={(e) => setLeadEmail(e.target.value)}
             className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
           >
-            {AVAILABLE_PROJECT_LEADS.map((lead, idx) => (
-              <option key={lead.email} value={idx}>
+            {leadOptions.map((lead) => (
+              <option key={lead.email} value={lead.email}>
                 {lead.name} — {lead.role}
               </option>
             ))}
@@ -255,7 +260,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
         <ProjectExtraFields
           value={extras}
           onChange={setExtras}
-          leadEmail={AVAILABLE_PROJECT_LEADS[selectedLeadIndex]?.email ?? ''}
+          leadEmail={leadEmail}
           idPrefix="edit-project"
         />
 

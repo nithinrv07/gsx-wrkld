@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { usePeople } from '@/features/auth/people';
 import { PodMember, PodRole } from '@/types/auth-pod';
 import { X, UserPlus } from 'lucide-react';
 
@@ -27,6 +27,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
   canAssignLead = false,
   projectTeam = [],
 }) => {
+  const people = usePeople();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('');
@@ -73,7 +74,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
       return;
     }
 
-    const knownUser = MOCK_USERS.find((user) => user.email.toLowerCase() === cleanEmail.toLowerCase());
+    const knownUser = people.find((user) => user.email.toLowerCase() === cleanEmail.toLowerCase());
     const newMember: PodMember = {
       id: createMockId('mem'),
       userId: knownUser?.id ?? createMockId('usr'),

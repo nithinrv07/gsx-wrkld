@@ -4,7 +4,7 @@ import React, { Suspense } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { LayoutDashboard, FolderKanban, LogOut } from 'lucide-react';
-import { CURRENT_USER } from '@/constants/navigation';
+import { SIGNED_OUT_USER } from '@/constants/navigation';
 import { useMockSession, clearMockSession } from '@/features/auth/useMockSession';
 import { useAuth } from '@/lib/auth/rbac';
 
@@ -92,13 +92,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   const session = useMockSession();
   const sessionUser = session.status === 'signed-in' ? session.user : null;
 
-  // Derive name, role and initials from canonical useMockSession(), falling back to auth context or CURRENT_USER
-  const rawName = sessionUser?.name || auth.user?.name || CURRENT_USER.name;
+  // Derive name, role and initials from canonical useMockSession(), falling back to auth context
+  const rawName = sessionUser?.name || auth.user?.name || SIGNED_OUT_USER.name;
   const name = titleCase(rawName);
   const role =
     (auth.user && auth.user.role && auth.user.name === rawName ? auth.user.role : null) ||
     sessionUser?.globalRole ||
-    CURRENT_USER.role;
+    SIGNED_OUT_USER.role;
   const initials = initialsOf(name);
 
   const user = {

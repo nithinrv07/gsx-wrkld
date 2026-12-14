@@ -11,7 +11,7 @@ import { z } from 'zod';
 import { X, Users, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { useCreatePod } from '@/hooks/usePods';
-import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
+import { usePeople } from '@/features/auth/people';
 import { POD_TYPE_LABELS, POD_TYPES } from '@/services/api/podsApi';
 import type { PodType } from '@/types/auth-pod';
 
@@ -53,6 +53,7 @@ const CreatePodForm: React.FC<Omit<CreatePodModalProps, 'isOpen'>> = ({
   const [apiError, setApiError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const createMutation = useCreatePod(projectSlug);
+  const people = usePeople();
 
   const availableTypes = POD_TYPES.filter((t) => !existingTypes.includes(t));
 
@@ -195,7 +196,7 @@ const CreatePodForm: React.FC<Omit<CreatePodModalProps, 'isOpen'>> = ({
             </label>
             <select id="pod-lead" {...register('leadId')} className={`${inputClass(false)} cursor-pointer`}>
               <option value="">No lead yet</option>
-              {MOCK_USERS.map((u) => (
+              {people.map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.name} (@{u.githubHandle})
                 </option>

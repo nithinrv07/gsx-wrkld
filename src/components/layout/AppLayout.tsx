@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, Suspense } from 'react';
-import { usePathname } from 'next/navigation';
+import React, { useEffect, useState, Suspense } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useMockSession } from '@/features/auth/useMockSession';
 import { Sidebar } from './Sidebar';
 import { TopNavbar } from './TopNavbar';
 
@@ -12,9 +13,16 @@ export interface AppLayoutProps {
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const session = useMockSession();
 
   // On sign-in / auth pages, bypass the application shell (no sidebar or top navbar)
   const isAuthPage = pathname === '/sign-in' || pathname?.startsWith('/sign-in');
+
+  // Every app page needs someone signed in: send everyone else to sign-in.
+  useEffect(() => {
+    if (!isAuthPage && session.status === 'signed-out') router.replace('/sign-in');
+  }, [isAuthPage, session.status, router]);
 
   if (isAuthPage) {
     return <main className="min-h-screen w-full">{children}</main>;

@@ -1,20 +1,43 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
 import { saveMockSession } from '@/features/auth/useMockSession';
+import { signInWithGitHub } from '@/features/auth/liveSession';
+import { isLive } from '@/services/api/http';
 import { ShieldCheck, ArrowRight, CheckCircle2, GitBranch } from 'lucide-react';
+
+const noopSubscribe = () => () => {};
+const readUrlError = () => new URLSearchParams(window.location.search).get('error');
 
 export default function SignInPage() {
   const router = useRouter();
   const [selectedUser, setSelectedUser] = useState(MOCK_USERS[0].id);
   const [isLoading, setIsLoading] = useState(false);
+  const live = isLive();
+  // ?error= is set by /auth/callback when GitHub sign-in fails or is cancelled.
+  const urlError = useSyncExternalStore(noopSubscribe, readUrlError, () => null);
+  const [localError, setError] = useState<string | null>(null);
+  const [dismissedUrlError, setDismissedUrlError] = useState(false);
+  const error = localError ?? (dismissedUrlError ? null : urlError);
 
-  const handleSignIn = (e: React.FormEvent) => {
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError(null);
+    setDismissedUrlError(true);
+
+    if (live) {
+      try {
+        await signInWithGitHub('/dashboard'); // leaves the page for GitHub
+      } catch {
+        setError('Could not start GitHub sign-in. Please try again.');
+        setIsLoading(false);
+      }
+      return;
+    }
 
     const userToLogin = MOCK_USERS.find((u) => u.id === selectedUser) || MOCK_USERS[0];
     saveMockSession(userToLogin);
@@ -48,6 +71,14 @@ export default function SignInPage() {
             <span>{isLoading ? 'Signing in...' : 'Sign in with GitHub'}</span>
             <ArrowRight className="w-4 h-4 ml-auto text-slate-400" />
           </button>
+
+          {error && (
+            <p role="alert" className="text-sm text-red-300 bg-red-950/40 border border-red-900 rounded-lg px-3 py-2">
+              {error}
+            </p>
+          )}
+
+          {!live && (
 
           <div className="mt-8 pt-6 border-t border-slate-800 space-y-3">
             <div className="flex items-center justify-between">
@@ -89,10 +120,13 @@ export default function SignInPage() {
               ))}
             </div>
           </div>
+          )}
         </form>
 
         <p className="text-xs text-center text-slate-500">
-          Mock sign-in for development. No real authentication happens yet.
+          {live
+            ? 'You will be asked to approve Wrkld on GitHub. New members join as Contributors.'
+            : 'Mock sign-in for development. No real authentication happens yet.'}
         </p>
       </div>
     </div>

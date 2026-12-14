@@ -8,7 +8,7 @@ import { X, FolderPlus, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { useCreateProject } from '@/hooks/useProjects';
 import { projectsApi } from '@/services/api';
-import { PROJECT_PEOPLE, findProjectPerson } from '@/constants/projectPeople';
+import { PROJECT_PEOPLE, findProjectPerson, useProjectPeople } from '@/constants/projectPeople';
 import { PROJECT_STATUSES, PROJECT_STATUS_LABELS } from '@/constants/projectConfig';
 import { ProjectExtraFields, type ProjectExtraFieldsValue } from './ProjectExtraFields';
 
@@ -18,7 +18,8 @@ export interface CreateProjectModalProps {
   onCreated?: (slug: string) => void;
 }
 
-// Who can lead or join a project. Kept as a named export for existing imports.
+// Mock mode's people list, kept as a named export for existing imports.
+// The form itself uses useProjectPeople() so live mode lists real members.
 export const AVAILABLE_PROJECT_LEADS = PROJECT_PEOPLE;
 
 const todayIso = () => {
@@ -109,8 +110,9 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
     },
   });
 
+  const leads = useProjectPeople();
   const leadIndex = useWatch({ control, name: 'projectLeadIndex' });
-  const leadEmail = (AVAILABLE_PROJECT_LEADS[leadIndex] ?? AVAILABLE_PROJECT_LEADS[0]).email;
+  const leadEmail = (leads[leadIndex] ?? leads[0])?.email ?? '';
 
   const nameRegister = register('name');
   const slugRegister = register('slug');
@@ -152,7 +154,11 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
       return;
     }
 
-    const lead = AVAILABLE_PROJECT_LEADS[data.projectLeadIndex] || AVAILABLE_PROJECT_LEADS[0];
+    const lead = leads[data.projectLeadIndex] ?? leads[0];
+    if (!lead) {
+      setApiError('Choose a project lead.');
+      return;
+    }
 
     try {
       const created = await createMutation.mutateAsync({
@@ -167,7 +173,7 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
           initials: lead.initials,
         },
         teamMembers: extras.teamEmails
-          .map((e) => findProjectPerson(e))
+          .map((e) => findProjectPerson(e, leads))
           .filter((p): p is NonNullable<typeof p> => Boolean(p) && p!.email !== lead.email),
         startDate: data.startDate,
         targetDate: data.targetDate,
@@ -344,7 +350,7 @@ const CreateProjectForm: React.FC<FormProps> = ({ onClose, onCreated }) => {
             {...register('projectLeadIndex', { valueAsNumber: true })}
             className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
           >
-            {AVAILABLE_PROJECT_LEADS.map((lead, idx) => (
+            {leads.map((lead, idx) => (
               <option key={lead.email} value={idx}>
                 {lead.name} — {lead.role} ({lead.email})
               </option>

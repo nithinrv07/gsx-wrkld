@@ -2,6 +2,8 @@ import 'server-only';
 
 import { connection } from 'next/server';
 import { HttpError } from './db';
+import { requireUser } from './auth';
+import type { User } from '@/types/auth-pod';
 
 /**
  * The API only answers when live mode is on. It has no sign-in or permission
@@ -10,18 +12,25 @@ import { HttpError } from './db';
  */
 const apiEnabled = () => process.env.NEXT_PUBLIC_WRKLD_DATA_SOURCE === 'live';
 
+/** What every API handler gets: the signed-in person. */
+export interface RequestContext {
+  user: User;
+}
+
 /**
  * Wrap a route handler: always run per request (never prerendered, which
  * cacheComponents would otherwise do for GET handlers that read no request
- * data), and turn errors into `{ message }` JSON with the right status.
+ * data), require a signed-in person (401 otherwise), and turn errors into
+ * `{ message }` JSON with the right status.
  */
-export async function handle(fn: () => Promise<unknown>, okStatus = 200): Promise<Response> {
+export async function handle(fn: (ctx: RequestContext) => Promise<unknown>, okStatus = 200): Promise<Response> {
   await connection();
   if (!apiEnabled()) {
     return Response.json({ message: 'Not found.' }, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   }
   try {
-    const body = await fn();
+    const user = await requireUser();
+    const body = await fn({ user });
     if (okStatus === 204) return new Response(null, { status: 204 });
     return Response.json(body, { status: okStatus, headers: { 'Cache-Control': 'no-store' } });
   } catch (err) {

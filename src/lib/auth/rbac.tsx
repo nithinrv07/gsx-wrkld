@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useMemo, useRef, useEffect } from 'react';
-import { CURRENT_USER } from '@/constants/navigation';
+import { SIGNED_OUT_USER } from '@/constants/navigation';
 import { UserProfile } from '@/types';
 import { useMockSession } from '@/features/auth/useMockSession';
 
@@ -103,7 +103,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         initials: initialsOf(name),
       };
     }
-    return CURRENT_USER;
+    return SIGNED_OUT_USER;
   }, [session]);
 
   const activeUser: UserProfile = useMemo(() => {
@@ -135,11 +135,11 @@ export function useAuth(): AuthContextType {
   if (!context) {
     // Fallback if rendered outside provider (e.g. in standalone tests)
     return {
-      user: CURRENT_USER,
+      user: SIGNED_OUT_USER,
       setRole: () => {},
-      canCreateProject: checkCanCreateProject(CURRENT_USER),
-      canEditProject: (projectLeadEmail?: string) => checkCanEditProject(CURRENT_USER, projectLeadEmail),
-      canCreateSprint: checkCanCreateSprint(CURRENT_USER),
+      canCreateProject: checkCanCreateProject(SIGNED_OUT_USER),
+      canEditProject: (projectLeadEmail?: string) => checkCanEditProject(SIGNED_OUT_USER, projectLeadEmail),
+      canCreateSprint: checkCanCreateSprint(SIGNED_OUT_USER),
     };
   }
   return context;
