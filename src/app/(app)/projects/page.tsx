@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   FolderKanban,
@@ -17,6 +17,9 @@ import { ProjectTable } from '@/components/projects/ProjectTable';
 import { CreateProjectModal } from '@/components/projects/CreateProjectModal';
 import { useAuth } from '@/lib/auth/rbac';
 
+const noopSubscribe = () => () => {};
+const readNewFlag = () => new URLSearchParams(window.location.search).get('new') === '1';
+
 export default function ProjectsPage() {
   const router = useRouter();
   const [search, setSearch] = useState('');
@@ -26,6 +29,18 @@ export default function ProjectsPage() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   const { canCreateProject } = useAuth();
+
+  // /projects?new=1 (the dashboard's "New project" button) opens the form straight away.
+  const askedForNew = useSyncExternalStore(noopSubscribe, readNewFlag, () => false);
+  const [newFlagUsed, setNewFlagUsed] = useState(false);
+  const showCreateModal = isCreateModalOpen || (askedForNew && canCreateProject && !newFlagUsed);
+  const closeCreateModal = () => {
+    setIsCreateModalOpen(false);
+    if (askedForNew && !newFlagUsed) {
+      setNewFlagUsed(true);
+      router.replace('/projects', { scroll: false });
+    }
+  };
 
   // TanStack Query hook
   const {
@@ -188,8 +203,8 @@ export default function ProjectsPage() {
 
       {/* Project Creation Modal */}
       <CreateProjectModal
-        isOpen={isCreateModalOpen}
-        onClose={() => setIsCreateModalOpen(false)}
+        isOpen={showCreateModal}
+        onClose={closeCreateModal}
         onCreated={(slug) => {
           router.push(`/projects/${slug}`);
         }}

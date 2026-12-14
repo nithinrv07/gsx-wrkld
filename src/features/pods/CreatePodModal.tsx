@@ -225,7 +225,7 @@ export const CreatePodModal: React.FC<CreatePodModalProps> = ({ isOpen, ...props
   if (!isOpen) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 overflow-y-auto [&>*:last-child]:my-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-pod-title"

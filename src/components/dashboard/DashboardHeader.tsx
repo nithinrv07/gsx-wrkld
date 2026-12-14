@@ -36,7 +36,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
 
       <div className="flex items-center gap-2">
         {can(user.role, 'create_project') && (
-          <Link href="/projects">
+          <Link href="/projects?new=1">
             <Button size="sm" variant="primary" leftIcon={<Plus className="h-3.5 w-3.5" />}>
               New project
             </Button>

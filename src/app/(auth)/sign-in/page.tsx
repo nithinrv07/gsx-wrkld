@@ -7,7 +7,8 @@ import { MOCK_USERS } from '@/lib/mocks/pod-auth.mock';
 import { saveMockSession } from '@/features/auth/useMockSession';
 import { signInWithGitHub } from '@/features/auth/liveSession';
 import { isLive } from '@/services/api/http';
-import { ShieldCheck, ArrowRight, CheckCircle2, GitBranch } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, CheckCircle2, GitBranch } from 'lucide-react';
 
 const noopSubscribe = () => () => {};
 const readUrlError = () => new URLSearchParams(window.location.search).get('error');
@@ -52,9 +53,14 @@ export default function SignInPage() {
     <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-100 p-4">
       <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-xl p-8 shadow-2xl space-y-6">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 mb-2">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
+          <Image
+            src="/icons/icon-192.png"
+            alt="Wrkld"
+            width={56}
+            height={56}
+            priority
+            className="mx-auto w-14 h-14 rounded-2xl mb-2 shadow-lg shadow-violet-900/30"
+          />
           <h1 className="text-2xl font-bold tracking-tight text-white">Sign in to Wrkld</h1>
           <p className="text-sm text-slate-400">
             Multi-Tier Agile Project & Pod Management Platform

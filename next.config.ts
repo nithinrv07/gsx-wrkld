@@ -10,6 +10,21 @@ const nextConfig: NextConfig = {
   // The app has two destinations: Dashboard and Projects (spec 12.2).
   // Pods, sprints, boards and analytics live inside each project, so the old
   // standalone pages send people there. Temporary (307) so they aren't cached.
+  // The service worker must never be served from a cache, so fixes reach
+  // installed apps on their next launch.
+  async headers() {
+    return [
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       {

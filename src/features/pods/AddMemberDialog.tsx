@@ -94,7 +94,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
     'w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5851d8]';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 backdrop-blur-xs p-4 [&>*:last-child]:my-auto">
       <div
         role="dialog"
         aria-modal="true"

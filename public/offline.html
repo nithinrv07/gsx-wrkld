@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5851d8">
+<title>Offline — Wrkld</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f8f9fd; color: #0f172a; }
+  main { max-width: 22rem; padding: 2rem 1.5rem; text-align: center; }
+  img { width: 64px; height: 64px; border-radius: 16px; }
+  h1 { font-size: 1.25rem; margin: 1.25rem 0 .5rem; }
+  p { color: #475569; font-size: .95rem; line-height: 1.5; margin: 0 0 1.5rem; }
+  button { font: inherit; font-weight: 600; color: #fff; background: #5851d8; border: 0; border-radius: .75rem;
+           padding: .7rem 1.4rem; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #a5a1f0; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="">
+  <h1>You're offline</h1>
+  <p>Wrkld needs an internet connection to load your projects. Check your connection, then try again.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>window.addEventListener('online', function () { location.reload(); });</script>
+</body>
+</html>

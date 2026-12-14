@@ -409,11 +409,13 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 overflow-y-auto [&>*:last-child]:my-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-project-title"
     >
+      {/* Tall forms on a phone: the panel starts at the top and scrolls (my-auto
+          centres it only when it fits), so its title and first fields stay reachable. */}
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"

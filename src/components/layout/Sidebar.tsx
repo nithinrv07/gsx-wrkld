@@ -3,6 +3,7 @@
 import React, { Suspense } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { LayoutDashboard, FolderKanban, LogOut } from 'lucide-react';
 import { SIGNED_OUT_USER } from '@/constants/navigation';
 import { useMockSession, clearMockSession } from '@/features/auth/useMockSession';
@@ -119,9 +120,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       >
         {/* Brand Logo Header matching screenshot */}
         <div className="p-4 px-5 border-b border-slate-100 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#5851d8] to-blue-600 flex items-center justify-center font-extrabold text-white text-lg shadow-sm">
-            W
-          </div>
+          <Image
+            src="/icons/icon-192.png"
+            alt=""
+            width={36}
+            height={36}
+            priority
+            className="w-9 h-9 rounded-xl border border-violet-100 shadow-sm"
+          />
           <div>
             <h1 className="font-bold text-slate-900 text-base leading-tight">Wrkld</h1>
             <span className="text-[11px] text-slate-400 font-medium">Pod Agile</span>
