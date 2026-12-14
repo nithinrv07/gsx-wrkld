@@ -4,12 +4,22 @@ import { connection } from 'next/server';
 import { HttpError } from './db';
 
 /**
+ * The API only answers when live mode is on. It has no sign-in or permission
+ * checks yet (Stages 2-3), so it must stay off wherever live mode is off,
+ * including production today.
+ */
+const apiEnabled = () => process.env.NEXT_PUBLIC_WRKLD_DATA_SOURCE === 'live';
+
+/**
  * Wrap a route handler: always run per request (never prerendered, which
  * cacheComponents would otherwise do for GET handlers that read no request
  * data), and turn errors into `{ message }` JSON with the right status.
  */
 export async function handle(fn: () => Promise<unknown>, okStatus = 200): Promise<Response> {
   await connection();
+  if (!apiEnabled()) {
+    return Response.json({ message: 'Not found.' }, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
   try {
     const body = await fn();
     if (okStatus === 204) return new Response(null, { status: 204 });
