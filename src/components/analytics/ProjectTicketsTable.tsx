@@ -16,7 +16,7 @@ const columns: Column<Ticket>[] = [
     header: 'Ticket',
     render: (t) => (
       <div className="min-w-[14rem]">
-        <span className="font-mono text-xs font-semibold text-[#5851d8]">{t.key}</span>
+        <span className="font-mono text-xs font-semibold text-accent">{t.key}</span>
         <p className="font-medium text-slate-900">{t.title}</p>
       </div>
     ),
@@ -75,7 +75,7 @@ export const ProjectTicketsTable: React.FC<ProjectTicketsTableProps> = ({ slug, 
               aria-label="Filter project tickets by status"
               value={status ?? ''}
               onChange={(e) => onStatusChange((e.target.value || undefined) as TicketStatus | undefined)}
-              className="h-8 rounded-lg border border-slate-200/90 bg-white px-2 text-xs focus:border-[#5851d8] focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className="h-8 rounded-lg border border-slate-200/90 bg-surface px-2 text-xs focus:border-[#5851d8] focus:outline-none focus:ring-2 focus:ring-indigo-200"
             >
               <option value="">All statuses</option>
               {TICKET_STATUSES.map((s) => (

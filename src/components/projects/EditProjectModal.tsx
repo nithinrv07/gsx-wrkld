@@ -121,11 +121,11 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
   };
 
   return (
-    <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
+    <div className="relative w-full max-w-2xl bg-surface rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
       {/* Header */}
       <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#5851d8] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-accent flex items-center justify-center shrink-0">
             <Edit3 className="w-5 h-5" />
           </div>
           <div>
@@ -182,7 +182,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
               setName(e.target.value);
               if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
             }}
-            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all"
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all"
           />
           {errors.name && (
             <p className="text-xs text-rose-600 font-medium">{errors.name}</p>
@@ -207,7 +207,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
                   setValue(e.target.value);
                   if (errors[key]) setErrors((prev) => ({ ...prev, [key]: '' }));
                 }}
-                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all"
+                className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all"
               />
               {errors[key] && <p className="text-xs text-rose-600 font-medium">{errors[key]}</p>}
             </div>
@@ -223,7 +223,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
             id="edit-status"
             value={status}
             onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
           >
             {PROJECT_STATUSES.map((st) => (
               <option key={st} value={st}>
@@ -245,7 +245,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
             id="edit-lead"
             value={leadEmail}
             onChange={(e) => setLeadEmail(e.target.value)}
-            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
           >
             {leadOptions.map((lead) => (
               <option key={lead.email} value={lead.email}>
@@ -275,7 +275,7 @@ const EditProjectForm: React.FC<FormProps> = ({ onClose, project }) => {
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all resize-none"
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all resize-none"
           />
         </div>
 
@@ -318,7 +318,7 @@ export const EditProjectModal: React.FC<EditProjectModalProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-navy-950/50 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 

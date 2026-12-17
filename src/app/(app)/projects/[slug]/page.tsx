@@ -54,15 +54,15 @@ function ProjectDetailsContent() {
         </div>
 
         {/* Card Skeleton */}
-        <div className="h-64 bg-white rounded-2xl border border-slate-200 p-6 space-y-4" />
-        <div className="h-72 bg-white rounded-2xl border border-slate-200 p-6 space-y-4" />
+        <div className="h-64 bg-surface rounded-2xl border border-slate-200 p-6 space-y-4" />
+        <div className="h-72 bg-surface rounded-2xl border border-slate-200 p-6 space-y-4" />
       </div>
     );
   }
 
   if (isError || !project) {
     return (
-      <div className="p-8 sm:p-12 rounded-2xl bg-white border border-slate-200/90 text-center space-y-4 max-w-lg mx-auto my-12 shadow-sm">
+      <div className="p-8 sm:p-12 rounded-2xl bg-surface border border-slate-200/90 text-center space-y-4 max-w-lg mx-auto my-12 shadow-sm">
         <div className="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
           <AlertCircle className="w-7 h-7" />
         </div>
@@ -143,7 +143,7 @@ function ProjectDetailsContent() {
           </div>
           <div className="flex items-center gap-2">
             {pods.length > 0 && (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-[#5851d8] border border-indigo-100">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-accent border border-indigo-100">
                 {pods.length} {pods.length === 1 ? 'Pod' : 'Pods'}
               </span>
             )}
@@ -194,8 +194,8 @@ export default function ProjectDetailsPage() {
               <div className="h-10 bg-slate-200 rounded-xl w-32" />
             </div>
           </div>
-          <div className="h-64 bg-white rounded-2xl border border-slate-200 p-6 space-y-4" />
-          <div className="h-72 bg-white rounded-2xl border border-slate-200 p-6 space-y-4" />
+          <div className="h-64 bg-surface rounded-2xl border border-slate-200 p-6 space-y-4" />
+          <div className="h-72 bg-surface rounded-2xl border border-slate-200 p-6 space-y-4" />
         </div>
       }
     >

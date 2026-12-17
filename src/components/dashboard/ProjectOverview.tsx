@@ -27,7 +27,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
   );
 
   return (
-    <Card id="project-overview" className="scroll-mt-24 bg-white border border-slate-200/80 rounded-2xl shadow-xs">
+    <Card id="project-overview" className="scroll-mt-24 bg-surface border border-slate-200/80 rounded-2xl shadow-xs">
       <PanelHeader
         title="Project overview"
         subtitle="Projects and delivery status"
@@ -43,7 +43,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                     onClick={() => setFilter(f)}
                     aria-pressed={filter === f}
                     className={`cursor-pointer rounded-md px-2.5 py-1 capitalize transition-colors ${
-                      filter === f ? 'bg-white font-semibold text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                      filter === f ? 'bg-surface font-semibold text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
                     }`}
                   >
                     {f}
@@ -58,7 +58,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                   onClick={() => setViewMode('table')}
                   title="Table view"
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-                    viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-400 hover:text-slate-700'
+                    viewMode === 'table' ? 'bg-surface text-slate-900 shadow-xs' : 'text-slate-400 hover:text-slate-700'
                   }`}
                 >
                   <Table className="w-3.5 h-3.5" />
@@ -68,7 +68,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                   onClick={() => setViewMode('cards')}
                   title="Card view"
                   className={`p-1.5 rounded-md transition-colors cursor-pointer ${
-                    viewMode === 'cards' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-400 hover:text-slate-700'
+                    viewMode === 'cards' ? 'bg-surface text-slate-900 shadow-xs' : 'text-slate-400 hover:text-slate-700'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -118,7 +118,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                     <td className="py-3.5 pl-2">
                       <Link
                         href={dashboardRoutes.project(p.slug)}
-                        className="font-semibold text-slate-900 group-hover:text-[#5851d8] flex items-center gap-1.5 transition-colors"
+                        className="font-semibold text-slate-900 group-hover:text-accent flex items-center gap-1.5 transition-colors"
                       >
                         <span>{p.name}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -176,7 +176,7 @@ export const ProjectOverview: React.FC<{ projects: ProjectSummary[] }> = ({ proj
                       <div className="flex items-center justify-end gap-2 text-xs">
                         <Link
                           href={dashboardRoutes.project(p.slug)}
-                          className="p-1 rounded text-slate-400 hover:text-[#5851d8] hover:bg-indigo-50 transition-colors"
+                          className="p-1 rounded text-slate-400 hover:text-accent hover:bg-indigo-50 transition-colors"
                           title="View progress"
                         >
                           <BarChart3 className="w-4 h-4" />

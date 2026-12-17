@@ -9,7 +9,7 @@ import { COMMON_TOOLS, PROJECT_EXTRA_FIELDS, TOOL_PRESETS } from '@/constants/pr
 import { useProjectPeople, type ProjectPersonOption } from '@/constants/projectPeople';
 
 const fieldClass =
-  'w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all';
+  'w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all';
 
 export interface ProjectExtraFieldsValue {
   teamEmails: string[];
@@ -66,7 +66,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
         {team.length > 0 && (
           <ul aria-label="Team members" className="flex flex-wrap gap-1.5">
             {team.map((p) => (
-              <li key={p.email} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 border border-indigo-100 pl-2.5 pr-1 py-0.5 text-xs text-[#5851d8]">
+              <li key={p.email} className="inline-flex items-center gap-1 rounded-full bg-indigo-50 border border-indigo-100 pl-2.5 pr-1 py-0.5 text-xs text-accent">
                 {p.name}
                 <button
                   type="button"
@@ -111,7 +111,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
                 aria-pressed={on}
                 onClick={() => toggleTool(t)}
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-colors ${
-                  on ? 'bg-[#5851d8] border-[#5851d8] text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-[#5851d8]/50'
+                  on ? 'bg-[#5851d8] border-[#5851d8] text-white' : 'bg-surface border-slate-200 text-slate-600 hover:border-[#5851d8]/50'
                 }`}
               >
                 {on ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
@@ -122,7 +122,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
           {otherTools.map((t) => (
             <span key={t} className="inline-flex items-center gap-1 rounded-full bg-[#5851d8] border border-[#5851d8] pl-2.5 pr-1 py-1 text-xs text-white">
               {t}
-              <button type="button" onClick={() => toggleTool(t)} aria-label={`Remove ${t}`} className="rounded-full p-0.5 hover:bg-white/20">
+              <button type="button" onClick={() => toggleTool(t)} aria-label={`Remove ${t}`} className="rounded-full p-0.5 hover:bg-surface/20">
                 <X className="w-3 h-3" />
               </button>
             </span>
@@ -133,7 +133,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
             type="button"
             onClick={() => setShowAllTools((v) => !v)}
             aria-expanded={showAllTools}
-            className="text-xs font-medium text-[#5851d8] hover:underline"
+            className="text-xs font-medium text-accent hover:underline"
           >
             {showAllTools ? 'Show fewer tools' : `Show all tools (${hiddenToolCount} more)`}
           </button>
@@ -168,7 +168,7 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
       </fieldset>
 
       {/* Optional fields: links, budget, audience... collapsed so the form stays short */}
-      <details open={filledExtras > 0} className="group rounded-xl border border-slate-200 bg-white">
+      <details open={filledExtras > 0} className="group rounded-xl border border-slate-200 bg-surface">
         <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">
           <span>
             More details <span className="font-normal text-slate-400">(Optional{filledExtras ? ` · ${filledExtras} filled` : ''})</span>

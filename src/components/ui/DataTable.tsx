@@ -41,7 +41,7 @@ export function DataTable<T>({
 
   return (
     <div
-      className={`w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs ${className}`}
+      className={`w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-surface shadow-xs ${className}`}
     >
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-sm">

@@ -31,9 +31,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         'bg-[#5851d8] hover:bg-[#4b44ca] text-white shadow-xs shadow-indigo-500/20 active:bg-[#433cb8]',
       secondary:
-        'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 shadow-xs hover:border-slate-300',
+        'bg-surface hover:bg-slate-50 text-slate-700 border border-slate-200/90 shadow-xs hover:border-slate-300',
       outline:
-        'bg-transparent hover:bg-brand-50/60 text-[#5851d8] border border-brand-200 hover:border-brand-300',
+        'bg-transparent hover:bg-brand-50/60 text-accent border border-brand-200 hover:border-brand-300',
       ghost:
         'bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900',
       danger:

@@ -22,18 +22,18 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   const renderIcon = () => {
     if (!IconProp) {
-      return <FolderSearch className="w-8 h-8 text-[#5851d8]" />;
+      return <FolderSearch className="w-8 h-8 text-accent" />;
     }
     if (isValidElement(IconProp)) {
       return IconProp;
     }
     const IconComponent = IconProp as ElementType;
-    return <IconComponent className="w-8 h-8 text-[#5851d8]" />;
+    return <IconComponent className="w-8 h-8 text-accent" />;
   };
 
   return (
     <div
-      className={`flex flex-col items-center justify-center text-center p-8 md:p-12 rounded-2xl bg-white ${
+      className={`flex flex-col items-center justify-center text-center p-8 md:p-12 rounded-2xl bg-surface ${
         bordered ? 'border-2 border-dashed border-slate-200/90' : ''
       } ${className}`}
     >

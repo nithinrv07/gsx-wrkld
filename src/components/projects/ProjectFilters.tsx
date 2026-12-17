@@ -43,7 +43,7 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-3.5 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+    <div className="flex flex-col gap-3.5 bg-surface p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
       {/* Row 1: Search, Reset, and View Mode Toggle */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Search Input */}
@@ -57,7 +57,7 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search projects"
             placeholder="Search by name, lead, team member or tool..."
-            className="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 hover:bg-slate-100/80 focus:bg-white text-slate-900 placeholder-slate-400 rounded-xl border border-slate-200/90 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 transition-all outline-none"
+            className="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 hover:bg-slate-100/80 focus:bg-surface text-slate-900 placeholder-slate-400 rounded-xl border border-slate-200/90 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 transition-all outline-none"
           />
           {search && (
             <button
@@ -92,7 +92,7 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
               aria-label="Card view"
               className={`p-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 viewMode === 'cards'
-                  ? 'bg-white text-slate-900 shadow-2xs'
+                  ? 'bg-surface text-slate-900 shadow-2xs'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
@@ -104,7 +104,7 @@ export const ProjectFilters: React.FC<ProjectFiltersProps> = ({
               aria-label="Table view"
               className={`p-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white text-slate-900 shadow-2xs'
+                  ? 'bg-surface text-slate-900 shadow-2xs'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >

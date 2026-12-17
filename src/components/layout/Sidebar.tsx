@@ -111,10 +111,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   return (
     <>
       {isOpen && (
-        <div className="fixed inset-0 z-40 bg-slate-950/40 lg:hidden backdrop-blur-xs" onClick={onClose} aria-hidden="true" />
+        <div className="fixed inset-0 z-40 bg-navy-950/40 lg:hidden backdrop-blur-xs" onClick={onClose} aria-hidden="true" />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200/90 bg-white transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200/90 bg-surface transition-transform duration-300 lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

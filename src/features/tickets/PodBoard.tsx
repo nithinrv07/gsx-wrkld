@@ -133,8 +133,8 @@ function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, curr
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex w-64 flex-none flex-col gap-2 rounded-xl bg-slate-100 px-2 py-3">
             <div className="h-3.5 w-2/5 rounded-md bg-slate-200" />
-            <div className="h-20 rounded-[10px] border border-slate-200 bg-white" />
-            <div className="h-20 rounded-[10px] border border-slate-200 bg-white" />
+            <div className="h-20 rounded-[10px] border border-slate-200 bg-surface" />
+            <div className="h-20 rounded-[10px] border border-slate-200 bg-surface" />
           </div>
         ))}
       </div>
@@ -144,13 +144,13 @@ function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, curr
   const loadError = ticketsQuery.error ?? depsQuery.error ?? sprintsQuery.error;
   if (loadError) {
     return (
-      <div role="alert" className="flex max-w-lg flex-col items-start gap-2 rounded-xl border border-rose-200 bg-white p-4">
+      <div role="alert" className="flex max-w-lg flex-col items-start gap-2 rounded-xl border border-rose-200 bg-surface p-4">
         <span className="flex items-center gap-2 text-[15px] font-semibold text-rose-900">
           <AlertCircle className="h-4 w-4" aria-hidden="true" /> Tickets didn&apos;t load
         </span>
         <span className="text-[13px] leading-relaxed text-slate-600">{describeTicketError(loadError)}</span>
         {isUnauthorized(loadError) ? (
-          <a href="/sign-in" className="text-[13px] font-medium text-[#5851d8] underline">Go to sign-in</a>
+          <a href="/sign-in" className="text-[13px] font-medium text-accent underline">Go to sign-in</a>
         ) : (
           <Button
             variant="secondary"
@@ -222,9 +222,9 @@ function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, curr
           }
         />
       ) : visible.length === 0 ? (
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface px-4 py-3 text-sm text-slate-700">
           No tickets match these filters.
-          <button type="button" onClick={() => setFilters(EMPTY_TICKET_FILTERS)} className="text-[#5851d8] underline">Clear filters</button>
+          <button type="button" onClick={() => setFilters(EMPTY_TICKET_FILTERS)} className="text-accent underline">Clear filters</button>
         </div>
       ) : view === 'kanban' ? (
         <KanbanBoard
@@ -237,7 +237,7 @@ function PodBoardInner({ projectSlug, podId, podName, podLeadName, members, curr
           onApprove={(key) => move(key, 'pod_lead_approved')}
         />
       ) : backlogVisible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white px-5 py-7">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-surface px-5 py-7">
           <p className="text-[15px] font-semibold text-slate-900">Nothing in Backlog</p>
           <p className="mt-1 text-[13px] text-slate-600">New tickets start here. Clear the filters if you expected to see some.</p>
         </div>

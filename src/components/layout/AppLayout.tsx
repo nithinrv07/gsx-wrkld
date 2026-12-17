@@ -29,7 +29,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f9fd] text-slate-900 flex">
+    <div className="min-h-screen bg-canvas text-slate-900 flex">
       {/* Sidebar Navigation */}
       <Sidebar
         isOpen={isMobileSidebarOpen}

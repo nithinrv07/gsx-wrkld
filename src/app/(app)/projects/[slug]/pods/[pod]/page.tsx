@@ -87,12 +87,12 @@ function PodDetailContent({
 
   if (!podData) {
     return (
-      <div className="bg-white border border-slate-200/90 text-slate-900 rounded-2xl p-12 text-center space-y-3 shadow-xs">
+      <div className="bg-surface border border-slate-200/90 text-slate-900 rounded-2xl p-12 text-center space-y-3 shadow-xs">
         <h2 className="text-lg font-semibold text-slate-900">Pod not found</h2>
         <p className="text-sm text-slate-500">
           This pod does not exist, or you do not have access to it.
         </p>
-        <Link href={projectSlug ? `/projects/${projectSlug}` : '/projects'} className="inline-block text-sm font-medium text-[#5851d8] hover:underline">
+        <Link href={projectSlug ? `/projects/${projectSlug}` : '/projects'} className="inline-block text-sm font-medium text-accent hover:underline">
           Back to Projects
         </Link>
       </div>
@@ -166,7 +166,7 @@ function PodDetailContent({
         >
           <ArrowLeft className="w-4 h-4" /> Back to Project
         </Link>
-        <span className="text-xs font-mono text-[#5851d8] bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full font-medium">
+        <span className="text-xs font-mono text-accent bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full font-medium">
           Viewing as: {user.name} ({user.globalRole})
         </span>
       </div>
@@ -187,7 +187,7 @@ function PodDetailContent({
             onClick={() => setActiveTab('members')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
               activeTab === 'members'
-                ? 'bg-white text-slate-900 border border-slate-200/90 shadow-xs font-semibold'
+                ? 'bg-surface text-slate-900 border border-slate-200/90 shadow-xs font-semibold'
                 : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100/70'
             }`}
           >
@@ -197,7 +197,7 @@ function PodDetailContent({
             onClick={() => setActiveTab('board')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
               activeTab === 'board'
-                ? 'bg-white text-slate-900 border border-slate-200/90 shadow-xs font-semibold'
+                ? 'bg-surface text-slate-900 border border-slate-200/90 shadow-xs font-semibold'
                 : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100/70'
             }`}
           >
@@ -225,7 +225,7 @@ function PodDetailContent({
         />
       ) : (
         // Board tab: Task & Issue Management (M11, M12, S1, S3).
-        <div className="rounded-2xl bg-white border border-slate-200/90 p-4 text-slate-900 sm:p-6 shadow-xs">
+        <div className="rounded-2xl bg-surface border border-slate-200/90 p-4 text-slate-900 sm:p-6 shadow-xs">
           <PodBoard
             projectSlug={projectSlug || podData.projectSlug}
             podId={podId}

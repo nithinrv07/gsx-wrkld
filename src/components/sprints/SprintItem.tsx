@@ -41,7 +41,7 @@ export const SprintItem: React.FC<SprintItemProps> = ({ sprint }) => {
       className={`p-4 sm:p-5 rounded-2xl border transition-all duration-150 ${
         isActive
           ? 'bg-indigo-50/30 border-indigo-200/90 shadow-xs'
-          : 'bg-white border-slate-200/80 hover:border-slate-300/80 shadow-2xs'
+          : 'bg-surface border-slate-200/80 hover:border-slate-300/80 shadow-2xs'
       }`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

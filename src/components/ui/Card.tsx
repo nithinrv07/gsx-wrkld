@@ -10,7 +10,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     return (
       <div
         ref={ref}
-        className={`bg-white rounded-2xl border border-slate-200/80 transition-all duration-200 ${
+        className={`bg-surface rounded-2xl border border-slate-200/80 transition-all duration-200 ${
           hoverable
             ? 'hover:shadow-md hover:border-slate-300/80 hover:-translate-y-0.5'
             : 'shadow-xs'

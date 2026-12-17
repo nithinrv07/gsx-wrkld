@@ -12,7 +12,7 @@ interface StatProps {
 
 function Stat({ label, value, icon, iconClass }: StatProps) {
   return (
-    <Card className="flex items-center gap-4 p-5 bg-white border border-slate-200/80 rounded-2xl shadow-xs">
+    <Card className="flex items-center gap-4 p-5 bg-surface border border-slate-200/80 rounded-2xl shadow-xs">
       <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${iconClass}`}>{icon}</div>
       <div>
         <p className="text-xs font-medium text-slate-500">{label}</p>

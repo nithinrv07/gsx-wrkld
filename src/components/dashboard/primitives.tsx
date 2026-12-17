@@ -27,7 +27,7 @@ export const InfoTooltip: React.FC<{ text: string; label?: string; className?: s
       <span
         id={id}
         role="tooltip"
-        className="pointer-events-none absolute left-1/2 bottom-full z-40 mb-2 w-56 -translate-x-1/2 rounded-lg bg-slate-900 px-2.5 py-1.5 text-[11px] font-normal normal-case tracking-normal leading-snug text-white opacity-0 shadow-lg transition-opacity group-hover/tip:opacity-100 group-focus-within/tip:opacity-100"
+        className="pointer-events-none absolute left-1/2 bottom-full z-40 mb-2 w-56 -translate-x-1/2 rounded-lg bg-navy-900 px-2.5 py-1.5 text-[11px] font-normal normal-case tracking-normal leading-snug text-white opacity-0 shadow-lg transition-opacity group-hover/tip:opacity-100 group-focus-within/tip:opacity-100"
       >
         {text}
       </span>
@@ -80,7 +80,7 @@ export const InitialsAvatar: React.FC<{ initials: string; size?: 'sm' | 'md' | '
   return (
     <span
       title={title}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-50 font-semibold text-[#5851d8] ${sizes[size]}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-indigo-50 font-semibold text-accent ${sizes[size]}`}
     >
       {initials}
     </span>
@@ -140,7 +140,7 @@ export const PanelEmpty: React.FC<{ icon: React.ReactNode; title: string; descri
   action,
 }) => (
   <div className="mx-5 mb-5 flex flex-col items-center rounded-xl border-2 border-dashed border-slate-200/90 px-4 py-8 text-center">
-    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50/80 text-[#5851d8]">{icon}</div>
+    <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50/80 text-accent">{icon}</div>
     <p className="text-sm font-semibold text-slate-900">{title}</p>
     <p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">{description}</p>
     {action && <div className="mt-4">{action}</div>}

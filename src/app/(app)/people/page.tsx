@@ -64,7 +64,7 @@ export default function PeoplePage() {
           description="Ask a Super Admin if your role needs to change."
         />
       ) : (
-        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-surface border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
           {message && (
             <p
               role={message.kind === 'error' ? 'alert' : 'status'}
@@ -98,7 +98,7 @@ export default function PeoplePage() {
                     value={person.globalRole}
                     disabled={saving === person.id}
                     onChange={(e) => void changeRole(person, e.target.value as GlobalRole)}
-                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none cursor-pointer disabled:opacity-60"
+                    className="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none cursor-pointer disabled:opacity-60"
                   >
                     {ROLES.map((r) => (
                       <option key={r} value={r}>

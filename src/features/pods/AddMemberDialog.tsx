@@ -91,7 +91,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
   };
 
   const inputClassName =
-    'w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5851d8]';
+    'w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm text-slate-900 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[#5851d8]';
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 backdrop-blur-xs p-4 [&>*:last-child]:my-auto">
@@ -99,10 +99,10 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-member-title"
-        className="bg-white border border-slate-200/90 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 text-slate-900"
+        className="bg-surface border border-slate-200/90 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 text-slate-900"
       >
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2 text-[#5851d8]">
+          <div className="flex items-center gap-2 text-accent">
             <UserPlus className="w-5 h-5" />
             <h3 id="add-member-title" className="font-bold text-slate-900 text-lg">
               Add Member to Pod
@@ -145,7 +145,7 @@ export const AddMemberDialog: React.FC<AddMemberDialogProps> = ({
                           className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
                             selected
                               ? 'bg-[#5851d8] border-[#5851d8] text-white'
-                              : 'bg-white border-slate-200 text-slate-700 hover:border-[#5851d8]/50'
+                              : 'bg-surface border-slate-200 text-slate-700 hover:border-[#5851d8]/50'
                           }`}
                         >
                           {p.name}

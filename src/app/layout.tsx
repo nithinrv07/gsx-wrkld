@@ -1,3 +1,4 @@
+import { THEME_SCRIPT } from "@/features/theme/theme";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -34,7 +35,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#5851d8",
+  // Browser / status bar colour, per device theme (the theme switch updates it too).
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f9fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e121b" },
+  ],
 };
 
 export default function RootLayout({
@@ -46,8 +51,14 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The theme script below adds "dark" before React loads.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#f8f9fd] text-slate-900 font-sans">
+      <head>
+        {/* Apply the saved light/dark choice before the first paint (no white flash). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-canvas text-slate-900 font-sans">
         <QueryProvider>
           {children}
         </QueryProvider>

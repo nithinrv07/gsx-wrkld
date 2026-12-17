@@ -13,7 +13,7 @@ interface PodListProps {
 export const PodList: React.FC<PodListProps> = ({ pods, projectSlug }) => {
   if (pods.length === 0) {
     return (
-      <div className="text-center p-8 bg-white border border-slate-200/90 rounded-2xl shadow-xs">
+      <div className="text-center p-8 bg-surface border border-slate-200/90 rounded-2xl shadow-xs">
         <p className="text-slate-500 text-sm">No domain pods configured for this project yet.</p>
       </div>
     );
@@ -24,14 +24,14 @@ export const PodList: React.FC<PodListProps> = ({ pods, projectSlug }) => {
       {pods.map((pod) => (
         <div
           key={pod.id}
-          className="group relative bg-white border border-slate-200/90 hover:border-[#5851d8]/40 hover:shadow-xs rounded-2xl p-5 transition-all space-y-3.5"
+          className="group relative bg-surface border border-slate-200/90 hover:border-[#5851d8]/40 hover:shadow-xs rounded-2xl p-5 transition-all space-y-3.5"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 border border-indigo-100 text-xs font-mono font-semibold text-[#5851d8]">
+              <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 border border-indigo-100 text-xs font-mono font-semibold text-accent">
                 {pod.type}
               </span>
-              <h3 className="font-semibold text-slate-900 group-hover:text-[#5851d8] transition-colors">
+              <h3 className="font-semibold text-slate-900 group-hover:text-accent transition-colors">
                 {pod.name}
               </h3>
             </div>
@@ -39,7 +39,7 @@ export const PodList: React.FC<PodListProps> = ({ pods, projectSlug }) => {
             <Link
               href={`/projects/${projectSlug}/pods/${pod.id}`}
               aria-label={`Open ${pod.name} board`}
-              className="p-1.5 text-slate-400 group-hover:text-[#5851d8] hover:bg-indigo-50 rounded-lg transition-colors"
+              className="p-1.5 text-slate-400 group-hover:text-accent hover:bg-indigo-50 rounded-lg transition-colors"
             >
               <ArrowUpRight className="w-4 h-4" />
             </Link>

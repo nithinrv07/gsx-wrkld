@@ -107,7 +107,7 @@ export default function ProjectsPage() {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-52 bg-white rounded-2xl border border-slate-200/80 p-5 animate-pulse flex flex-col justify-between"
+                className="h-52 bg-surface rounded-2xl border border-slate-200/80 p-5 animate-pulse flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="w-10 h-10 bg-slate-100 rounded-xl" />
@@ -122,7 +122,7 @@ export default function ProjectsPage() {
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 animate-pulse space-y-4">
+          <div className="bg-surface rounded-2xl border border-slate-200/80 p-6 animate-pulse space-y-4">
             {[1, 2, 3, 4, 5].map((n) => (
               <div key={n} className="h-8 bg-slate-100 rounded-md w-full" />
             ))}

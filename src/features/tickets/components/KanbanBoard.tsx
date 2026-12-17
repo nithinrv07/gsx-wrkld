@@ -192,7 +192,7 @@ export function KanbanColumn({
       } ${isOver && !locked ? 'ring-2 ring-[#5851d8]' : ''} ${isOver && locked ? 'ring-2 ring-rose-600' : ''}`}
     >
       <header className="flex items-center gap-2 px-1 pb-2.5">
-        <span aria-hidden="true" className="flex h-5 w-5 flex-none items-center justify-center rounded-full border border-slate-300 bg-white text-[11px] font-semibold tabular-nums text-slate-600">
+        <span aria-hidden="true" className="flex h-5 w-5 flex-none items-center justify-center rounded-full border border-slate-300 bg-surface text-[11px] font-semibold tabular-nums text-slate-600">
           {position}
         </span>
         <h3 className="text-[13px] font-semibold text-slate-800">{status.label}</h3>

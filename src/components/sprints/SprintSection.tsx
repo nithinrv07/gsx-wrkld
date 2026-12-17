@@ -71,7 +71,7 @@ export const SprintSection: React.FC<SprintSectionProps> = ({
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="p-5 rounded-2xl bg-white border border-slate-200/80 animate-pulse flex items-center justify-between"
+                className="p-5 rounded-2xl bg-surface border border-slate-200/80 animate-pulse flex items-center justify-between"
               >
                 <div className="space-y-2 flex-1">
                   <div className="h-4 bg-slate-100 rounded-md w-1/3" />

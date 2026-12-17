@@ -32,7 +32,7 @@ export const MemberList: React.FC<MemberListProps> = ({
   }
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+    <div className="bg-surface border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
       <div className="p-4 border-b border-slate-100 flex items-center justify-between">
         <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
           Pod Members ({members.length})
@@ -77,7 +77,7 @@ export const MemberList: React.FC<MemberListProps> = ({
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-semibold text-slate-900">{member.name}</p>
                     {isLead ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] bg-indigo-50 text-[#5851d8] border border-indigo-200 px-2 py-0.5 rounded-full font-medium">
+                      <span className="inline-flex items-center gap-1 text-[10px] bg-indigo-50 text-accent border border-indigo-200 px-2 py-0.5 rounded-full font-medium">
                         <Shield className="w-2.5 h-2.5" /> Pod Lead
                       </span>
                     ) : (
@@ -87,12 +87,12 @@ export const MemberList: React.FC<MemberListProps> = ({
                     )}
                   </div>
                   <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <Mail className="w-3 h-3 text-[#5851d8]" />
+                    <Mail className="w-3 h-3 text-accent" />
                     <span>{member.email}</span>
                   </div>
                   {member.githubHandle && (
                     <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <GitBranch className="w-3 h-3 text-[#5851d8]" />
+                      <GitBranch className="w-3 h-3 text-accent" />
                       <span>@{member.githubHandle}</span>
                     </div>
                   )}
@@ -108,7 +108,7 @@ export const MemberList: React.FC<MemberListProps> = ({
                   {canManageMembers && onUpdateMember && (
                     <button
                       onClick={() => setMemberBeingEdited(member)}
-                      className="p-1.5 text-slate-400 hover:text-[#5851d8] hover:bg-indigo-50 rounded-lg transition-colors"
+                      className="p-1.5 text-slate-400 hover:text-accent hover:bg-indigo-50 rounded-lg transition-colors"
                       title="Edit member details"
                       aria-label={`Edit ${member.name}`}
                     >
@@ -211,7 +211,7 @@ function EditMemberDialog({
   };
 
   const inputClassName =
-    'w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#5851d8]';
+    'w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-sm text-slate-900 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[#5851d8]';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
@@ -219,7 +219,7 @@ function EditMemberDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-member-title"
-        className="bg-white border border-slate-200/90 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 text-slate-900"
+        className="bg-surface border border-slate-200/90 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-5 text-slate-900"
       >
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <h3 id="edit-member-title" className="font-bold text-slate-900 text-lg">

@@ -23,7 +23,7 @@ interface TicketFormProps {
   onClose: () => void;
 }
 
-const fieldClass = 'rounded-[10px] border border-slate-200 bg-white px-3 text-sm text-slate-900';
+const fieldClass = 'rounded-[10px] border border-slate-200 bg-surface px-3 text-sm text-slate-900';
 
 export function TicketForm({ podId, podName, members, sprints, defaultSprintId, submitting, serverError, onSubmit, onClose }: TicketFormProps) {
   const ids = useId();
@@ -61,8 +61,8 @@ export function TicketForm({ podId, podName, members, sprints, defaultSprintId, 
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-slate-900/30 px-4 py-16">
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${ids}-title`} className="w-full max-w-[600px] rounded-2xl bg-white shadow-2xl">
+    <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-navy-950/40 px-4 py-16">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${ids}-title`} className="w-full max-w-[600px] rounded-2xl bg-surface shadow-2xl">
       <form onSubmit={submit} noValidate>
         <div className="flex items-start justify-between gap-3 px-6 pb-1 pt-5">
           <div className="flex flex-col gap-1">

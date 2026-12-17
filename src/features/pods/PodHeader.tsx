@@ -17,7 +17,7 @@ const POD_TYPE_COLORS: Record<string, string> = {
 
 export const PodHeader: React.FC<PodHeaderProps> = ({ pod }) => {
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
+    <div className="bg-surface border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span
@@ -32,7 +32,7 @@ export const PodHeader: React.FC<PodHeaderProps> = ({ pod }) => {
 
         <div className="flex items-center gap-6 text-sm">
           <div className="flex items-center gap-2 text-slate-500">
-            <UserCheck className="w-4 h-4 text-[#5851d8]" />
+            <UserCheck className="w-4 h-4 text-accent" />
             <span>Lead:</span>
             <span className="text-slate-900 font-semibold">
               {pod.leadName || 'Unassigned'}

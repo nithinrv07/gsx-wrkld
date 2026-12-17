@@ -29,7 +29,7 @@ export function BlockedByLinks({ blockers, linkable, podTypeOf, canTag, busy, on
       <div className="flex items-baseline justify-between gap-3">
         <h3 id={`${ids}-h`} className="text-[13px] font-semibold text-slate-700">Blocked by</h3>
         {canTag && !picking && linkable.length > 0 && (
-          <button type="button" onClick={() => setPicking(true)} className="text-[13px] text-[#5851d8] underline">
+          <button type="button" onClick={() => setPicking(true)} className="text-[13px] text-accent underline">
             Link upstream ticket
           </button>
         )}
@@ -42,7 +42,7 @@ export function BlockedByLinks({ blockers, linkable, podTypeOf, canTag, busy, on
           {blockers.map((b) => (
             <li key={b.key} className="flex items-center gap-2.5 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2.5">
               {podTypeOf(b.podId) && (
-                <span className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">{podTypeOf(b.podId)}</span>
+                <span className="rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">{podTypeOf(b.podId)}</span>
               )}
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="text-[13px] font-medium text-slate-900">{b.title}</span>
@@ -56,7 +56,7 @@ export function BlockedByLinks({ blockers, linkable, podTypeOf, canTag, busy, on
                   disabled={busy}
                   onClick={() => onRemove(b.key)}
                   aria-label={`Remove link to ${b.key}`}
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 bg-surface px-2 py-1 text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-50"
                 >
                   Remove
                 </button>
@@ -73,7 +73,7 @@ export function BlockedByLinks({ blockers, linkable, podTypeOf, canTag, busy, on
             id={`${ids}-pick`}
             value={selected}
             onChange={(e) => setChoice(e.target.value)}
-            className="h-[38px] rounded-[10px] border border-slate-200 bg-white px-2.5 text-sm"
+            className="h-[38px] rounded-[10px] border border-slate-200 bg-surface px-2.5 text-sm"
           >
             {linkable.map((t) => (
               <option key={t.key} value={t.key}>{`${t.key}${podTypeOf(t.podId) ? ` (${podTypeOf(t.podId)})` : ''} ${t.title}`}</option>
@@ -81,7 +81,7 @@ export function BlockedByLinks({ blockers, linkable, podTypeOf, canTag, busy, on
           </select>
           <p className="text-xs text-slate-600">Manual tag only. Nobody is alerted and there is no escalation timer.</p>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setPicking(false)} className="h-[34px] rounded-[10px] border border-slate-200 bg-white px-3 text-[13px] text-slate-700">Cancel</button>
+            <button type="button" onClick={() => setPicking(false)} className="h-[34px] rounded-[10px] border border-slate-200 bg-surface px-3 text-[13px] text-slate-700">Cancel</button>
             <button
               type="button"
               disabled={!selected || busy}

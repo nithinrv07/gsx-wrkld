@@ -25,7 +25,7 @@ export function BoardNotice({ notice, onDismiss }: { notice: Notice | null; onDi
       {notice && (
         <div
           className={`pointer-events-auto flex max-w-[400px] items-start gap-2.5 rounded-xl border px-4 py-3 text-[13px] leading-relaxed shadow-lg ${
-            notice.tone === 'refused' ? 'border-rose-200 bg-rose-50 text-rose-900' : 'border-emerald-200 bg-white text-emerald-950'
+            notice.tone === 'refused' ? 'border-rose-200 bg-rose-50 text-rose-900' : 'border-emerald-200 bg-surface text-emerald-950'
           }`}
         >
           {notice.tone === 'refused' ? (

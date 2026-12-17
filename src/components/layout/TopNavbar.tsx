@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { Bell, Menu, ChevronDown, ChevronRight, Sparkles, LogOut, Users } from 'lucide-react';
+import { ThemeToggle } from '@/features/theme/ThemeToggle';
 import { isLive } from '@/services/api/http';
 import { useMockSession, clearMockSession } from '@/features/auth/useMockSession';
 import { useSprints } from '@/hooks/useSprints';
@@ -160,7 +161,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-18 px-4 sm:px-6 lg:px-8 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <header className="sticky top-0 z-30 flex items-center justify-between h-18 px-4 sm:px-6 lg:px-8 bg-surface/90 backdrop-blur-md border-b border-slate-200/80">
       {/* Left: Mobile Toggle & Dynamic Breadcrumbs */}
       <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0 max-w-2xl">
         <button
@@ -200,12 +201,14 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
         {sprintBadgeText && (
           <div
             title={activeSprint?.name}
-            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs font-medium text-[#5851d8]"
+            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs font-medium text-accent"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#5851d8]" />
+            <Sparkles className="w-3.5 h-3.5 text-accent" />
             <span>{sprintBadgeText}</span>
           </div>
         )}
+
+        <ThemeToggle className="hidden sm:flex" />
 
         {/* Notification Bell Button */}
         <div className="relative" ref={notificationsRef}>
@@ -225,7 +228,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
 
           {/* Notifications Dropdown */}
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-3 z-50 animate-scale-up">
+            <div className="absolute right-0 mt-2 w-80 bg-surface rounded-2xl shadow-xl border border-slate-200/90 py-3 z-50 animate-scale-up">
               <div className="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
                 <span className="text-sm font-semibold text-slate-900">
                   Notifications {hasUnread ? `(${unreadBlockers.length})` : ''}
@@ -236,7 +239,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
                     onClick={() => {
                       setReadKeys(Array.from(new Set([...readKeys, ...blockers.map((b) => b.key)])));
                     }}
-                    className="text-[11px] font-medium text-[#5851d8] hover:underline cursor-pointer bg-transparent border-none p-0"
+                    className="text-[11px] font-medium text-accent hover:underline cursor-pointer bg-transparent border-none p-0"
                   >
                     Mark all as read
                   </button>
@@ -294,7 +297,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
               setShowUserMenu(!showUserMenu);
               setShowNotifications(false);
             }}
-            className="flex items-center gap-2.5 p-1 sm:pr-2.5 rounded-full hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer border border-slate-200/60 bg-white shadow-2xs"
+            className="flex items-center gap-2.5 p-1 sm:pr-2.5 rounded-full hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 cursor-pointer border border-slate-200/60 bg-surface shadow-2xs"
             aria-label={user ? `User menu for ${user.name}` : 'User menu'}
             aria-haspopup="true"
             aria-expanded={showUserMenu}
@@ -313,7 +316,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
 
           {/* User Menu Dropdown */}
           {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-scale-up">
+            <div className="absolute right-0 mt-2 w-56 bg-surface rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-scale-up">
               {user ? (
                 <>
                   <div className="px-4 py-2.5 border-b border-slate-100">
@@ -334,6 +337,11 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
                         People and roles
                       </Link>
                     )}
+                    {/* On phones the top bar has no room for the theme switch. */}
+                    <div className="flex items-center justify-between gap-3 px-4 py-2 sm:hidden">
+                      <span>Theme</span>
+                      <ThemeToggle />
+                    </div>
                     <button
                       type="button"
                       onClick={signOut}
@@ -347,7 +355,7 @@ export const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
               ) : (
                 <div className="px-4 py-2.5 text-sm">
                   <p className="text-slate-700">You&apos;re not signed in.</p>
-                  <Link href="/sign-in" onClick={() => setShowUserMenu(false)} className="mt-1 inline-block font-medium text-[#5851d8] underline">
+                  <Link href="/sign-in" onClick={() => setShowUserMenu(false)} className="mt-1 inline-block font-medium text-accent underline">
                     Sign in
                   </Link>
                 </div>

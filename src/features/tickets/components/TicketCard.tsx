@@ -44,7 +44,7 @@ export function TicketCard({
     <article
       aria-label={`${ticket.key}, ${ticket.title}, ${TICKET_TYPE_LABELS[ticket.type]}, ${TICKET_STATUS_LABELS[ticket.status]}, assignee ${assigneeName}`}
       className={`rounded-[10px] border ${
-        isBlocker ? 'border-rose-200 bg-rose-50/60' : 'border-slate-200 bg-white'
+        isBlocker ? 'border-rose-200 bg-rose-50/60' : 'border-slate-200 bg-surface'
       } ${isOpen ? 'outline outline-2 outline-offset-1 outline-[#5851d8]' : ''} ${preview ? 'rotate-1 shadow-xl' : ''}`}
     >
       {isBlocker && <BlockerHatch className="h-1.5 rounded-t-[9px]" />}
@@ -60,7 +60,7 @@ export function TicketCard({
             type="button"
             onClick={onOpen}
             onPointerDown={(e) => e.stopPropagation()}
-            className="text-left text-sm font-medium leading-snug text-slate-900 hover:text-[#5851d8]"
+            className="text-left text-sm font-medium leading-snug text-slate-900 hover:text-accent"
           >
             {ticket.title}
           </button>

@@ -58,14 +58,14 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity animate-fade-in"
+        className="fixed inset-0 bg-navy-950/50 backdrop-blur-xs transition-opacity animate-fade-in"
         onClick={isLoading ? undefined : onClose}
       />
 
       {/* Modal Dialog Card */}
       <div
         ref={dialogRef}
-        className="relative w-full max-w-md bg-white rounded-2xl p-6 shadow-xl border border-slate-200/90 z-10 transition-all transform animate-scale-up"
+        className="relative w-full max-w-md bg-surface rounded-2xl p-6 shadow-xl border border-slate-200/90 z-10 transition-all transform animate-scale-up"
       >
         <button
           onClick={onClose}
@@ -81,7 +81,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
               variant === 'danger'
                 ? 'bg-rose-50 text-rose-600'
-                : 'bg-indigo-50 text-[#5851d8]'
+                : 'bg-indigo-50 text-accent'
             }`}
           >
             {variant === 'danger' ? (

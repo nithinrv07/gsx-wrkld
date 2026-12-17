@@ -22,7 +22,7 @@ interface BoardFiltersProps {
 }
 
 // min-w-0 + max-w-full: long sprint names shrink to fit on phones instead of overflowing the card.
-const selectClass = 'h-[34px] min-w-0 max-w-full truncate rounded-[10px] border border-slate-200 bg-white px-2.5 text-[13px] text-slate-900';
+const selectClass = 'h-[34px] min-w-0 max-w-full truncate rounded-[10px] border border-slate-200 bg-surface px-2.5 text-[13px] text-slate-900';
 
 export function BoardFilters({
   view,
@@ -42,7 +42,7 @@ export function BoardFilters({
       aria-pressed={view === value}
       onClick={() => onViewChange(value)}
       className={`inline-flex h-7 items-center gap-1.5 rounded-lg px-3 text-[13px] ${
-        view === value ? 'bg-white font-semibold text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'
+        view === value ? 'bg-surface font-semibold text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'
       }`}
     >
       {label}
@@ -96,7 +96,7 @@ export function BoardFilters({
         <button
           type="button"
           onClick={() => onFiltersChange({ assignee: 'all', type: 'all', sprint: 'all' })}
-          className="px-1 py-1.5 text-[13px] text-[#5851d8] underline"
+          className="px-1 py-1.5 text-[13px] text-accent underline"
         >
           Clear filters
         </button>

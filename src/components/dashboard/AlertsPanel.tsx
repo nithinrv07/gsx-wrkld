@@ -41,7 +41,7 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
   const markAll = () => onReadKeysChange(Array.from(new Set([...readKeys, ...list.map((b) => b.key)])));
 
   return (
-    <Card id="alerts" className="scroll-mt-24 bg-white border border-slate-200/80 rounded-2xl shadow-xs">
+    <Card id="alerts" className="scroll-mt-24 bg-surface border border-slate-200/80 rounded-2xl shadow-xs">
       <PanelHeader
         title="Alerts"
         subtitle="Open blocker flags in your projects"
@@ -60,7 +60,7 @@ export const AlertsPanel: React.FC<AlertsPanelProps> = ({
         }
         actions={
           unread.length > 0 && (
-            <button onClick={markAll} className="cursor-pointer text-xs font-medium text-[#5851d8] hover:underline">
+            <button onClick={markAll} className="cursor-pointer text-xs font-medium text-accent hover:underline">
               Mark all read
             </button>
           )

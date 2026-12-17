@@ -42,7 +42,7 @@ export function PullRequestLinks({ ticketKey, pullRequests, awaitingApproval }: 
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 hover:border-[#5851d8]/40 hover:bg-slate-50"
+                  className="group flex items-start gap-2 rounded-xl border border-slate-200 bg-surface px-3 py-2 hover:border-[#5851d8]/40 hover:bg-slate-50"
                 >
                   <s.Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
@@ -53,7 +53,7 @@ export function PullRequestLinks({ ticketKey, pullRequests, awaitingApproval }: 
                     </span>
                   </span>
                   <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${s.className}`}>{s.label}</span>
-                  <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-[#5851d8]" aria-label="Opens on GitHub" />
+                  <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-accent" aria-label="Opens on GitHub" />
                 </a>
               </li>
             );

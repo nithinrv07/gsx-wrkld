@@ -72,7 +72,7 @@ export function MoveToMenu({ leading, ticket, permissions, open, onOpenChange, o
           aria-controls={open ? menuId : undefined}
           aria-label={`Move to: change status of ${ticket.key}`}
           onClick={() => onOpenChange(!open)}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-surface px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
         >
           Move to
           <ChevronDown className="h-3 w-3" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function MoveToMenu({ leading, ticket, permissions, open, onOpenChange, o
           role="menu"
           aria-label={`Move ${ticket.key} to`}
           onKeyDown={onMenuKeyDown}
-          className="mt-2 w-full rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm"
+          className="mt-2 w-full rounded-xl border border-slate-200 bg-surface p-1.5 shadow-sm"
         >
           {TICKET_STATUSES.map((status) => {
             const current = status.id === ticket.status;

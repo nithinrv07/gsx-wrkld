@@ -24,7 +24,7 @@ export const ProjectTable: React.FC<ProjectTableProps> = ({
       header: 'Project Name',
       render: (project) => (
         <div className="flex flex-col py-0.5">
-          <span className="font-semibold text-slate-900 hover:text-[#5851d8] transition-colors">
+          <span className="font-semibold text-slate-900 hover:text-accent transition-colors">
             {project.name}
           </span>
           <span className="font-mono text-[11px] text-slate-400 font-medium">
@@ -76,7 +76,7 @@ export const ProjectTable: React.FC<ProjectTableProps> = ({
       width: '60px',
       align: 'right',
       render: () => (
-        <div className="flex justify-end text-slate-400 hover:text-[#5851d8] transition-colors">
+        <div className="flex justify-end text-slate-400 hover:text-accent transition-colors">
           <ChevronRight className="w-4 h-4" />
         </div>
       ),

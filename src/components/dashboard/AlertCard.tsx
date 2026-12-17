@@ -15,7 +15,7 @@ export interface AlertCardProps {
 export const AlertCard: React.FC<AlertCardProps> = ({ blocker, isRead, onToggleRead }) => (
   <div
     className={`group relative flex gap-3 rounded-xl border p-3.5 transition-colors ${
-      isRead ? 'border-slate-200/80 bg-white' : 'border-rose-200/80 bg-rose-50/40'
+      isRead ? 'border-slate-200/80 bg-surface' : 'border-rose-200/80 bg-rose-50/40'
     }`}
   >
     <span

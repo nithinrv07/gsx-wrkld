@@ -37,7 +37,7 @@ interface TicketDetailPanelProps {
   onClose: () => void;
 }
 
-const fieldClass = 'rounded-[10px] border border-slate-200 bg-white px-3 text-sm text-slate-900';
+const fieldClass = 'rounded-[10px] border border-slate-200 bg-surface px-3 text-sm text-slate-900';
 
 export function TicketDetailPanel(props: TicketDetailPanelProps) {
   const { ticket, permissions, members, sprints, assigneeName, podLeadName, saving, serverError, onSave, onMove, onApprove, onClose } = props;
@@ -89,12 +89,12 @@ export function TicketDetailPanel(props: TicketDetailPanelProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex justify-end bg-slate-900/25"
+      className="fixed inset-0 z-[60] flex justify-end bg-navy-950/35"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${ids}-heading`} className="flex h-full w-[460px] max-w-full flex-col overflow-y-auto bg-white shadow-2xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={`${ids}-heading`} className="flex h-full w-[460px] max-w-full flex-col overflow-y-auto bg-surface shadow-2xl">
         {ticket.type === 'blocker_flag' && <BlockerHatch className="h-2 flex-none" />}
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
           <div className="flex items-center gap-2.5">
@@ -224,7 +224,7 @@ export function TicketDetailPanel(props: TicketDetailPanelProps) {
                       <span
                         aria-hidden="true"
                         className={`flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full text-[11px] font-semibold ${
-                          current ? 'bg-[#5851d8] text-white' : i < currentIndex ? 'bg-indigo-200 text-indigo-900' : 'border border-slate-300 bg-white text-slate-600'
+                          current ? 'bg-[#5851d8] text-white' : i < currentIndex ? 'bg-indigo-200 text-indigo-900' : 'border border-slate-300 bg-surface text-slate-600'
                         }`}
                       >
                         {i + 1}

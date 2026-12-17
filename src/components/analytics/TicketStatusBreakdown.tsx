@@ -42,7 +42,7 @@ export const TicketStatusBreakdown: React.FC<TicketStatusBreakdownProps> = ({
           </>
         );
         const base = `block w-full rounded-xl border p-3 text-left transition-colors ${
-          meta.phase === 'done' ? 'border-emerald-200/70 bg-emerald-50/40' : 'border-slate-200/80 bg-white'
+          meta.phase === 'done' ? 'border-emerald-200/70 bg-emerald-50/40' : 'border-slate-200/80 bg-surface'
         } ${isSelected ? 'ring-2 ring-[#5851d8]' : ''}`;
         return (
           <li key={s} title={meta.description}>

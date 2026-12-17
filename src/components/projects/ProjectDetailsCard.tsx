@@ -55,7 +55,7 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
         {/* Metadata Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Project Lead */}
-          <div className="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-3">
+          <div className="p-3.5 rounded-xl bg-surface border border-slate-200/80 shadow-2xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#5851d8] to-purple-400 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
               {project.projectLead.initials}
             </div>
@@ -73,7 +73,7 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
           </div>
 
           {/* Timeline */}
-          <div className="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center gap-3">
+          <div className="p-3.5 rounded-xl bg-surface border border-slate-200/80 shadow-2xs flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
               <Calendar className="w-5 h-5" />
             </div>
@@ -93,12 +93,12 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
           </h3>
           <ul className="flex flex-wrap gap-2">
             {[{ ...project.projectLead, isLead: true }, ...project.teamMembers.map((m) => ({ ...m, isLead: false }))].map((m) => (
-              <li key={m.email} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 text-xs">
+              <li key={m.email} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-surface py-1 pl-1 pr-3 text-xs">
                 <span className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#5851d8] to-purple-400 text-white flex items-center justify-center font-semibold text-[10px]">
                   {m.initials}
                 </span>
                 <span className="font-medium text-slate-800">{m.name}</span>
-                {m.isLead && <span className="text-[10px] font-semibold text-[#5851d8]">Lead</span>}
+                {m.isLead && <span className="text-[10px] font-semibold text-accent">Lead</span>}
               </li>
             ))}
           </ul>
@@ -137,7 +137,7 @@ export const ProjectDetailsCard: React.FC<ProjectDetailsCardProps> = ({ project 
                     <dt className="text-xs text-slate-500">{f.label}</dt>
                     <dd className="truncate font-medium text-slate-900">
                       {isLink ? (
-                        <a href={value} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#5851d8] hover:underline">
+                        <a href={value} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
                           {value.replace(/^https?:\/\//i, '')}
                           <ExternalLink className="w-3 h-3 shrink-0" />
                         </a>

@@ -17,7 +17,7 @@ export interface MyTicketsPanelProps {
 }
 
 const controlCls =
-  'h-9 rounded-xl border border-slate-200/90 bg-white px-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-[#5851d8]';
+  'h-9 rounded-xl border border-slate-200/90 bg-surface px-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-200 focus:border-[#5851d8]';
 
 export const MyTicketsPanel: React.FC<MyTicketsPanelProps> = ({
   tickets,
@@ -54,7 +54,7 @@ export const MyTicketsPanel: React.FC<MyTicketsPanelProps> = ({
   };
 
   return (
-    <Card id="my-tickets" className="scroll-mt-24 bg-white border border-slate-200/80 rounded-2xl shadow-xs">
+    <Card id="my-tickets" className="scroll-mt-24 bg-surface border border-slate-200/80 rounded-2xl shadow-xs">
       <PanelHeader
         title="My assigned tickets"
         subtitle="Your current work items"

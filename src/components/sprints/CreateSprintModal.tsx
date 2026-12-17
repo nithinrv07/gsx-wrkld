@@ -106,11 +106,11 @@ const CreateSprintForm: React.FC<FormProps> = ({
   };
 
   return (
-    <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
+    <div className="relative w-full max-w-lg bg-surface rounded-2xl shadow-xl border border-slate-200/90 z-10 transition-all my-8 overflow-hidden">
       {/* Header */}
       <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#5851d8] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 text-accent flex items-center justify-center shrink-0">
             <Zap className="w-5 h-5" />
           </div>
           <div>
@@ -164,7 +164,7 @@ const CreateSprintForm: React.FC<FormProps> = ({
             type="text"
             {...register('name')}
             placeholder="e.g. Sprint 3 — Core Delivery"
-            className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-white transition-all outline-none ${
+            className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-surface transition-all outline-none ${
               errors.name
                 ? 'border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
                 : 'border-slate-200 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15'
@@ -188,7 +188,7 @@ const CreateSprintForm: React.FC<FormProps> = ({
               id="sprint-start-date"
               type="date"
               {...register('startDate')}
-              className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-white transition-all outline-none ${
+              className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-surface transition-all outline-none ${
                 errors.startDate
                   ? 'border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
                   : 'border-slate-200 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15'
@@ -212,7 +212,7 @@ const CreateSprintForm: React.FC<FormProps> = ({
               id="sprint-end-date"
               type="date"
               {...register('endDate')}
-              className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-white transition-all outline-none ${
+              className={`w-full px-3.5 py-2 text-sm bg-slate-50 border rounded-xl focus:bg-surface transition-all outline-none ${
                 errors.endDate
                   ? 'border-rose-300 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
                   : 'border-slate-200 focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15'
@@ -237,7 +237,7 @@ const CreateSprintForm: React.FC<FormProps> = ({
           <select
             id="sprint-status"
             {...register('status')}
-            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all cursor-pointer"
           >
             <option value="planning">Planning</option>
             <option value="active">Active</option>
@@ -258,7 +258,7 @@ const CreateSprintForm: React.FC<FormProps> = ({
             rows={2}
             {...register('goal')}
             placeholder="Key delivery targets, milestone objectives, or pod commitments..."
-            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all resize-none"
+            className="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-surface focus:border-[#5851d8] focus:ring-2 focus:ring-[#5851d8]/15 outline-none transition-all resize-none"
           />
         </div>
 
@@ -301,7 +301,7 @@ export const CreateSprintModal: React.FC<CreateSprintModalProps> = ({
       aria-labelledby="create-sprint-title"
     >
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-navy-950/50 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
 

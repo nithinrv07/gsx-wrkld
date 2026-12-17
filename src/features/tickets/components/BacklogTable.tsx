@@ -24,7 +24,7 @@ export function BacklogTable({ tickets, sprints, permissions, assigneeName, onOp
   const td = 'border-b border-slate-100 px-4 py-3';
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-surface">
       <table className="w-full min-w-[880px] border-collapse text-[13px]">
         <thead>
           <tr className="bg-slate-50 text-left text-slate-600">
@@ -41,7 +41,7 @@ export function BacklogTable({ tickets, sprints, permissions, assigneeName, onOp
             <tr key={t.key}>
               <td className={`${td} font-mono text-xs text-slate-600`}>{t.key}</td>
               <td className={td}>
-                <button type="button" onClick={() => onOpen(t.key)} className="text-left text-sm font-medium text-slate-900 hover:text-[#5851d8]">
+                <button type="button" onClick={() => onOpen(t.key)} className="text-left text-sm font-medium text-slate-900 hover:text-accent">
                   {t.title}
                 </button>
               </td>
@@ -58,7 +58,7 @@ export function BacklogTable({ tickets, sprints, permissions, assigneeName, onOp
                     aria-label={`Sprint for ${t.key}`}
                     value={t.sprintId ?? ''}
                     onChange={(e) => onPlanSprint(t.key, e.target.value || null)}
-                    className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-[13px]"
+                    className="h-8 rounded-lg border border-slate-200 bg-surface px-2 text-[13px]"
                   >
                     <option value="">No sprint</option>
                     {sprints.map((s) => (
@@ -73,7 +73,7 @@ export function BacklogTable({ tickets, sprints, permissions, assigneeName, onOp
                 <button
                   type="button"
                   onClick={() => onMoveToTodo(t.key)}
-                  className="h-8 rounded-lg border border-indigo-200 bg-white px-3 text-[13px] font-medium text-indigo-700 hover:bg-indigo-50"
+                  className="h-8 rounded-lg border border-indigo-200 bg-surface px-3 text-[13px] font-medium text-indigo-700 hover:bg-indigo-50"
                 >
                   Move to Todo
                 </button>
