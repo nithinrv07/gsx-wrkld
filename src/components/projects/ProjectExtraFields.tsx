@@ -187,6 +187,13 @@ export function ProjectExtraFields({ value, onChange, leadEmail, idPrefix }: Pro
                 inputMode={f.type === 'number' ? 'numeric' : undefined}
                 value={value.extraFields[f.key] ?? ''}
                 onChange={(e) => set({ extraFields: { ...value.extraFields, [f.key]: e.target.value } })}
+                // Links typed without "https://" (github.com/org/repo) are completed on leaving the field.
+                onBlur={(e) => {
+                  const v = e.target.value.trim();
+                  if (f.type === 'url' && v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) {
+                    set({ extraFields: { ...value.extraFields, [f.key]: `https://${v}` } });
+                  }
+                }}
                 placeholder={f.placeholder}
                 className={fieldClass}
               />

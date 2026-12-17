@@ -14,6 +14,7 @@ import { useProject } from '@/hooks/useProjects';
 import { useAuth } from '@/lib/auth/rbac';
 import { ProjectHeader } from '@/components/projects/ProjectHeader';
 import { ProjectDetailsCard } from '@/components/projects/ProjectDetailsCard';
+import { GitHubProgressCard } from '@/components/projects/GitHubProgressCard';
 import { EditProjectModal } from '@/components/projects/EditProjectModal';
 import { SprintSection } from '@/components/sprints/SprintSection';
 import { ProjectProgressSection } from '@/components/analytics/ProjectProgressSection';
@@ -104,6 +105,9 @@ function ProjectDetailsContent() {
 
       {/* 2. PROJECT DETAILS & METADATA (Module 3 Owned) */}
       <ProjectDetailsCard project={project} />
+
+      {/* GitHub progress: closed issues in the linked public repository */}
+      <GitHubProgressCard project={project} />
 
       {/* 3. PROGRESS & PERFORMANCE ANALYTICS (Module 2) */}
       <section aria-labelledby="project-progress-title" className="space-y-4">

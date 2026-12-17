@@ -182,6 +182,24 @@ describe('Team, tools and more details inputs', () => {
     expect(state().tools).toEqual(['Vercel']);
   });
 
+  it('completes a link typed without https:// when leaving the field', () => {
+    render(<Harness initial={start} />);
+    fireEvent.click(screen.getByText('More details'));
+    const repo = screen.getByLabelText('Repository link');
+    fireEvent.change(repo, { target: { value: 'github.com/acme/app' } });
+    fireEvent.blur(repo);
+    expect(state().extraFields.repositoryUrl).toBe('https://github.com/acme/app');
+
+    // Text fields and full links are left alone.
+    fireEvent.change(repo, { target: { value: 'http://github.com/acme/app' } });
+    fireEvent.blur(repo);
+    expect(state().extraFields.repositoryUrl).toBe('http://github.com/acme/app');
+    const budget = screen.getByLabelText('Budget');
+    fireEvent.change(budget, { target: { value: '500' } });
+    fireEvent.blur(budget);
+    expect(state().extraFields.budget).toBe('500');
+  });
+
   it('adds and removes team members, never offering the lead', () => {
     render(<Harness initial={start} />);
     const picker = screen.getByLabelText(/Team Members/) as HTMLSelectElement;
